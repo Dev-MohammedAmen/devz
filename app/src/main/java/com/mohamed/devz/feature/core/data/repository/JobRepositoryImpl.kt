@@ -10,7 +10,7 @@ import com.mohamed.devz.feature.core.domain.util.Error
 import com.mohamed.devz.feature.core.domain.util.Result
 import io.github.jan.supabase.postgrest.exception.PostgrestRestException
 import java.io.IOException
-import javax.inject.Inject
+import jakarta.inject.Inject
 
 class JobRepositoryImpl @Inject constructor(
     private val remoteDataSource: DevZRemoteDataSource,

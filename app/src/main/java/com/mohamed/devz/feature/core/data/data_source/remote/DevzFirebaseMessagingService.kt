@@ -18,7 +18,7 @@ import com.mohamed.devz.feature.core.domain.util.Result
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import javax.inject.Inject
+import jakarta.inject.Inject
 
 @AndroidEntryPoint
 class DevzFirebaseMessagingService : FirebaseMessagingService() {
