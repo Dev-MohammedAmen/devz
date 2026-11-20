@@ -142,6 +142,29 @@ class ViewQuestionsViewModelTest {
     }
 
     @Test
+    fun `only questions with a future pinned timestamp stay pinned`() = runTest(testDispatcher) {
+        val future = java.time.Instant.now().plusSeconds(3600).toString()
+        val past = java.time.Instant.now().minusSeconds(3600).toString()
+        coEvery { questionRepository.getPinnedQuestions() } returns Result.Success(
+            listOf(
+                Question(1, "Active", "Body", "", 0, 0, "", 1, 1, null, pinnedUntil = future),
+                Question(2, "Expired", "Body", "", 0, 0, "", 1, 1, null, pinnedUntil = past),
+            )
+        )
+        coEvery { userPreferencesRepository.observeCurrentAccountId() } returns MutableStateFlow(1)
+        coEvery { accountRepository.getById(1) } returns Result.Success(
+            Account(1, "", "", "", "", "", "", "Kotlin", "", "", "")
+        )
+        coEvery { questionRepository.getByTags(any(), any(), any()) } returns Result.Success(emptyList())
+
+        val viewModel = ViewQuestionsViewModel(questionRepository, accountRepository, userPreferencesRepository)
+        advanceUntilIdle()
+
+        assertEquals(1, viewModel.uiState.value.pinnedQuestions.size)
+        assertEquals("Active", viewModel.uiState.value.pinnedQuestions[0].title)
+    }
+
+    @Test
     fun `accountId zero does not crash`() = runTest(testDispatcher) {
         coEvery { userPreferencesRepository.observeCurrentAccountId() } returns MutableStateFlow(0)
 

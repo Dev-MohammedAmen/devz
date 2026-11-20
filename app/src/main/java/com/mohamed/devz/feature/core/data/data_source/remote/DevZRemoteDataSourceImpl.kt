@@ -17,6 +17,9 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import java.util.stream.IntStream.range
 
+private fun escapeLike(value: String): String =
+    value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
 class DevZRemoteDataSourceImpl(
     private val db: Postgrest,
     private val storage: Storage,
@@ -98,12 +101,13 @@ class DevZRemoteDataSourceImpl(
             }
 
             override suspend fun searchAccounts(query: String): List<Account> {
+                val escaped = escapeLike(query)
                 return db.from(tableName)
                     .select {
                         filter {
                             or {
-                                like("username", "%$query%")
-                                like("full_name", "%$query%")
+                                like("username", "%$escaped%")
+                                like("full_name", "%$escaped%")
                             }
                         }
                     }
@@ -180,6 +184,7 @@ class DevZRemoteDataSourceImpl(
                 offset: Int,
                 limit: Int,
             ): List<Question> {
+                if (tags.isEmpty()) return emptyList()
                 return db.from(tableName)
                     .select {
                         range(offset, offset + limit - 1)
@@ -188,7 +193,7 @@ class DevZRemoteDataSourceImpl(
                             eq("is_hidden", false)
                             or {
                                 tags.forEach { tag ->
-                                    ilike("tags", "%$tag%")
+                                    ilike("tags", "%${escapeLike(tag)}%")
                                 }
                             }
                         }
@@ -209,6 +214,9 @@ class DevZRemoteDataSourceImpl(
                             column = orderBy,
                             order = if (ascending) Order.ASCENDING else Order.DESCENDING
                         )
+                        filter {
+                            eq("is_hidden", false)
+                        }
                     }
                     .decodeList()
             }
@@ -217,6 +225,9 @@ class DevZRemoteDataSourceImpl(
                 return db.from(tableName)
                     .select {
                         order(column = "pinned_until", order = Order.DESCENDING)
+                        filter {
+                            eq("is_hidden", false)
+                        }
                     }
                     .decodeList()
             }
@@ -226,6 +237,7 @@ class DevZRemoteDataSourceImpl(
                 offset: Int,
                 limit: Int,
             ): List<Question> {
+                val escaped = escapeLike(query)
                 return db.from(tableName)
                     .select {
                         range(offset, offset + limit - 1)
@@ -233,10 +245,10 @@ class DevZRemoteDataSourceImpl(
                         filter {
                             eq("is_hidden", false)
                             or {
-                                like("title", "%$query%")
-                                like("description", "%$query%")
-                                like("code", "%$query%")
-                                like("tags", "%$query%")
+                                like("title", "%$escaped%")
+                                like("description", "%$escaped%")
+                                like("code", "%$escaped%")
+                                like("tags", "%$escaped%")
                             }
                         }
                     }

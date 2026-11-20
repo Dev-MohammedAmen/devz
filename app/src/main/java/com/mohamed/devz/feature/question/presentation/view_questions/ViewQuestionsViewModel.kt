@@ -106,8 +106,7 @@ class ViewQuestionsViewModel @Inject constructor(
         viewModelScope.launch {
             when (val result = questionRepository.getPinnedQuestions()) {
                 is Result.Success -> {
-                    val now = java.time.LocalDateTime.now().toString()
-                    val pinned = result.data.filter { it.pinnedUntil != null && it.pinnedUntil >= now }
+                    val pinned = result.data.filter { isPinActive(it.pinnedUntil) }
                     cacheAuthors(pinned.map { it.accountId })
                     _uiState.update {
                         it.copy(
@@ -413,6 +412,21 @@ class ViewQuestionsViewModel @Inject constructor(
     }
 
     // ─── Helpers ──────────────────────────────────────────────────────
+
+    private fun isPinActive(pinnedUntil: String?): Boolean {
+        if (pinnedUntil.isNullOrBlank()) return false
+        val now = java.time.Instant.now()
+        return runCatching { java.time.Instant.parse(pinnedUntil).isAfter(now) }
+            .getOrElse {
+                runCatching { java.time.OffsetDateTime.parse(pinnedUntil).toInstant().isAfter(now) }
+                    .getOrElse {
+                        runCatching {
+                            java.time.LocalDateTime.parse(pinnedUntil)
+                                .toInstant(java.time.ZoneOffset.UTC).isAfter(now)
+                        }.getOrDefault(false)
+                    }
+            }
+    }
 
     private suspend fun cacheAuthors(accountIds: List<Int>) {
         val missingIds = accountIds.distinct() - accountCache.keys
