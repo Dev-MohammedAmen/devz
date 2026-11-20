@@ -95,6 +95,34 @@ class QuestionDetailsViewModelTest {
     }
 
     @Test
+    fun `load question waits for current account id before computing like state`() = runTest(testDispatcher) {
+        val accountIdFlow = MutableStateFlow(0)
+        coEvery { userPreferencesRepository.observeCurrentAccountId() } returns accountIdFlow
+        coEvery { questionRepository.getById(100) } returns Result.Success(
+            Question(100, "Test Title", "Test Body", "", 5, 3, "kotlin", 1, 42,
+                "2024-01-15T10:00:00Z", likedAccountIds = "1,20")
+        )
+        coEvery { accountRepository.getById(42) } returns Result.Success(
+            Account(42, "author", "Author Name", "", "", "https://example.com/avatar.jpg",
+                "", "", "", "", "")
+        )
+        coEvery { answerRepository.getByQuestionId(100) } returns Result.Success(emptyList())
+
+        val viewModel = QuestionDetailsViewModel(
+            questionRepository, answerRepository, accountRepository,
+            userPreferencesRepository, notificationRepository, fcmPushSender
+        )
+        advanceUntilIdle()
+        accountIdFlow.value = 1
+
+        viewModel.onAction(QuestionDetailsAction.LoadQuestion(100))
+        advanceUntilIdle()
+
+        assertEquals(1, viewModel.uiState.value.currentAccountId)
+        assertTrue(viewModel.uiState.value.question!!.isLiked)
+    }
+
+    @Test
     fun `load question with error shows error`() = runTest(testDispatcher) {
         coEvery { userPreferencesRepository.observeCurrentAccountId() } returns MutableStateFlow(1)
         coEvery { questionRepository.getById(999) } returns

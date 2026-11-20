@@ -63,6 +63,13 @@ class QuestionDetailsViewModel @Inject constructor(
         }
     }
 
+    private suspend fun ensureCurrentAccountId() {
+        if (currentAccountId == 0) {
+            currentAccountId = userPreferencesRepository.observeCurrentAccountId().first() ?: 0
+            _uiState.update { it.copy(currentAccountId = currentAccountId) }
+        }
+    }
+
     fun onAction(action: QuestionDetailsAction) {
         when (action) {
             is QuestionDetailsAction.LoadQuestion -> loadQuestion(action.questionId)
@@ -89,12 +96,13 @@ class QuestionDetailsViewModel @Inject constructor(
         val state = _uiState.value
         val question = state.question ?: return
         val questionId = currentQuestionId ?: return
-        if (currentAccountId == 0) return
         val wasLiked = question.isLiked
         val originalLikes = question.likes
         val originalLikedIds = question.likedAccountIds
 
         viewModelScope.launch {
+            ensureCurrentAccountId()
+            if (currentAccountId == 0) return@launch
             _uiState.update { it.copy(isLiking = true) }
             val currentLikedIds = if (wasLiked) {
                 originalLikedIds
@@ -177,6 +185,7 @@ class QuestionDetailsViewModel @Inject constructor(
     private fun loadQuestion(questionId: Int) {
         currentQuestionId = questionId
         viewModelScope.launch {
+            ensureCurrentAccountId()
             _uiState.update { it.copy(isLoading = true, error = null) }
             when (val questionResult = questionRepository.getById(questionId)) {
                 is Result.Success -> {
