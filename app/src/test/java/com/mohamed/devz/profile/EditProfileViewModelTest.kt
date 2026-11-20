@@ -1,5 +1,6 @@
 package com.mohamed.devz.profile
 
+import com.mohamed.devz.feature.core.data.mapper.toData
 import com.mohamed.devz.feature.core.domain.model.Account
 import com.mohamed.devz.feature.core.domain.repository.AccountRepository
 import com.mohamed.devz.feature.core.domain.repository.UserPreferencesRepository
@@ -7,8 +8,10 @@ import com.mohamed.devz.feature.core.domain.util.Result
 import com.mohamed.devz.feature.profile.presentation.edit_profile.EditProfileAction
 import com.mohamed.devz.feature.profile.presentation.edit_profile.EditProfileViewModel
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.slot
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -155,6 +158,50 @@ class EditProfileViewModelTest {
 
         assertTrue(onSavedCalled)
         assertEquals(false, viewModel.uiState.value.isLoading)
+    }
+
+    @Test
+    fun `save preserves privilege fields in updated account`() = runTest(testDispatcher) {
+        val account = Account(
+            id = 1, username = "johndoe", fullName = "John Doe", email = "john@test.com",
+            password = "pwd", imageUrl = "", bio = "Bio", techStack = "Kotlin",
+            githubUrl = "", linkedInUrl = "", websiteUrl = "", points = 42,
+            fcmToken = "token", followerIds = "2,3", followingIds = "4,5",
+            isBanned = false, isAdmin = true, isMainAdmin = true, isPro = true,
+            accountType = "company", phoneNumber = "+123456"
+        )
+        coEvery { userPreferencesRepository.observeCurrentAccountId() } returns MutableStateFlow(1)
+        coEvery { accountRepository.getById(1) } returns Result.Success(account)
+        coEvery { accountRepository.update(any()) } returns Result.Success(Unit)
+
+        val viewModel = EditProfileViewModel(accountRepository, userPreferencesRepository)
+        advanceUntilIdle()
+        viewModel.onAction(EditProfileAction.FullNameChanged("Jane Doe"))
+        viewModel.onAction(EditProfileAction.Save { })
+        advanceUntilIdle()
+
+        val slot = slot<Account>()
+        coVerify(exactly = 1) { accountRepository.update(capture(slot)) }
+        val saved = slot.captured
+        assertEquals("Jane Doe", saved.fullName)
+        assertEquals(account.isAdmin, saved.isAdmin)
+        assertEquals(account.isMainAdmin, saved.isMainAdmin)
+        assertEquals(account.isPro, saved.isPro)
+        assertEquals(account.isBanned, saved.isBanned)
+        assertEquals(account.accountType, saved.accountType)
+        assertEquals(account.phoneNumber, saved.phoneNumber)
+        assertEquals(account.points, saved.points)
+        assertEquals(account.fcmToken, saved.fcmToken)
+        assertEquals(account.followerIds, saved.followerIds)
+        assertEquals(account.followingIds, saved.followingIds)
+
+        val payload = saved.toData()
+        assertEquals(account.isAdmin, payload.isAdmin)
+        assertEquals(account.isMainAdmin, payload.isMainAdmin)
+        assertEquals(account.isPro, payload.isPro)
+        assertEquals(account.isBanned, payload.isBanned)
+        assertEquals(account.accountType, payload.accountType)
+        assertEquals(account.phoneNumber, payload.phoneNumber)
     }
 
     @Test

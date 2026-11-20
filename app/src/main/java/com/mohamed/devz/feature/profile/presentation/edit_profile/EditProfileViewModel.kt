@@ -25,6 +25,8 @@ class EditProfileViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(EditProfileState())
     val uiState = _uiState.asStateFlow()
 
+    private var currentAccount: Account? = null
+
     init {
         loadProfile()
     }
@@ -72,6 +74,7 @@ class EditProfileViewModel @Inject constructor(
             when (val result = accountRepository.getById(accountId)) {
                 is Result.Success -> {
                     val a = result.data
+                    currentAccount = a
                     _uiState.update {
                         it.copy(
                             id = a.id,
@@ -118,9 +121,13 @@ class EditProfileViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, error = null) }
             val state = _uiState.value
+            val base = currentAccount
+            if (base == null) {
+                _uiState.update { it.copy(isLoading = false, error = UiText.DynamicString("User not found")) }
+                return@launch
+            }
             val result = accountRepository.update(
-                Account(
-                    id = state.id,
+                base.copy(
                     username = state.username,
                     fullName = state.fullName,
                     email = state.email,
@@ -131,10 +138,6 @@ class EditProfileViewModel @Inject constructor(
                     githubUrl = state.github,
                     linkedInUrl = state.linkedin,
                     websiteUrl = state.website,
-                    followerIds = state.followerIds,
-                    followingIds = state.followingIds,
-                    isPro = state.isPro,
-                    isMainAdmin = state.isMainAdmin,
                 )
             )
             when (result) {
