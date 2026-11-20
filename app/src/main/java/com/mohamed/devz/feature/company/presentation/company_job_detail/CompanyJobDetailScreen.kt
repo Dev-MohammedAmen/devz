@@ -139,14 +139,14 @@ fun CompanyJobDetailContent(
 
             state.error != null && state.job == null -> {
                 ErrorState(
-                    message = state.error!!.asString(),
+                    message = state.error?.asString() ?: stringResource(R.string.something_went_wrong),
                     onRetry = onRetry,
                     retryLabel = stringResource(R.string.action_retry),
                 )
             }
 
             state.job != null -> {
-                val job = state.job!!
+                val job = state.job ?: return@Column
 
                 LazyColumn(
                     modifier = Modifier

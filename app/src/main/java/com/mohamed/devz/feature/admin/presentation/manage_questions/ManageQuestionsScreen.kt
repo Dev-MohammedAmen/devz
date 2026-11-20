@@ -113,13 +113,13 @@ fun ManageQuestionsContent(
             },
             text = {
                 Text(
-                    text = stringResource(R.string.admin_hide_question_message, state.targetHideQuestion!!.title),
+                    text = stringResource(R.string.admin_hide_question_message, state.targetHideQuestion?.title ?: ""),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             },
             confirmButton = {
                 Button(
-                    onClick = { onConfirmHide(state.targetHideQuestion!!) },
+                    onClick = { state.targetHideQuestion?.let { onConfirmHide(it) } },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.error,
                         contentColor = MaterialTheme.colorScheme.onError,

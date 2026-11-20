@@ -51,10 +51,10 @@ class FcmPushSender @Inject constructor(
             .bufferedReader().use { it.readText() }
         val obj = json.decodeFromString<JsonObject>(text)
         ServiceAccountConfig(
-            projectId = obj["project_id"]!!.jsonPrimitive.content,
-            privateKeyPem = obj["private_key"]!!.jsonPrimitive.content,
-            clientEmail = obj["client_email"]!!.jsonPrimitive.content,
-            tokenUri = obj["token_uri"]!!.jsonPrimitive.content,
+            projectId = requireNotNull(obj["project_id"]) { "fcm_service_account.json is missing project_id" }.jsonPrimitive.content,
+            privateKeyPem = requireNotNull(obj["private_key"]) { "fcm_service_account.json is missing private_key" }.jsonPrimitive.content,
+            clientEmail = requireNotNull(obj["client_email"]) { "fcm_service_account.json is missing client_email" }.jsonPrimitive.content,
+            tokenUri = requireNotNull(obj["token_uri"]) { "fcm_service_account.json is missing token_uri" }.jsonPrimitive.content,
         )
     }
 
@@ -156,8 +156,8 @@ class FcmPushSender @Inject constructor(
             setBody("grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=$jwt")
         }
         val result = json.decodeFromString<JsonObject>(response.bodyAsText())
-        val accessToken = result["access_token"]!!.jsonPrimitive.content
-        val expiresIn = result["expires_in"]!!.jsonPrimitive.content.toLong()
+        val accessToken = requireNotNull(result["access_token"]) { "FCM token response is missing access_token" }.jsonPrimitive.content
+        val expiresIn = requireNotNull(result["expires_in"]) { "FCM token response is missing expires_in" }.jsonPrimitive.content.toLong()
         cachedAccessToken = Pair(accessToken, now + expiresIn)
         return accessToken
     }

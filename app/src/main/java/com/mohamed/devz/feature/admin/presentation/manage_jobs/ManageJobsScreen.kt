@@ -128,8 +128,8 @@ fun ManageJobsContent(
                 Text(
                     text = stringResource(
                         R.string.admin_approve_job_message,
-                        state.targetJob!!.title,
-                        state.targetJob!!.companyName,
+                        state.targetJob?.title ?: "",
+                        state.targetJob?.companyName ?: "",
                     ),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

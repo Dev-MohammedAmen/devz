@@ -174,7 +174,7 @@ fun JobDetailContent(
             state.error != null && state.job == null -> {
                 Box(modifier = Modifier.fillMaxSize().padding(paddingValues)) {
                     ErrorState(
-                        message = state.error!!.asString(),
+                        message = state.error?.asString() ?: stringResource(R.string.something_went_wrong),
                         onRetry = onRetry,
                         retryLabel = stringResource(R.string.action_retry),
                     )
@@ -182,7 +182,7 @@ fun JobDetailContent(
             }
 
             state.job != null -> {
-                val job = state.job!!
+                val job = state.job ?: return@Scaffold
 
                 Column(
                     modifier = Modifier

@@ -111,7 +111,7 @@ fun ManageAnswersContent(
             },
             confirmButton = {
                 Button(
-                    onClick = { onConfirmDelete(state.targetDeleteAnswer!!) },
+                    onClick = { state.targetDeleteAnswer?.let { onConfirmDelete(it) } },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.error,
                         contentColor = MaterialTheme.colorScheme.onError,

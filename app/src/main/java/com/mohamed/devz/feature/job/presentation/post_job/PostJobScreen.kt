@@ -202,7 +202,7 @@ fun PostJobContent(
             if (state.error != null) {
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = state.error!!.asString(),
+                    text = state.error?.asString() ?: stringResource(R.string.something_went_wrong),
                     color = MaterialTheme.colorScheme.error,
                     fontSize = 13.sp,
                 )

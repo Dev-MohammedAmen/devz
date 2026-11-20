@@ -136,13 +136,13 @@ fun ManageUsersContent(
             },
             text = {
                 Text(
-                    text = stringResource(R.string.admin_ban_message, state.targetBanAccount!!.username),
+                    text = stringResource(R.string.admin_ban_message, state.targetBanAccount?.username ?: ""),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             },
             confirmButton = {
                 Button(
-                    onClick = { onConfirmBan(state.targetBanAccount!!) },
+                    onClick = { state.targetBanAccount?.let { onConfirmBan(it) } },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.error,
                         contentColor = MaterialTheme.colorScheme.onError,
@@ -160,7 +160,7 @@ fun ManageUsersContent(
     }
 
     if (state.showProDialog && state.targetProAccount != null) {
-        val isPro = state.targetProAccount!!.isPro
+        val isPro = state.targetProAccount?.isPro ?: false
         AlertDialog(
             onDismissRequest = onDismissProDialog,
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -175,14 +175,14 @@ fun ManageUsersContent(
                 Text(
                     text = stringResource(
                         if (isPro) R.string.admin_pro_remove_message else R.string.admin_pro_make_message,
-                        state.targetProAccount!!.username,
+                        state.targetProAccount?.username ?: "",
                     ),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             },
             confirmButton = {
                 Button(
-                    onClick = { onConfirmPro(state.targetProAccount!!) },
+                    onClick = { state.targetProAccount?.let { onConfirmPro(it) } },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                 ) {
                     Text(stringResource(if (isPro) R.string.action_remove else R.string.admin_pro_make_title))
@@ -197,7 +197,7 @@ fun ManageUsersContent(
     }
 
     if (state.showAdminDialog && state.targetAdminAccount != null) {
-        val isAdmin = state.targetAdminAccount!!.isAdmin
+        val isAdmin = state.targetAdminAccount?.isAdmin ?: false
         AlertDialog(
             onDismissRequest = onDismissAdminDialog,
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -212,14 +212,14 @@ fun ManageUsersContent(
                 Text(
                     text = stringResource(
                         if (isAdmin) R.string.admin_admin_remove_message else R.string.admin_admin_make_message,
-                        state.targetAdminAccount!!.username,
+                        state.targetAdminAccount?.username ?: "",
                     ),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             },
             confirmButton = {
                 Button(
-                    onClick = { onConfirmAdmin(state.targetAdminAccount!!) },
+                    onClick = { state.targetAdminAccount?.let { onConfirmAdmin(it) } },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                 ) {
                     Text(stringResource(if (isAdmin) R.string.action_remove else R.string.admin_admin_make_title))

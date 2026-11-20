@@ -182,7 +182,7 @@ fun QuestionDetailContent(
                     ) {
                         if (state.error != null) {
                             ErrorState(
-                                message = state.error!!.asString(),
+                                message = state.error?.asString() ?: stringResource(R.string.something_went_wrong),
                                 onRetry = onRetryLoad,
                                 retryLabel = stringResource(R.string.action_retry),
                             )
@@ -191,7 +191,7 @@ fun QuestionDetailContent(
                         }
                     }
                 } else {
-                    val question = state.question!!
+                    val question = state.question ?: return@Column
                     QuestionContent(
                         question = question,
                         answers = state.answers,

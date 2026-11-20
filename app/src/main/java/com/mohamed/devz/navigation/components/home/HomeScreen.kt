@@ -128,7 +128,7 @@ fun HomeScreen(
                 onJobClick = navigateToCompanyJobDetail,
                 onLogout = onLogout,
                 modifier = modifier,
-                viewModel = companyViewModel!!,
+                viewModel = companyViewModel ?: return,
             )
             return
         }

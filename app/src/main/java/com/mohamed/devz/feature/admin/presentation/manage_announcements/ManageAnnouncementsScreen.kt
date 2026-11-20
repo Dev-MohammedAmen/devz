@@ -110,7 +110,7 @@ fun ManageAnnouncementsContent(
     snackbarHostState: SnackbarHostState,
 ) {
     if (state.showDeleteDialog && state.targetDeleteNotification != null) {
-        val parts = state.targetDeleteNotification!!.message.split("\n", limit = 2)
+        val parts = (state.targetDeleteNotification?.message ?: "").split("\n", limit = 2)
         val title = parts.getOrElse(0) { "" }
         AlertDialog(
             onDismissRequest = onDismissDeleteDialog,
@@ -130,7 +130,7 @@ fun ManageAnnouncementsContent(
             },
             confirmButton = {
                 Button(
-                    onClick = { onConfirmDelete(state.targetDeleteNotification!!) },
+                    onClick = { state.targetDeleteNotification?.let { onConfirmDelete(it) } },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.error,
                         contentColor = MaterialTheme.colorScheme.onError,

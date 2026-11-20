@@ -163,7 +163,7 @@ fun NotificationsContent(
 
                     state.error != null && notifications.isEmpty() -> {
                         ErrorState(
-                            message = state.error!!.asString(),
+                            message = state.error?.asString() ?: stringResource(R.string.something_went_wrong),
                             onRetry = onRefresh,
                             retryLabel = stringResource(R.string.action_retry),
                         )

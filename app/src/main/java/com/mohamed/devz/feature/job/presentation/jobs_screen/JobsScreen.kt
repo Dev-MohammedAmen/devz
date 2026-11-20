@@ -110,7 +110,7 @@ fun JobsScreen(
 
             uiState.error != null -> {
                 ErrorState(
-                    message = uiState.error!!.asString(),
+                    message = uiState.error?.asString() ?: stringResource(R.string.something_went_wrong),
                     onRetry = { viewModel.onAction(JobsAction.Refresh) },
                     retryLabel = stringResource(R.string.action_retry),
                 )
