@@ -42,6 +42,7 @@ class ViewQuestionsViewModelTest {
         questionRepository = mockk()
         accountRepository = mockk()
         userPreferencesRepository = mockk()
+        coEvery { questionRepository.getPinnedQuestions() } returns Result.Success(emptyList())
         accountCache.clear()
         updateLanguageTypeCache(emptyList())
     }

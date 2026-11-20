@@ -51,6 +51,9 @@ class QuestionDetailsViewModelTest {
         userPreferencesRepository = mockk()
         notificationRepository = mockk()
         fcmPushSender = mockk()
+        coEvery { accountRepository.getById(1) } returns Result.Success(
+            Account(1, "me", "Me", "", "", "", "", "", "", "", websiteUrl = "")
+        )
     }
 
     @After
@@ -154,7 +157,8 @@ class QuestionDetailsViewModelTest {
         val currentAccount = Account(1, "me", "Me", "", "", "", "", "", "", "", websiteUrl = "")
         coEvery { userPreferencesRepository.observeCurrentAccountId() } returns MutableStateFlow(1)
         coEvery { questionRepository.getById(100) } returns Result.Success(
-            Question(100, "Title", "Body", "", 5, 0, "", 1, 2, "2024-01-15T10:00:00Z", "10,20")
+            Question(100, "Title", "Body", "", 5, 0, "", 1, 2,
+                "2024-01-15T10:00:00Z", likedAccountIds = "10,20")
         )
         coEvery { accountRepository.getById(2) } returns Result.Success(
             Account(2, "a", "Author", "", "", "", "", "", "", "", "")

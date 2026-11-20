@@ -22,10 +22,15 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
+@RunWith(RobolectricTestRunner::class)
+@Config(manifest = Config.NONE, sdk = [34])
 @OptIn(ExperimentalCoroutinesApi::class)
 class SignUpViewModelTest {
 
@@ -72,7 +77,7 @@ class SignUpViewModelTest {
         viewModel.onAction(SignUpAction.ConfirmPasswordChanged("pass2"))
         viewModel.onAction(SignUpAction.RegisterClicked(onSuccess = { }))
 
-        assertNotNull(viewModel.uiState.value.error)
+        assertNotNull(viewModel.uiState.value.confirmPasswordError)
         assertEquals(false, viewModel.uiState.value.isLoading)
     }
 
