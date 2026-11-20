@@ -9,8 +9,10 @@ import com.mohamed.devz.feature.core.domain.util.Result
 import com.mohamed.devz.feature.question.presentation.add_edit_question.AddEditQuestionAction
 import com.mohamed.devz.feature.question.presentation.add_edit_question.AddEditQuestionViewModel
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.slot
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -161,6 +163,49 @@ class AddEditQuestionViewModelTest {
 
         assertTrue(onSuccessCalled)
         assertEquals(false, viewModel.uiState.value.isLoading)
+    }
+
+    @Test
+    fun `loading another user's question is blocked`() = runTest(testDispatcher) {
+        coEvery { languageTypeRepository.getAll() } returns Result.Success(emptyList())
+        coEvery { userPreferencesRepository.observeCurrentAccountId() } returns MutableStateFlow(1)
+        coEvery { questionRepository.getById(10) } returns Result.Success(
+            Question(10, "Title", "Body", "", 0, 0, "", 1, 99, null, "")
+        )
+
+        val viewModel = AddEditQuestionViewModel(questionRepository, languageTypeRepository, userPreferencesRepository)
+        advanceUntilIdle()
+        viewModel.onAction(AddEditQuestionAction.LoadQuestion(10))
+        advanceUntilIdle()
+
+        assertNotNull(viewModel.uiState.value.error)
+        assertFalse(viewModel.uiState.value.isEdit)
+        assertEquals(null, viewModel.uiState.value.editQuestionId)
+        coVerify(exactly = 0) { questionRepository.update(any()) }
+    }
+
+    @Test
+    fun `publishing an edit preserves the original author id`() = runTest(testDispatcher) {
+        val accountIdFlow = MutableStateFlow(1)
+        coEvery { languageTypeRepository.getAll() } returns Result.Success(emptyList())
+        coEvery { userPreferencesRepository.observeCurrentAccountId() } returns accountIdFlow
+        coEvery { questionRepository.getById(10) } returns Result.Success(
+            Question(10, "Original", "Body", "", 0, 0, "tag", 1, 1, null, "")
+        )
+        coEvery { questionRepository.update(any()) } returns Result.Success(Unit)
+
+        val viewModel = AddEditQuestionViewModel(questionRepository, languageTypeRepository, userPreferencesRepository)
+        advanceUntilIdle()
+        viewModel.onAction(AddEditQuestionAction.LoadQuestion(10))
+        advanceUntilIdle()
+        accountIdFlow.value = 0
+
+        viewModel.onAction(AddEditQuestionAction.Publish { })
+        advanceUntilIdle()
+
+        val slot = slot<Question>()
+        coVerify(exactly = 1) { questionRepository.update(capture(slot)) }
+        assertEquals(1, slot.captured.accountId)
     }
 
     @Test

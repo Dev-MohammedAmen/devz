@@ -27,6 +27,8 @@ class AddEditQuestionViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(AddEditQuestionState())
     val uiState = _uiState.asStateFlow()
 
+    private var originalAccountId: Int? = null
+
     init {
         loadLanguageTypes()
     }
@@ -71,9 +73,23 @@ class AddEditQuestionViewModel @Inject constructor(
     private fun loadQuestion(questionId: Int) {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, isEdit = true, editQuestionId = questionId) }
+            val currentAccountId = userPreferencesRepository.observeCurrentAccountId().first() ?: 0
             when (val result = questionRepository.getById(questionId)) {
                 is Result.Success -> {
                     val q = result.data
+                    if (q.accountId != currentAccountId) {
+                        originalAccountId = null
+                        _uiState.update {
+                            it.copy(
+                                isEdit = false,
+                                editQuestionId = null,
+                                isLoading = false,
+                                error = UiText.DynamicString("You can only edit your own questions"),
+                            )
+                        }
+                        return@launch
+                    }
+                    originalAccountId = q.accountId
                     _uiState.update {
                         it.copy(
                             title = q.title,
@@ -115,6 +131,15 @@ class AddEditQuestionViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, error = null) }
             val state = _uiState.value
+            if (state.isEdit && originalAccountId == null) {
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        error = UiText.DynamicString("You can only edit your own questions"),
+                    )
+                }
+                return@launch
+            }
             val currentAccountId = userPreferencesRepository.observeCurrentAccountId().first() ?: 0
             val question = Question(
                 id = state.editQuestionId ?: 0,
@@ -125,7 +150,7 @@ class AddEditQuestionViewModel @Inject constructor(
                 answersCount = state.answersCount,
                 tags = state.tags.joinToString(","),
                 langTypeId = state.selectedLangTypeId,
-                accountId = currentAccountId,
+                accountId = if (state.isEdit) originalAccountId!! else currentAccountId,
                 createdAt = state.createdAt,
                 updatedAt = if (state.isEdit) java.time.LocalDateTime.now().toString() else null,
                 likedAccountIds = state.likedAccountIds,
