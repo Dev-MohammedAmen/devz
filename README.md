@@ -273,7 +273,7 @@ Each feature follows the same four-file shape:
 | Serialization | kotlinx.serialization 1.11.0 |
 | Navigation | Compose Navigation — type-safe `@Serializable` routes |
 | Screenshot testing | Roborazzi 1.76 + Robolectric 4.17 |
-| Build | AGP 9.0.1 · Gradle · JDK 21 |
+| Build | AGP 9.0.1 · Gradle 9.1.0 · JDK 21 |
 | Min / Target SDK | **26 / 36** |
 
 ---

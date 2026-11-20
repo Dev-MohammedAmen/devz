@@ -85,6 +85,39 @@ android {
     }
 }
 
+tasks.register("checkDocVersions") {
+    group = "verification"
+    description = "Fails when README toolchain versions drift from the version catalog or wrapper."
+    doLast {
+        val catalog = rootProject.file("gradle/libs.versions.toml").readText()
+        fun catalogVersion(key: String): String =
+            Regex("""^$key\s*=\s*"([^"]+)"""", RegexOption.MULTILINE)
+                .find(catalog)?.groupValues?.get(1)
+                ?: throw GradleException("Missing '$key' in gradle/libs.versions.toml")
+
+        val wrapper = rootProject.file("gradle/wrapper/gradle-wrapper.properties").readText()
+        val gradleVersion = Regex("""gradle-(\d+\.\d+\.\d+)-bin""")
+            .find(wrapper)?.groupValues?.get(1)
+            ?: throw GradleException("Could not read Gradle version from gradle-wrapper.properties")
+
+        val readme = rootProject.file("README.md").readText()
+        mapOf(
+            "Kotlin" to catalogVersion("kotlin"),
+            "AGP" to catalogVersion("agp"),
+            "Gradle" to gradleVersion,
+            "Compose BOM" to catalogVersion("composeBom").substringBeforeLast('.'),
+        ).forEach { (label, version) ->
+            if (!readme.contains(version)) {
+                throw GradleException("README '$label' is stale: expected '$version' to be declared in README.md")
+            }
+        }
+    }
+}
+
+tasks.named("check") {
+    dependsOn("checkDocVersions")
+}
+
 tasks.withType<Test>().configureEach {
     systemProperty("robolectric.graphicsMode", "NATIVE")
     systemProperty("roborazzi.test.record", "true")
