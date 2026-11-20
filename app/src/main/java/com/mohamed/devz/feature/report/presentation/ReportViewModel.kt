@@ -10,6 +10,7 @@ import com.mohamed.devz.feature.core.domain.repository.NotificationRepository
 import com.mohamed.devz.feature.core.domain.repository.NotificationTypeRepository
 import com.mohamed.devz.feature.core.domain.repository.ReportRepository
 import com.mohamed.devz.feature.core.domain.repository.UserPreferencesRepository
+import com.mohamed.devz.feature.core.domain.util.Error
 import com.mohamed.devz.feature.core.domain.util.Result
 import com.mohamed.devz.feature.core.domain.util.toUIText
 import com.mohamed.devz.feature.core.presentation.util.UiText
@@ -103,7 +104,12 @@ class ReportViewModel @Inject constructor(
                     _uiState.update { it.copy(isSubmitting = false, submitted = true, error = null) }
                 }
                 is Result.Error -> {
-                    _uiState.update { it.copy(error = result.error.toUIText(), isSubmitting = false) }
+                    val error = if (result.error is Error.Conflict) {
+                        UiText.DynamicString("You have already reported this.")
+                    } else {
+                        result.error.toUIText()
+                    }
+                    _uiState.update { it.copy(error = error, isSubmitting = false) }
                 }
             }
         }

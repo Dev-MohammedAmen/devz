@@ -20,7 +20,10 @@ class ReportRepositoryImpl @Inject constructor(
             val data = remoteDataSource.report.insertReport(report.toData())
             Result.Success(data.toDomain())
         } catch (e: PostgrestRestException) {
-            Result.Error(Error.Unknown("Database error"))
+            when (e.statusCode) {
+                409 -> Result.Error(Error.Conflict)
+                else -> Result.Error(Error.Unknown("Database error"))
+            }
         } catch (e: IOException) {
             Result.Error(Error.Network)
         } catch (e: Exception) {
