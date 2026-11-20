@@ -11,7 +11,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -20,6 +19,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.mohamed.devz.PendingDeepLink
 import com.mohamed.devz.feature.authentication.presentation.AuthScreen
 import com.mohamed.devz.feature.onboarding.presentation.OnboardingScreen
 import com.mohamed.devz.feature.profile.presentation.edit_profile.EditProfileScreen
@@ -43,18 +43,16 @@ import com.mohamed.devz.feature.admin.presentation.manage_reports.ManageReportsS
 import com.mohamed.devz.feature.settings.presentation.SettingsScreen
 import com.mohamed.devz.navigation.components.home.HomeScreen
 import com.mohamed.devz.navigation.components.home.HomeViewModel
+import kotlinx.coroutines.flow.StateFlow
 
 @Composable
 fun DevzNavHost(
     modifier: Modifier = Modifier,
-    pendingQuestionId: Int? = null,
-    pendingActorId: Int? = null,
-    pendingJobId: Int? = null,
-    pendingReportId: Int? = null,
+    pendingDeepLink: StateFlow<PendingDeepLink?>,
+    onDeepLinkHandled: () -> Unit,
 ) {
     val navController = rememberNavController()
     var profileRefreshCounter by remember { mutableIntStateOf(0) }
-    var handledDeepLink by remember { mutableStateOf(false) }
 
     NavHost(
         navController = navController,
@@ -137,27 +135,16 @@ fun DevzNavHost(
                 .getStateFlow("switchToProfileTab", false)
                 .collectAsState()
 
-            LaunchedEffect(pendingQuestionId, pendingActorId, pendingJobId, pendingReportId) {
-                if (!handledDeepLink) {
-                    when {
-                        pendingReportId != null -> {
-                            handledDeepLink = true
-                            navController.navigate(Route.ManageReports)
-                        }
-                        pendingActorId != null -> {
-                            handledDeepLink = true
-                            navController.navigate(Route.Profile(pendingActorId))
-                        }
-                        pendingQuestionId != null -> {
-                            handledDeepLink = true
-                            navController.navigate(Route.QuestionDetails(pendingQuestionId))
-                        }
-                        pendingJobId != null -> {
-                            handledDeepLink = true
-                            navController.navigate(Route.JobDetail(pendingJobId))
-                        }
-                    }
+            val pendingLink by pendingDeepLink.collectAsState()
+            LaunchedEffect(pendingLink) {
+                val link = pendingLink ?: return@LaunchedEffect
+                when {
+                    link.reportId != null -> navController.navigate(Route.ManageReports)
+                    link.actorId != null -> navController.navigate(Route.Profile(link.actorId))
+                    link.questionId != null -> navController.navigate(Route.QuestionDetails(link.questionId))
+                    link.jobId != null -> navController.navigate(Route.JobDetail(link.jobId))
                 }
+                onDeepLinkHandled()
             }
 
             HomeScreen(

@@ -37,13 +37,23 @@ import com.mohamed.devz.ui.theme.QBg
 import com.mohamed.devz.ui.theme.ThemeMode
 import dagger.hilt.android.AndroidEntryPoint
 import jakarta.inject.Inject
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
+
+data class PendingDeepLink(
+    val questionId: Int? = null,
+    val actorId: Int? = null,
+    val jobId: Int? = null,
+    val reportId: Int? = null,
+)
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
     @Inject
     lateinit var userPreferencesRepository: UserPreferencesRepository
+
+    private val _pendingDeepLink = MutableStateFlow<PendingDeepLink?>(null)
 
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -55,10 +65,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val pendingQuestionId = intent?.getIntExtra("questionId", 0)?.takeIf { it > 0 }
-        val pendingActorId = intent?.getIntExtra("actorId", 0)?.takeIf { it > 0 }
-        val pendingJobId = intent?.getIntExtra("jobId", 0)?.takeIf { it > 0 }
-        val pendingReportId = intent?.getIntExtra("reportId", 0)?.takeIf { it > 0 }
+        parseDeepLink(intent)
 
         if (intent?.getBooleanExtra(DevzFirebaseMessagingService.EXTRA_REQUEST_PERMISSION, false) == true) {
             requestNotificationPermission()
@@ -94,10 +101,8 @@ class MainActivity : AppCompatActivity() {
                     contentWindowInsets = WindowInsets.safeDrawing
                 ) { innerPadding ->
                     DevzNavHost(
-                        pendingQuestionId = pendingQuestionId,
-                        pendingActorId = pendingActorId,
-                        pendingJobId = pendingJobId,
-                        pendingReportId = pendingReportId,
+                        pendingDeepLink = _pendingDeepLink,
+                        onDeepLinkHandled = { _pendingDeepLink.value = null },
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(innerPadding)
@@ -123,9 +128,20 @@ class MainActivity : AppCompatActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        setIntent(intent)
+        parseDeepLink(intent)
         if (intent.getBooleanExtra(DevzFirebaseMessagingService.EXTRA_REQUEST_PERMISSION, false)) {
             requestNotificationPermission()
         }
+    }
+
+    private fun parseDeepLink(intent: Intent?) {
+        _pendingDeepLink.value = PendingDeepLink(
+            questionId = intent?.getIntExtra("questionId", 0)?.takeIf { it > 0 },
+            actorId = intent?.getIntExtra("actorId", 0)?.takeIf { it > 0 },
+            jobId = intent?.getIntExtra("jobId", 0)?.takeIf { it > 0 },
+            reportId = intent?.getIntExtra("reportId", 0)?.takeIf { it > 0 },
+        )
     }
 
     private fun requestNotificationPermission() {
