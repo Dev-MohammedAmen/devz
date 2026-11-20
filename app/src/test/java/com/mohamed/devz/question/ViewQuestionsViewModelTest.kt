@@ -11,12 +11,14 @@ import com.mohamed.devz.feature.question.presentation.view_questions.ViewQuestio
 import com.mohamed.devz.feature.question.presentation.view_questions.util.accountCache
 import com.mohamed.devz.feature.question.presentation.view_questions.util.updateLanguageTypeCache
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -139,6 +141,38 @@ class ViewQuestionsViewModelTest {
         viewModel.onAction(ViewQuestionsAction.Refresh)
         advanceUntilIdle()
         assertEquals(false, viewModel.uiState.value.isRefreshing)
+    }
+
+    @Test
+    fun `search paging offsets author questions and uses primary results for hasMore`() = runTest(testDispatcher) {
+        val currentAccount = Account(1, "me", "Me", "", "", "", "", "Kotlin", "", "", "")
+        val matchedAccount = Account(2, "author", "Author", "", "", "", "", "", "", "", "")
+        val firstPage = (1..10).map { i ->
+            Question(i, "Q$i", "Body", "", 0, 0, "", 1, 1, "2024-01-15T10:00:00Z", "")
+        }
+        coEvery { userPreferencesRepository.observeCurrentAccountId() } returns MutableStateFlow(1)
+        coEvery { accountRepository.getById(1) } returns Result.Success(currentAccount)
+        coEvery { accountRepository.getById(2) } returns Result.Success(matchedAccount)
+        coEvery { questionRepository.getByTags(any(), any(), any()) } returns Result.Success(emptyList())
+        coEvery { questionRepository.search("kotlin", 0, 10) } returns Result.Success(firstPage)
+        coEvery { questionRepository.search("kotlin", 10, 10) } returns Result.Success(listOf(firstPage[0]))
+        coEvery { accountRepository.searchAccounts("kotlin") } returns Result.Success(listOf(matchedAccount))
+        coEvery { questionRepository.getByAccountIds(listOf(2), 0, 10) } returns Result.Success(listOf(firstPage[0]))
+        coEvery { questionRepository.getByAccountIds(listOf(2), 10, 10) } returns Result.Success(listOf(firstPage[1]))
+
+        val viewModel = ViewQuestionsViewModel(questionRepository, accountRepository, userPreferencesRepository)
+        advanceUntilIdle()
+        viewModel.onAction(ViewQuestionsAction.SearchQueryChanged("kotlin"))
+        advanceTimeBy(600)
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.hasMore)
+
+        viewModel.onAction(ViewQuestionsAction.LoadNextPage)
+        advanceUntilIdle()
+
+        coVerify(exactly = 1) { questionRepository.getByAccountIds(listOf(2), 10, 10) }
+        coVerify(exactly = 1) { questionRepository.getByAccountIds(listOf(2), 0, 10) }
+        assertFalse(viewModel.uiState.value.hasMore)
     }
 
     @Test

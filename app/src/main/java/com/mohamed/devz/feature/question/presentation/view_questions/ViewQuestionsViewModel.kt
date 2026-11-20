@@ -361,7 +361,7 @@ class ViewQuestionsViewModel @Inject constructor(
             val accountIds = (accountResult as? Result.Success)?.data?.map { it.id } ?: emptyList()
 
             val accountQuestions = if (accountIds.isNotEmpty()) {
-                val result = questionRepository.getByAccountIds(accountIds, 0, PAGE_SIZE)
+                val result = questionRepository.getByAccountIds(accountIds, offset, PAGE_SIZE)
                 (result as? Result.Success)?.data ?: emptyList()
             } else emptyList()
 
@@ -378,7 +378,7 @@ class ViewQuestionsViewModel @Inject constructor(
                         it.copy(
                             questions = if (page == 0) uiModels else it.questions + uiModels,
                             currentPage = page,
-                            hasMore = allQuestions.size == PAGE_SIZE,
+                            hasMore = qResult.data.size == PAGE_SIZE,
                             isLoading = false,
                             isLoadingMore = false,
                         )
