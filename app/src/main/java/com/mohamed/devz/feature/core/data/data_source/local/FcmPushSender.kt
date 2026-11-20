@@ -2,7 +2,6 @@ package com.mohamed.devz.feature.core.data.data_source.local
 
 import android.content.Context
 import android.util.Log
-import com.mohamed.devz.R
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.android.Android
@@ -26,6 +25,7 @@ import kotlinx.serialization.json.putJsonObject
 import java.security.KeyFactory
 import java.security.PrivateKey
 import java.security.Signature
+import java.io.File
 import java.security.spec.PKCS8EncodedKeySpec
 import java.util.Base64
 import jakarta.inject.Inject
@@ -51,8 +51,24 @@ class FcmPushSender @Inject constructor(
     )
 
     private val config: ServiceAccountConfig by lazy {
-        val text = context.resources.openRawResource(R.raw.fcm_service_account)
-            .bufferedReader().use { it.readText() }
+        // The key is not a compile-time resource so a clean checkout builds without it.
+        val rawId = context.resources.getIdentifier(
+            SERVICE_ACCOUNT_FILE_NAME.removeSuffix(".json"),
+            "raw",
+            context.packageName,
+        )
+        val text = if (rawId != 0) {
+            context.resources.openRawResource(rawId).bufferedReader().use { it.readText() }
+        } else {
+            val deployedFile = File(context.filesDir, SERVICE_ACCOUNT_FILE_NAME)
+            if (!deployedFile.exists()) {
+                throw IllegalStateException(
+                    "Missing FCM service account. Add 'app/src/main/res/raw/$SERVICE_ACCOUNT_FILE_NAME' " +
+                        "locally or push it to '${deployedFile.absolutePath}'."
+                )
+            }
+            deployedFile.readText()
+        }
         val obj = json.decodeFromString<JsonObject>(text)
         ServiceAccountConfig(
             projectId = requireNotNull(obj["project_id"]) { "fcm_service_account.json is missing project_id" }.jsonPrimitive.content,
@@ -210,5 +226,9 @@ class FcmPushSender @Inject constructor(
 
     private fun base64UrlEncode(bytes: ByteArray): String {
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes)
+    }
+
+    companion object {
+        const val SERVICE_ACCOUNT_FILE_NAME = "fcm_service_account.json"
     }
 }

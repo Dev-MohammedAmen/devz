@@ -409,20 +409,32 @@ git clone https://github.com/mohammed-amin20/devz.git
 cd devz
 ```
 
-**2. Add Supabase credentials** — create `local.properties` in the project root:
-```properties
-SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_ANON_KEY=your-anon-key
+**2. Add Supabase credentials** — supply `SUPABASE_URL` and `SUPABASE_ANON_KEY`
+through one of these sources, in order of precedence:
+```bash
+# environment variables (preferred for CI)
+SUPABASE_URL=... SUPABASE_ANON_KEY=... ./gradlew assembleDebug
+
+# Gradle properties
+./gradlew assembleDebug -PSUPABASE_URL=... -PSUPABASE_ANON_KEY=...
+
+# or copy local.properties.example to local.properties and fill in the values
 ```
-> Read at build time and exposed as `BuildConfig.SUPABASE_URL` / `BuildConfig.ANON_KEY`.
+> Missing values fail configuration with a message naming the exact property and
+> file. Values are exposed as `BuildConfig.SUPABASE_URL` / `BuildConfig.SUPABASE_ANON_KEY`.
 
-**3. Add Firebase config** — drop your `google-services.json` into `app/`.
+**3. Add Firebase config (optional for local builds)** — drop your
+`google-services.json` into `app/` to enable FCM. The plugin is applied only when
+that file exists, so a checkout without it still builds (push will not initialize).
 
-**4. Add the FCM service account** — place the service-account JSON at
-`app/src/main/res/raw/fcm_service_account.json` (used by `FcmPushSender` for
-server-side pushes).
+**4. Add the FCM service account (runtime only)** — `FcmPushSender` reads
+`app/src/main/res/raw/fcm_service_account.json` when present in a local build, or
+`fcm_service_account.json` from the app's files directory on a device. Neither
+file is committed.
 
-**5. Apply migrations** — run `sql/001…004` in order in the Supabase SQL editor.
+**5. Apply migrations** — run `sql/001…005` in order in the Supabase SQL editor.
+`005_report_unique_index.sql` removes existing duplicate reports before adding the
+unique index.
 
 **6. Build & run**
 ```bash

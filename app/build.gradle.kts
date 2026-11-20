@@ -6,12 +6,44 @@ plugins {
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
     alias(libs.plugins.kotlinx.serialization)
-    alias(libs.plugins.google.gms.google.services)
+    alias(libs.plugins.google.gms.google.services) apply false
 }
 
-val localProperties = rootProject.file("local.properties").inputStream().use {
-    Properties().apply { load(it) }
+// Firebase config is optional so a clean checkout can still configure/build.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
 }
+
+val localPropertiesFile = rootProject.file("local.properties")
+val localProperties = Properties().apply {
+    if (localPropertiesFile.exists()) {
+        localPropertiesFile.inputStream().use { load(it) }
+    }
+}
+
+fun requiredConfigValue(name: String): String {
+    val fromProperty = providers.gradleProperty(name)
+    val value = if (fromProperty.isPresent) {
+        fromProperty.get()
+    } else {
+        System.getenv(name) ?: localProperties.getProperty(name)
+    }
+    if (value.isNullOrBlank()) {
+        val fileHint = if (localPropertiesFile.exists()) {
+            "add '$name' to '${localPropertiesFile.absolutePath}'"
+        } else {
+            "create '${localPropertiesFile.absolutePath}' from 'local.properties.example' with '$name'"
+        }
+        throw GradleException(
+            "Missing required config property '$name'. Either $fileHint, " +
+                "pass -P$name=..., or set the $name environment variable."
+        )
+    }
+    return value
+}
+
+val supabaseUrl = requiredConfigValue("SUPABASE_URL")
+val supabaseAnonKey = requiredConfigValue("SUPABASE_ANON_KEY")
 
 android {
     namespace = "com.mohamed.devz"
@@ -25,8 +57,8 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "SUPABASE_URL", "\"${localProperties.getProperty("SUPABASE_URL")}\"")
-        buildConfigField("String", "SUPABASE_ANON_KEY", "\"${localProperties.getProperty("SUPABASE_ANON_KEY")}\"")
+        buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
+        buildConfigField("String", "SUPABASE_ANON_KEY", "\"$supabaseAnonKey\"")
     }
 
     buildTypes {
