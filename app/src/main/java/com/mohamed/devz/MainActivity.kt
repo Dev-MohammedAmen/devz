@@ -1,8 +1,6 @@
 package com.mohamed.devz
 
 import android.Manifest
-import android.annotation.SuppressLint
-import android.app.PendingIntent
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -24,8 +22,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.core.app.NotificationCompat
-import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
 import com.mohamed.devz.feature.core.data.data_source.remote.DevzFirebaseMessagingService
@@ -57,11 +53,7 @@ class MainActivity : AppCompatActivity() {
 
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
-    ) { granted ->
-        if (granted) {
-            showPendingNotification()
-        }
-    }
+    ) { /* Notifications are posted by the service; nothing to replay here. */ }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -145,51 +137,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun requestNotificationPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-                != PackageManager.PERMISSION_GRANTED
-            ) {
-                permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-            } else {
-                showPendingNotification()
-            }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
+                PackageManager.PERMISSION_GRANTED
+        ) {
+            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
-    }
-
-    @SuppressLint("MissingPermission")
-    private fun showPendingNotification() {
-        val title = intent?.getStringExtra(DevzFirebaseMessagingService.EXTRA_NOTIFICATION_TITLE)
-            ?: return
-        val body = intent?.getStringExtra(DevzFirebaseMessagingService.EXTRA_NOTIFICATION_BODY)
-            ?: return
-        val questionId = intent?.getIntExtra("questionId", 0)?.takeIf { it > 0 }
-        val actorId = intent?.getIntExtra("actorId", 0)?.takeIf { it > 0 }
-
-        val tapIntent = Intent(this, MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-            questionId?.let { putExtra("questionId", it) }
-            actorId?.let { putExtra("actorId", it) }
-        }
-
-        val pendingIntent = PendingIntent.getActivity(
-            this,
-            0,
-            tapIntent,
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-        )
-
-        val notification = NotificationCompat.Builder(this, DevzFirebaseMessagingService.NOTIFICATION_CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(title)
-            .setContentText(body)
-            .setPriority(NotificationCompat.PRIORITY_HIGH)
-            .setContentIntent(pendingIntent)
-            .setAutoCancel(true)
-            .build()
-
-        NotificationManagerCompat.from(this).notify(
-            System.currentTimeMillis().toInt(),
-            notification
-        )
     }
 }

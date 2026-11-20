@@ -18,6 +18,7 @@ import com.mohamed.devz.feature.core.domain.util.Result
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import java.util.concurrent.atomic.AtomicInteger
 import jakarta.inject.Inject
 
 @AndroidEntryPoint
@@ -67,44 +68,32 @@ class DevzFirebaseMessagingService : FirebaseMessagingService() {
     }
 
     private fun showNotification(title: String, body: String, questionId: Int?, actorId: Int?, jobId: Int?, reportId: Int?) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-            != PackageManager.PERMISSION_GRANTED
-        ) {
-            val intent = Intent(this, MainActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-                putExtra(EXTRA_REQUEST_PERMISSION, true)
-                putExtra(EXTRA_NOTIFICATION_TITLE, title)
-                putExtra(EXTRA_NOTIFICATION_BODY, body)
-                questionId?.let { putExtra("questionId", it) }
-                actorId?.let { putExtra("actorId", it) }
-                jobId?.let { putExtra("jobId", it) }
-                reportId?.let { putExtra("reportId", it) }
-            }
-            startActivity(intent)
-            return
-        }
+        val notificationId = nextNotificationId.getAndIncrement()
+        val needsPermission =
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
+                    PackageManager.PERMISSION_GRANTED
 
+        // Never launch an Activity from the background. When permission is missing,
+        // the notification tap is what opens MainActivity and prompts for it.
         val intent = Intent(this, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            if (needsPermission) putExtra(EXTRA_REQUEST_PERMISSION, true)
             questionId?.let { putExtra("questionId", it) }
             actorId?.let { putExtra("actorId", it) }
             jobId?.let { putExtra("jobId", it) }
             reportId?.let { putExtra("reportId", it) }
         }
 
-        val pendingIntentFlags =
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-
         val pendingIntent = PendingIntent.getActivity(
             this,
-            0,
+            notificationId,
             intent,
-            pendingIntentFlags
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
 
         val notification = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher_foreground)
+            .setSmallIcon(R.drawable.ic_notification_small)
             .setContentTitle(title)
             .setContentText(body)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -112,17 +101,17 @@ class DevzFirebaseMessagingService : FirebaseMessagingService() {
             .setAutoCancel(true)
             .build()
 
-        NotificationManagerCompat.from(this)
-            .notify(
-                System.currentTimeMillis().toInt(),
-                notification
-            )
+        // Android 13+ blocks posting until permission is granted; don't crash the
+        // message callback in that case.
+        try {
+            NotificationManagerCompat.from(this).notify(notificationId, notification)
+        } catch (_: SecurityException) {
+        }
     }
 
     companion object {
         const val NOTIFICATION_CHANNEL_ID = "DevZ_Notifications"
         const val EXTRA_REQUEST_PERMISSION = "request_notification_permission"
-        const val EXTRA_NOTIFICATION_TITLE = "pending_notification_title"
-        const val EXTRA_NOTIFICATION_BODY = "pending_notification_body"
+        private val nextNotificationId = AtomicInteger(System.currentTimeMillis().toInt())
     }
 }
