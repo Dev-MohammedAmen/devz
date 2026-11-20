@@ -12,7 +12,10 @@ import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
+import io.ktor.http.isSuccess
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -38,6 +41,7 @@ class FcmPushSender @Inject constructor(
     private val httpClient = HttpClient(Android)
 
     private var cachedAccessToken: Pair<String, Long>? = null
+    private val tokenRefreshMutex = Mutex()
 
     private data class ServiceAccountConfig(
         val projectId: String,
@@ -101,10 +105,13 @@ class FcmPushSender @Inject constructor(
                 }
             }
 
-            httpClient.post("https://fcm.googleapis.com/v1/projects/$projectId/messages:send") {
+            val response = httpClient.post("https://fcm.googleapis.com/v1/projects/$projectId/messages:send") {
                 header("Authorization", "Bearer $accessToken")
                 contentType(ContentType.Application.Json)
                 setBody(messageBody.toString())
+            }
+            if (!response.status.isSuccess()) {
+                Log.e(TAG, "Failed to send push notification: HTTP ${response.status} ${response.bodyAsText()}")
             }
         } catch (e: Exception) {
             Log.e(TAG, "Failed to send push notification", e)
@@ -134,10 +141,13 @@ class FcmPushSender @Inject constructor(
                 }
             }
 
-            httpClient.post("https://fcm.googleapis.com/v1/projects/$projectId/messages:send") {
+            val response = httpClient.post("https://fcm.googleapis.com/v1/projects/$projectId/messages:send") {
                 header("Authorization", "Bearer $accessToken")
                 contentType(ContentType.Application.Json)
                 setBody(messageBody.toString())
+            }
+            if (!response.status.isSuccess()) {
+                Log.e(TAG, "Failed to send topic push notification: HTTP ${response.status} ${response.bodyAsText()}")
             }
         } catch (e: Exception) {
             Log.e(TAG, "Failed to send topic push notification", e)
@@ -145,21 +155,30 @@ class FcmPushSender @Inject constructor(
     }
 
     private suspend fun getAccessToken(): String {
-        val now = System.currentTimeMillis() / 1000
         cachedAccessToken?.let { (token, expiresAt) ->
-            if (now < expiresAt - 60) return token
+            if (System.currentTimeMillis() / 1000 < expiresAt - 60) return token
         }
 
-        val jwt = createJwt()
-        val response = httpClient.post(config.tokenUri) {
-            contentType(ContentType.Application.FormUrlEncoded)
-            setBody("grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=$jwt")
+        return tokenRefreshMutex.withLock {
+            val now = System.currentTimeMillis() / 1000
+            cachedAccessToken?.let { (token, expiresAt) ->
+                if (now < expiresAt - 60) return@withLock token
+            }
+
+            val jwt = createJwt()
+            val response = httpClient.post(config.tokenUri) {
+                contentType(ContentType.Application.FormUrlEncoded)
+                setBody("grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=$jwt")
+            }
+            if (!response.status.isSuccess()) {
+                throw IllegalStateException("FCM token request failed: HTTP ${response.status}: ${response.bodyAsText()}")
+            }
+            val result = json.decodeFromString<JsonObject>(response.bodyAsText())
+            val accessToken = requireNotNull(result["access_token"]) { "FCM token response is missing access_token" }.jsonPrimitive.content
+            val expiresIn = requireNotNull(result["expires_in"]) { "FCM token response is missing expires_in" }.jsonPrimitive.content.toLong()
+            cachedAccessToken = Pair(accessToken, now + expiresIn)
+            accessToken
         }
-        val result = json.decodeFromString<JsonObject>(response.bodyAsText())
-        val accessToken = requireNotNull(result["access_token"]) { "FCM token response is missing access_token" }.jsonPrimitive.content
-        val expiresIn = requireNotNull(result["expires_in"]) { "FCM token response is missing expires_in" }.jsonPrimitive.content.toLong()
-        cachedAccessToken = Pair(accessToken, now + expiresIn)
-        return accessToken
     }
 
     private fun createJwt(): String {
