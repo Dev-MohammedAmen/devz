@@ -2,7 +2,9 @@ package com.mohamed.devz.feature.settings.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mohamed.devz.feature.core.domain.repository.AccountRepository
 import com.mohamed.devz.feature.core.domain.repository.UserPreferencesRepository
+import com.mohamed.devz.feature.core.domain.util.FcmTokenUtil
 import com.mohamed.devz.ui.theme.ThemeMode
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
@@ -22,6 +24,7 @@ sealed interface SettingsEvent {
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
+    private val accountRepository: AccountRepository,
     private val userPreferencesRepository: UserPreferencesRepository,
 ) : ViewModel() {
 
@@ -57,6 +60,7 @@ class SettingsViewModel @Inject constructor(
             }
 
             is SettingsAction.Logout -> viewModelScope.launch {
+                FcmTokenUtil.clearCurrentToken(accountRepository, userPreferencesRepository)
                 userPreferencesRepository.setLoggedOut()
                 userPreferencesRepository.clearAccountId()
                 _event.emit(SettingsEvent.NavigateToAuth)

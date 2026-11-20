@@ -39,7 +39,7 @@ class LoginViewModelTest {
         accountRepository = mockk()
         userPreferencesRepository = mockk()
         mockkObject(FcmTokenUtil)
-        every { FcmTokenUtil.saveCurrentToken(any(), any()) } returns Unit
+        coEvery { FcmTokenUtil.saveCurrentToken(any(), any()) } returns Unit
     }
 
     @After

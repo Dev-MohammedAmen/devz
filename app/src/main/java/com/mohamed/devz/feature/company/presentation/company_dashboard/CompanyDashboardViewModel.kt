@@ -2,9 +2,11 @@ package com.mohamed.devz.feature.company.presentation.company_dashboard
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mohamed.devz.feature.core.domain.repository.AccountRepository
 import com.mohamed.devz.feature.core.domain.repository.CompanyProfileRepository
 import com.mohamed.devz.feature.core.domain.repository.JobRepository
 import com.mohamed.devz.feature.core.domain.repository.UserPreferencesRepository
+import com.mohamed.devz.feature.core.domain.util.FcmTokenUtil
 import com.mohamed.devz.feature.core.domain.util.Result
 import com.mohamed.devz.feature.core.domain.util.toUIText
 import com.mohamed.devz.feature.core.presentation.util.UiText
@@ -20,6 +22,7 @@ import jakarta.inject.Inject
 class CompanyDashboardViewModel @Inject constructor(
     private val companyProfileRepository: CompanyProfileRepository,
     private val jobRepository: JobRepository,
+    private val accountRepository: AccountRepository,
     private val userPreferencesRepository: UserPreferencesRepository,
 ) : ViewModel() {
 
@@ -42,6 +45,7 @@ class CompanyDashboardViewModel @Inject constructor(
 
     fun logout() {
         viewModelScope.launch {
+            FcmTokenUtil.clearCurrentToken(accountRepository, userPreferencesRepository)
             userPreferencesRepository.setLoggedOut()
             userPreferencesRepository.clearAccountId()
         }
