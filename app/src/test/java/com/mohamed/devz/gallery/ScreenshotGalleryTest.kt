@@ -591,9 +591,6 @@ private val editProfileUi: @Composable () -> Unit = {
         onGithubChanged = {},
         onLinkedinChanged = {},
         onWebsiteChanged = {},
-        onTogglePublicProfile = {},
-        onToggleDisplayEmail = {},
-        onDeactivateAccount = {},
     )
 }
 

@@ -66,7 +66,6 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import coil3.compose.AsyncImage
 import com.mohamed.devz.R
-import com.mohamed.devz.feature.profile.presentation.edit_profile.components.GovernanceToggle
 import com.mohamed.devz.feature.profile.presentation.edit_profile.components.SectionHeader
 import com.mohamed.devz.feature.profile.presentation.edit_profile.components.SkillChip
 import com.mohamed.devz.feature.profile.presentation.edit_profile.components.SocialField
@@ -111,9 +110,6 @@ fun EditProfileScreen(
         onGithubChanged = { viewModel.onAction(EditProfileAction.GithubChanged(it)) },
         onLinkedinChanged = { viewModel.onAction(EditProfileAction.LinkedinChanged(it)) },
         onWebsiteChanged = { viewModel.onAction(EditProfileAction.WebsiteChanged(it)) },
-        onTogglePublicProfile = { viewModel.onAction(EditProfileAction.TogglePublicProfile) },
-        onToggleDisplayEmail = { viewModel.onAction(EditProfileAction.ToggleDisplayEmail) },
-        onDeactivateAccount = { viewModel.onAction(EditProfileAction.DeactivateAccount) },
         modifier = modifier,
     )
 }
@@ -135,9 +131,6 @@ fun EditProfileContent(
     onGithubChanged: (String) -> Unit,
     onLinkedinChanged: (String) -> Unit,
     onWebsiteChanged: (String) -> Unit,
-    onTogglePublicProfile: () -> Unit,
-    onToggleDisplayEmail: () -> Unit,
-    onDeactivateAccount: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -507,38 +500,11 @@ fun EditProfileContent(
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        // ── Governance ────────────────────────────────────────────────
-        SectionHeader(title = stringResource(R.string.editprofile_governance))
-        Spacer(modifier = Modifier.height(16.dp))
-
-        GovernanceToggle(
-            title = stringResource(R.string.editprofile_public_profile),
-            subtitle = stringResource(R.string.editprofile_public_profile_desc),
-            checked = state.isPublicProfile,
-            onCheckedChange = { onTogglePublicProfile() }
-        )
-        Spacer(modifier = Modifier.height(10.dp))
-        GovernanceToggle(
-            title = stringResource(R.string.editprofile_display_email),
-            subtitle = stringResource(R.string.editprofile_display_email_desc),
-            checked = state.displayEmail,
-            onCheckedChange = { onToggleDisplayEmail() }
-        )
-
-        Spacer(modifier = Modifier.height(32.dp))
-
         // ── Save button ───────────────────────────────────────────────
         DevzButton(
             label = stringResource(R.string.editprofile_save_changes),
             onClick = onSave,
             loading = state.isLoading,
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        DevzTextButton(
-            label = stringResource(R.string.editprofile_deactivate),
-            onClick = onDeactivateAccount,
         )
 
         Spacer(modifier = Modifier.height(40.dp))
@@ -597,9 +563,6 @@ private fun PrevEditProfileDark() {
             onGithubChanged = {},
             onLinkedinChanged = {},
             onWebsiteChanged = {},
-            onTogglePublicProfile = {},
-            onToggleDisplayEmail = {},
-            onDeactivateAccount = {},
         )
     }
 }
@@ -629,9 +592,6 @@ private fun PrevEditProfileLight() {
             onGithubChanged = {},
             onLinkedinChanged = {},
             onWebsiteChanged = {},
-            onTogglePublicProfile = {},
-            onToggleDisplayEmail = {},
-            onDeactivateAccount = {},
         )
     }
 }
