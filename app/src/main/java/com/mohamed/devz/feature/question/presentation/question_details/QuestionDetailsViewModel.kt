@@ -1,5 +1,6 @@
 package com.mohamed.devz.feature.question.presentation.question_details
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mohamed.devz.feature.core.data.data_source.local.FcmPushSender
@@ -27,6 +28,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import jakarta.inject.Inject
+
+private const val TAG = "QuestionDetailsViewModel"
 
 @HiltViewModel
 class QuestionDetailsViewModel @Inject constructor(
@@ -158,10 +161,13 @@ class QuestionDetailsViewModel @Inject constructor(
                         }
                     }
                     if (currentAccountId != questionOwnerAccountId) {
-                        accountRepository.addPoints(
+                        val pointsResult = accountRepository.addPoints(
                             questionOwnerAccountId,
                             if (!wasLiked) 1 else -1
                         )
+                        if (pointsResult is Result.Error) {
+                            Log.e(TAG, "Failed to update question owner points: ${pointsResult.error}")
+                        }
                     }
                 }
             }
@@ -296,11 +302,12 @@ class QuestionDetailsViewModel @Inject constructor(
                         answerRepository.update(answer.data.toggleVote(currentAccountId))) {
                         is Result.Success -> {
                             if (currentAccountId != original.authorAccountId) {
-                                kotlin.runCatching {
-                                    accountRepository.addPoints(
-                                        original.authorAccountId,
-                                        if (!original.isLiked) 1 else -1
-                                    )
+                                val pointsResult = accountRepository.addPoints(
+                                    original.authorAccountId,
+                                    if (!original.isLiked) 1 else -1
+                                )
+                                if (pointsResult is Result.Error) {
+                                    Log.e(TAG, "Failed to update answer author points: ${pointsResult.error}")
                                 }
                             }
                             if (!original.isLiked && currentAccountId != original.authorAccountId) {
@@ -424,7 +431,10 @@ class QuestionDetailsViewModel @Inject constructor(
                                 )
                             }
                         }
-                        accountRepository.addPoints(questionOwnerAccountId, 1)
+                        val pointsResult = accountRepository.addPoints(questionOwnerAccountId, 1)
+                        if (pointsResult is Result.Error) {
+                            Log.e(TAG, "Failed to award points for new answer: ${pointsResult.error}")
+                        }
                     }
                     onSuccess()
                 }

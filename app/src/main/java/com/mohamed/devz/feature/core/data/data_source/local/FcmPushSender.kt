@@ -1,6 +1,7 @@
 package com.mohamed.devz.feature.core.data.data_source.local
 
 import android.content.Context
+import android.util.Log
 import com.mohamed.devz.R
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.ktor.client.HttpClient
@@ -26,6 +27,8 @@ import java.security.spec.PKCS8EncodedKeySpec
 import java.util.Base64
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
+
+private const val TAG = "FcmPushSender"
 
 @Singleton
 class FcmPushSender @Inject constructor(
@@ -103,7 +106,8 @@ class FcmPushSender @Inject constructor(
                 contentType(ContentType.Application.Json)
                 setBody(messageBody.toString())
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to send push notification", e)
         }
     }
 
@@ -135,7 +139,8 @@ class FcmPushSender @Inject constructor(
                 contentType(ContentType.Application.Json)
                 setBody(messageBody.toString())
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to send topic push notification", e)
         }
     }
 
