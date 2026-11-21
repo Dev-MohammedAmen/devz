@@ -21,29 +21,53 @@ val localProperties = Properties().apply {
     }
 }
 
-fun requiredConfigValue(name: String): String {
-    val fromProperty = providers.gradleProperty(name)
-    val value = if (fromProperty.isPresent) {
-        fromProperty.get()
-    } else {
-        System.getenv(name) ?: localProperties.getProperty(name)
-    }
-    if (value.isNullOrBlank()) {
-        val fileHint = if (localPropertiesFile.exists()) {
-            "add '$name' to '${localPropertiesFile.absolutePath}'"
-        } else {
-            "create '${localPropertiesFile.absolutePath}' from 'local.properties.example' with '$name'"
+private data class ConfigSource(val label: String, val value: (String) -> String?)
+
+private fun ConfigSource.keysPresent(keys: List<String>): Set<String> =
+    keys.filter { value(it)?.isNotBlank() == true }.toSet()
+
+/**
+ * Resolves [keys] atomically from the first source that provides any of them.
+ * Paired values must never be mixed across sources; if the first source with a
+ * value is incomplete, configuration fails instead of falling through.
+ */
+fun requiredConfigPair(label: String, vararg keys: String): Map<String, String> {
+    require(keys.size >= 2) { "Paired config '$label' needs at least two keys" }
+
+    val keyList = keys.toList()
+    val sources = listOf(
+        ConfigSource("Gradle properties (-P)") { key -> providers.gradleProperty(key).orNull },
+        ConfigSource("local.properties") { key -> localProperties.getProperty(key) },
+        ConfigSource("environment variables") { key -> System.getenv(key) },
+    )
+
+    for (source in sources) {
+        val present = source.keysPresent(keyList)
+        if (present.isEmpty()) continue
+
+        val missing = keyList - present
+        if (missing.isNotEmpty()) {
+            throw GradleException(
+                "$label config must come from a single source. " +
+                    "${source.label} provides ${present.joinToString()} but is missing " +
+                    "${missing.joinToString()}. Do not mix sources; supply all " +
+                    "(${keyList.joinToString()}) in ${source.label}."
+            )
         }
-        throw GradleException(
-            "Missing required config property '$name'. Either $fileHint, " +
-                "pass -P$name=..., or set the $name environment variable."
-        )
+
+        logger.lifecycle("$label config loaded from ${source.label}")
+        return keyList.associateWith { key -> source.value(key)!! }
     }
-    return value
+
+    throw GradleException(
+        "Missing $label config (${keyList.joinToString()}). Supply all keys in one of: " +
+            sources.joinToString { it.label } + "."
+    )
 }
 
-val supabaseUrl = requiredConfigValue("SUPABASE_URL")
-val supabaseAnonKey = requiredConfigValue("SUPABASE_ANON_KEY")
+val supabaseConfig = requiredConfigPair("Supabase", "SUPABASE_URL", "SUPABASE_ANON_KEY")
+val supabaseUrl = supabaseConfig.getValue("SUPABASE_URL")
+val supabaseAnonKey = supabaseConfig.getValue("SUPABASE_ANON_KEY")
 
 android {
     namespace = "com.mohamed.devz"

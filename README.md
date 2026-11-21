@@ -410,18 +410,30 @@ cd devz
 ```
 
 **2. Add Supabase credentials** — supply `SUPABASE_URL` and `SUPABASE_ANON_KEY`
-through one of these sources, in order of precedence:
-```bash
-# environment variables (preferred for CI)
-SUPABASE_URL=... SUPABASE_ANON_KEY=... ./gradlew assembleDebug
+from the **same source**. Sources are checked in this order of precedence:
 
-# Gradle properties
+1. Gradle properties (`-PSUPABASE_URL=... -PSUPABASE_ANON_KEY=...`, or `gradle.properties`)
+2. `local.properties` (copy from `local.properties.example`)
+3. Environment variables (`SUPABASE_URL=... SUPABASE_ANON_KEY=...`)
+
+```bash
+# highest precedence
 ./gradlew assembleDebug -PSUPABASE_URL=... -PSUPABASE_ANON_KEY=...
 
-# or copy local.properties.example to local.properties and fill in the values
+# recommended for local development
+cp local.properties.example local.properties   # then fill in both values
+./gradlew assembleDebug
+
+# CI / clean checkout, used only when the sources above provide neither key
+SUPABASE_URL=... SUPABASE_ANON_KEY=... ./gradlew assembleDebug
 ```
-> Missing values fail configuration with a message naming the exact property and
-> file. Values are exposed as `BuildConfig.SUPABASE_URL` / `BuildConfig.SUPABASE_ANON_KEY`.
+
+> The first source that provides either key must provide both. Mixing sources —
+> for example a URL from the environment and a key from `local.properties` —
+> fails configuration with a message naming which source has which key. A single
+> Gradle lifecycle line reports the source used without printing the values.
+> Missing values fail configuration with a message naming the keys and sources.
+> Values are exposed as `BuildConfig.SUPABASE_URL` / `BuildConfig.SUPABASE_ANON_KEY`.
 
 **3. Add Firebase config (optional for local builds)** — drop your
 `google-services.json` into `app/` to enable FCM. The plugin is applied only when
