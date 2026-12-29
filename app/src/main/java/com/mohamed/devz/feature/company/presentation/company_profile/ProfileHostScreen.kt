@@ -3,7 +3,6 @@ package com.mohamed.devz.feature.company.presentation.company_profile
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -17,11 +16,12 @@ import androidx.lifecycle.viewModelScope
 import com.mohamed.devz.feature.core.domain.repository.AccountRepository
 import com.mohamed.devz.feature.core.domain.util.Result
 import com.mohamed.devz.feature.profile.presentation.view_profile.ProfileScreen
+import com.mohamed.devz.ui.components.DevzLoader
 import dagger.hilt.android.lifecycle.HiltViewModel
+import jakarta.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import jakarta.inject.Inject
 
 @HiltViewModel
 class ProfileHostViewModel @Inject constructor(
@@ -87,7 +87,7 @@ fun ProfileHostScreen(
                         .then(modifier),
                     contentAlignment = Alignment.Center,
                 ) {
-                    CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                    DevzLoader()
                 }
         }
 

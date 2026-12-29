@@ -16,11 +16,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Phone
@@ -29,10 +27,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -42,7 +38,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -51,12 +46,16 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import coil3.compose.AsyncImage
 import com.mohamed.devz.R
 import com.mohamed.devz.feature.core.domain.model.JobPosting
 import com.mohamed.devz.feature.core.presentation.components.ProBadge
 import com.mohamed.devz.feature.core.presentation.util.formatTimestamp
+import com.mohamed.devz.ui.components.DevzAvatar
+import com.mohamed.devz.ui.components.DevzLoader
+import com.mohamed.devz.ui.components.DevzSurfaceCard
+import com.mohamed.devz.ui.components.DevzTopBar
 import com.mohamed.devz.ui.components.ErrorState
+import com.mohamed.devz.ui.motion.entrance
 import com.mohamed.devz.ui.theme.DevzTheme
 import com.mohamed.devz.ui.theme.ThemeMode
 import com.mohamed.devz.ui.theme.extendedColors
@@ -105,27 +104,10 @@ fun CompanyJobDetailContent(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.background)
-                .padding(horizontal = 4.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            IconButton(onClick = onNavigateUp) {
-                Icon(
-                    Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(R.string.jobdetail_back),
-                    tint = MaterialTheme.colorScheme.onSurface,
-                )
-            }
-            Text(
-                text = stringResource(R.string.company_job_detail_title),
-                color = MaterialTheme.colorScheme.onSurface,
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold,
-            )
-        }
+        DevzTopBar(
+            title = stringResource(R.string.company_job_detail_title),
+            onNavigateUp = onNavigateUp,
+        )
 
         when {
             state.isLoading -> {
@@ -133,7 +115,7 @@ fun CompanyJobDetailContent(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center,
                 ) {
-                    CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                    DevzLoader()
                 }
             }
 
@@ -156,9 +138,7 @@ fun CompanyJobDetailContent(
                 ) {
                     item {
                         Spacer(modifier = Modifier.height(4.dp))
-                        Surface(
-                            shape = RoundedCornerShape(16.dp),
-                            color = MaterialTheme.colorScheme.surfaceContainer,
+                        DevzSurfaceCard(
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             Column(modifier = Modifier.padding(20.dp)) {
@@ -215,8 +195,9 @@ fun CompanyJobDetailContent(
                             )
                         }
                     } else {
-                        items(state.proposals, key = { it.applicationId }) { proposal ->
+                        itemsIndexed(state.proposals, key = { _, it -> it.applicationId }) { index, proposal ->
                             ProposalCard(
+                                modifier = Modifier.animateItem().entrance(index),
                                 proposal = proposal,
                                 onProfileClick = { onProfileClick(proposal.applicantId) },
                                 onApprove = {
@@ -240,46 +221,26 @@ private fun ProposalCard(
     onProfileClick: () -> Unit,
     onApprove: () -> Unit,
     isApproving: Boolean,
+    modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
 
-    Surface(
-        shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        modifier = Modifier.fillMaxWidth(),
+    DevzSurfaceCard(
+        modifier = modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (proposal.avatarUrl.isNotBlank()) {
-                    AsyncImage(
-                        model = proposal.avatarUrl,
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .size(44.dp)
-                            .clip(CircleShape)
-                            .clickable(onClick = onProfileClick),
-                    )
-                } else {
-                    Box(
-                        modifier = Modifier
-                            .size(44.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
-                            .clickable(onClick = onProfileClick),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            text = proposal.fullName.take(1).uppercase(),
-                            color = MaterialTheme.colorScheme.primary,
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                        )
-                    }
-                }
+                DevzAvatar(
+                    imageUrl = proposal.avatarUrl,
+                    name = proposal.fullName,
+                    size = 44.dp,
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .clickable(onClick = onProfileClick),
+                )
                 Spacer(modifier = Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -345,7 +306,7 @@ private fun ProposalCard(
                         context.startActivity(intent)
                     },
                     modifier = Modifier.height(36.dp),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = MaterialTheme.shapes.medium,
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary),
                 ) {
                     Icon(Icons.Filled.Email, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -360,7 +321,7 @@ private fun ProposalCard(
                             context.startActivity(intent)
                         },
                         modifier = Modifier.height(36.dp),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = MaterialTheme.shapes.medium,
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = WhatsAppGreen),
                     ) {
                         Icon(Icons.Filled.Phone, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -392,7 +353,7 @@ private fun ProposalCard(
                         onClick = onApprove,
                         enabled = !isApproving,
                         modifier = Modifier.height(36.dp),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = MaterialTheme.shapes.medium,
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.primary,
                             contentColor = MaterialTheme.colorScheme.onPrimary,

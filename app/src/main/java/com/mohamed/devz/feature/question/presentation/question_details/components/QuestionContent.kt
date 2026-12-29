@@ -1,9 +1,8 @@
 package com.mohamed.devz.feature.question.presentation.question_details.components
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,27 +19,25 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.ModeComment
-import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material.icons.filled.PushPin
+import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil3.compose.AsyncImage
 import com.mohamed.devz.R
 import com.mohamed.devz.feature.core.presentation.components.ProBadge
 import com.mohamed.devz.feature.question.presentation.question_details.QuestionDetailUiModel
+import com.mohamed.devz.ui.components.DevzAvatar
+import com.mohamed.devz.ui.motion.entrance
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -48,7 +45,6 @@ fun QuestionContent(
     question: QuestionDetailUiModel,
     answers: List<AnswerUiModel>,
     currentAccountId: Int,
-    navigateUp: () -> Unit,
     modifier: Modifier = Modifier,
     onLikeClick: () -> Unit = {},
     onAnswerVoteClick: (Int) -> Unit = {},
@@ -71,23 +67,15 @@ fun QuestionContent(
         verticalArrangement = Arrangement.spacedBy(0.dp)
     ) {
         item {
-            Breadcrumb(
-                questionTitle = question.title,
-                navigateUp = navigateUp
-            )
-            Spacer(Modifier.height(24.dp))
-        }
-
-        item {
             Text(
                 text = question.title,
                 color = MaterialTheme.colorScheme.onSurface,
-                fontSize = 28.sp,
-                lineHeight = 34.sp,
+                fontSize = 24.sp,
+                lineHeight = 32.sp,
                 fontWeight = FontWeight.Bold,
                 style = MaterialTheme.typography.titleLarge
             )
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(16.dp))
         }
 
         item {
@@ -99,18 +87,10 @@ fun QuestionContent(
                     modifier = Modifier.clickable(onClick = onQuestionAuthorClick),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    AsyncImage(
-                        model = question.authorAvatarUrl,
-                        contentDescription = null,
-                        modifier = Modifier
-                            .size(40.dp)
-                            .clip(CircleShape)
-                            .border(
-                                2.dp,
-                                MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
-                                CircleShape,
-                            ),
-                        contentScale = ContentScale.Crop
+                    DevzAvatar(
+                        imageUrl = question.authorAvatarUrl,
+                        name = question.authorName,
+                        size = 42.dp,
                     )
                     Spacer(Modifier.width(12.dp))
                     Column {
@@ -136,7 +116,7 @@ fun QuestionContent(
                     }
                 }
             }
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(14.dp))
             if (question.tags.isNotEmpty()) {
                 @OptIn(ExperimentalLayoutApi::class)
                 FlowRow(
@@ -225,7 +205,7 @@ fun QuestionContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(1.dp)
-                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.18f))
+                    .background(MaterialTheme.colorScheme.outlineVariant)
             )
             Spacer(Modifier.height(16.dp))
         }
@@ -234,16 +214,17 @@ fun QuestionContent(
             Text(
                 text = stringResource(R.string.details_answers_count, answers.size),
                 color = MaterialTheme.colorScheme.onSurface,
-                fontSize = 20.sp,
+                fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 style = MaterialTheme.typography.titleLarge
             )
             Spacer(Modifier.height(16.dp))
         }
 
-        items(answers.size) { index ->
+        items(answers.size, key = { answers[it].answerId }) { index ->
             val answer = answers[index]
             AnswerCard(
+                modifier = Modifier.animateItem().entrance(index),
                 answer = answer,
                 onVoteClick = { onAnswerVoteClick(answer.answerId) },
                 isAcceptButtonVisible = currentAccountId == question.authorAccountId

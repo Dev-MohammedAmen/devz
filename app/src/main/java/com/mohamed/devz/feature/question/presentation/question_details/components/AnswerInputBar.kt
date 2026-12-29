@@ -1,16 +1,19 @@
 package com.mohamed.devz.feature.question.presentation.question_details.components
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -19,10 +22,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -30,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mohamed.devz.R
+import com.mohamed.devz.ui.theme.DevzMotion
 
 @Composable
 fun AnswerInputBar(
@@ -39,11 +43,12 @@ fun AnswerInputBar(
     answerCode: String? = null,
     onCodeClick: () -> Unit = {},
 ) {
+    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.background.copy(alpha = 0.92f))
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .background(MaterialTheme.colorScheme.background)
+            .padding(horizontal = 12.dp, vertical = 10.dp)
     ) {
         if (!answerCode.isNullOrBlank()) {
             Surface(
@@ -115,31 +120,41 @@ fun AnswerInputBar(
                     focusedIndicatorColor = Color.Transparent,
                     unfocusedIndicatorColor = Color.Transparent
                 ),
-                shape = RoundedCornerShape(16.dp)
+                shape = RoundedCornerShape(24.dp)
             )
 
-            Box(
+            val canPost = answerText.isNotBlank() || !answerCode.isNullOrBlank()
+            val sendContainer by animateColorAsState(
+                targetValue = if (canPost) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerHigh
+                },
+                animationSpec = tween(DevzMotion.MEDIUM),
+                label = "sendContainer",
+            )
+            val sendContent by animateColorAsState(
+                targetValue = if (canPost) {
+                    MaterialTheme.colorScheme.onPrimary
+                } else {
+                    MaterialTheme.colorScheme.outline
+                },
+                animationSpec = tween(DevzMotion.MEDIUM),
+                label = "sendContent",
+            )
+            IconButton(
+                onClick = onPost,
                 modifier = Modifier
-                    .size(width = 70.dp, height = 50.dp)
-                    .background(
-                        Brush.linearGradient(
-                            listOf(
-                                MaterialTheme.colorScheme.primary,
-                                MaterialTheme.colorScheme.primaryContainer,
-                            )
-                        ),
-                        RoundedCornerShape(14.dp)
-                    )
-                    .clip(RoundedCornerShape(14.dp)),
-                contentAlignment = Alignment.Center
+                    .size(48.dp)
+                    .clip(CircleShape)
+                    .background(sendContainer),
             ) {
-                IconButton(onClick = onPost) {
-                    Icon(
-                        Icons.AutoMirrored.Filled.Send,
-                        contentDescription = stringResource(R.string.details_post_answer_desc),
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                    )
-                }
+                Icon(
+                    Icons.AutoMirrored.Filled.Send,
+                    contentDescription = stringResource(R.string.details_post_answer_desc),
+                    tint = sendContent,
+                    modifier = Modifier.size(20.dp),
+                )
             }
         }
     }

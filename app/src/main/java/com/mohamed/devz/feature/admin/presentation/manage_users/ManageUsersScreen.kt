@@ -3,9 +3,7 @@ package com.mohamed.devz.feature.admin.presentation.manage_users
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,32 +14,23 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
@@ -50,20 +39,23 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import coil3.compose.AsyncImage
 import com.mohamed.devz.R
 import com.mohamed.devz.feature.core.domain.model.Account
+import com.mohamed.devz.ui.components.DevzAvatar
+import com.mohamed.devz.ui.components.DevzChip
+import com.mohamed.devz.ui.components.DevzSurfaceCard
 import com.mohamed.devz.ui.components.DevzTextField
+import com.mohamed.devz.ui.components.DevzTopBar
 import com.mohamed.devz.ui.components.EmptyState
+import com.mohamed.devz.ui.components.ListSkeleton
+import com.mohamed.devz.ui.motion.entrance
 import com.mohamed.devz.ui.theme.DevzTheme
 import com.mohamed.devz.ui.theme.ThemeMode
 import com.mohamed.devz.ui.theme.extendedColors
@@ -236,25 +228,9 @@ fun ManageUsersContent(
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        stringResource(R.string.admin_users_title),
-                        color = MaterialTheme.colorScheme.onBackground,
-                        fontWeight = FontWeight.Bold,
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateUp) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.action_back),
-                            tint = MaterialTheme.colorScheme.onBackground,
-                            modifier = Modifier.size(24.dp),
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+            DevzTopBar(
+                title = stringResource(R.string.admin_users_title),
+                onNavigateUp = onNavigateUp,
             )
         },
     ) { innerPadding ->
@@ -276,23 +252,23 @@ fun ManageUsersContent(
             Spacer(modifier = Modifier.height(12.dp))
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                AdminFilterChip(
+                DevzChip(
                     selected = state.selectedFilter == 0,
                     label = stringResource(R.string.admin_filter_all),
                     onClick = onFilterAll,
                 )
-                AdminFilterChip(
+                DevzChip(
                     selected = state.selectedFilter == 1,
                     label = stringResource(R.string.admin_filter_banned),
                     onClick = onFilterBanned,
                     accent = MaterialTheme.colorScheme.error,
                 )
-                AdminFilterChip(
+                DevzChip(
                     selected = state.selectedFilter == 2,
                     label = stringResource(R.string.admin_filter_pro),
                     onClick = onFilterPro,
                 )
-                AdminFilterChip(
+                DevzChip(
                     selected = state.selectedFilter == 3,
                     label = stringResource(R.string.admin_filter_admin),
                     onClick = onFilterAdmin,
@@ -303,12 +279,7 @@ fun ManageUsersContent(
 
             when {
                 state.isLoading -> {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
-                    }
+                    ListSkeleton(modifier = Modifier.padding(vertical = 8.dp))
                 }
                 state.filteredAccounts.isEmpty() -> {
                     EmptyState(
@@ -335,8 +306,9 @@ fun ManageUsersContent(
                         LazyColumn(
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
-                            items(state.filteredAccounts, key = { it.id }) { account ->
+                            itemsIndexed(state.filteredAccounts, key = { _, it -> it.id }) { index, account ->
                                 UserCard(
+                                    modifier = Modifier.animateItem().entrance(index),
                                     account = account,
                                     isMainAdmin = state.currentAccountIsMainAdmin,
                                     onUserClick = { onUserClick(account.id) },
@@ -357,32 +329,6 @@ fun ManageUsersContent(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun AdminFilterChip(
-    selected: Boolean,
-    label: String,
-    onClick: () -> Unit,
-    accent: Color = MaterialTheme.colorScheme.primary,
-) {
-    FilterChip(
-        selected = selected,
-        onClick = onClick,
-        label = { Text(label, fontSize = 13.sp) },
-        colors = FilterChipDefaults.filterChipColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            selectedContainerColor = accent.copy(alpha = 0.2f),
-            selectedLabelColor = accent,
-        ),
-        border = FilterChipDefaults.filterChipBorder(
-            enabled = true,
-            selected = selected,
-            borderColor = MaterialTheme.colorScheme.outlineVariant,
-            selectedBorderColor = accent.copy(alpha = 0.5f),
-        ),
-    )
-}
-
-@Composable
 private fun UserCard(
     account: Account,
     isMainAdmin: Boolean,
@@ -391,13 +337,12 @@ private fun UserCard(
     onUnban: () -> Unit,
     onShowProDialog: () -> Unit,
     onShowAdminDialog: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onUserClick() },
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
+    DevzSurfaceCard(
+        modifier = modifier
+            .fillMaxWidth(),
+        onClick = { onUserClick() },
     ) {
         Column(
             modifier = Modifier
@@ -405,34 +350,13 @@ private fun UserCard(
                 .padding(16.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier
-                        .size(56.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f))
-                        .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f), CircleShape),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    if (account.imageUrl.isNotBlank()) {
-                        AsyncImage(
-                            model = account.imageUrl,
-                            contentDescription = null,
-                            modifier = Modifier
-                                .size(56.dp)
-                                .clip(CircleShape),
-                            contentScale = ContentScale.Crop,
-                        )
-                    } else {
-                        Icon(
-                            Icons.Filled.Person,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(28.dp),
-                        )
-                    }
-                }
+                DevzAvatar(
+                    imageUrl = account.imageUrl,
+                    name = account.fullName.ifBlank { account.username },
+                    size = 52.dp,
+                )
 
-                Spacer(modifier = Modifier.width(16.dp))
+                Spacer(modifier = Modifier.width(14.dp))
 
                 Column(modifier = Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {

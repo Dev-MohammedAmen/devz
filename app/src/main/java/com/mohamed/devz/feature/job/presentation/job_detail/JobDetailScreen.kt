@@ -17,12 +17,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Business
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -40,6 +37,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -52,7 +50,11 @@ import com.mohamed.devz.feature.report.presentation.ReportMenu
 import com.mohamed.devz.feature.report.presentation.ReportSheet
 import com.mohamed.devz.feature.report.presentation.ReportTarget
 import com.mohamed.devz.ui.components.DevzButton
+import com.mohamed.devz.ui.components.DevzLoader
+import com.mohamed.devz.ui.components.DevzSurfaceCard
+import com.mohamed.devz.ui.components.DevzTopBar
 import com.mohamed.devz.ui.components.ErrorState
+import com.mohamed.devz.ui.components.IconTile
 import com.mohamed.devz.ui.theme.DevzTheme
 import com.mohamed.devz.ui.theme.ThemeMode
 import com.mohamed.devz.ui.theme.extendedColors
@@ -126,33 +128,40 @@ fun JobDetailContent(
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.background)
-                    .padding(horizontal = 4.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                IconButton(onClick = onNavigateUp) {
-                    Icon(
-                        Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = stringResource(R.string.jobdetail_back),
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
-                }
-                val jobForReport = state.job
-                if (jobForReport != null && state.currentAccountId != 0 && jobForReport.accountId != state.currentAccountId) {
-                    ReportMenu(
-                        onReport = {
-                            onShowReport(
-                                ReportTarget(
-                                    reportedType = "job",
-                                    reportedId = jobForReport.id,
-                                    preview = jobForReport.title,
+            DevzTopBar(
+                title = stringResource(R.string.nav_jobs),
+                onNavigateUp = onNavigateUp,
+                actions = {
+                    val jobForReport = state.job
+                    if (jobForReport != null && state.currentAccountId != 0 && jobForReport.accountId != state.currentAccountId) {
+                        ReportMenu(
+                            onReport = {
+                                onShowReport(
+                                    ReportTarget(
+                                        reportedType = "job",
+                                        reportedId = jobForReport.id,
+                                        preview = jobForReport.title,
+                                    )
                                 )
-                            )
-                        }
+                            }
+                        )
+                    }
+                },
+            )
+        },
+        bottomBar = {
+            state.job?.let { job ->
+                Column(modifier = Modifier.background(MaterialTheme.colorScheme.background)) {
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    DevzButton(
+                        label = when {
+                            job.status == "filled" -> stringResource(R.string.jobdetail_status_reserved)
+                            state.hasApplied -> stringResource(R.string.jobdetail_applied)
+                            else -> stringResource(R.string.jobdetail_apply)
+                        },
+                        onClick = onApply,
+                        enabled = job.status != "filled" && !state.hasApplied,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
                     )
                 }
             }
@@ -167,7 +176,7 @@ fun JobDetailContent(
                         .padding(paddingValues),
                     contentAlignment = Alignment.Center,
                 ) {
-                    CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                    DevzLoader()
                 }
             }
 
@@ -259,18 +268,6 @@ fun JobDetailContent(
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(20.dp))
-
-                    DevzButton(
-                        label = when {
-                            job.status == "filled" -> stringResource(R.string.jobdetail_status_reserved)
-                            state.hasApplied -> stringResource(R.string.jobdetail_applied)
-                            else -> stringResource(R.string.jobdetail_apply)
-                        },
-                        onClick = onApply,
-                        enabled = job.status != "filled" && !state.hasApplied,
-                    )
-
                     Spacer(modifier = Modifier.height(24.dp))
                 }
             }
@@ -283,9 +280,7 @@ private fun JobHeader(
     job: JobDetailUiModel,
     onProfileClick: (Int) -> Unit,
 ) {
-    Surface(
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
+    DevzSurfaceCard(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(
@@ -303,15 +298,10 @@ private fun JobHeader(
                     contentScale = ContentScale.Crop,
                 )
             } else {
-                Icon(
-                    Icons.Filled.Business,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f))
-                        .padding(12.dp)
-                        .clickable { onProfileClick(job.accountId) },
+                IconTile(
+                    icon = Icons.Filled.Business,
+                    size = 56.dp,
+                    modifier = Modifier.clickable { onProfileClick(job.accountId) },
                 )
             }
             Spacer(modifier = Modifier.height(12.dp))
@@ -326,8 +316,9 @@ private fun JobHeader(
             Text(
                 text = job.title,
                 color = MaterialTheme.colorScheme.onSurface,
-                fontSize = 24.sp,
+                fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.titleLarge,
             )
             Spacer(modifier = Modifier.height(8.dp))

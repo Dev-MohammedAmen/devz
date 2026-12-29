@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.mohamed.devz.ui.motion.entrance
 import com.mohamed.devz.ui.theme.spacing
 
 /**
@@ -35,22 +36,22 @@ fun ErrorState(
     retryLabel: String = "Retry",
 ) {
     Column(
-        modifier = modifier.fillMaxSize().padding(MaterialTheme.spacing.xl),
+        modifier = modifier.fillMaxSize().padding(MaterialTheme.spacing.xl).entrance(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
         Box(
             modifier = Modifier
-                .size(88.dp)
+                .size(80.dp)
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.errorContainer),
+                .background(MaterialTheme.colorScheme.error.copy(alpha = 0.12f)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = Icons.Filled.CloudOff,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onErrorContainer,
-                modifier = Modifier.size(40.dp),
+                tint = MaterialTheme.colorScheme.error,
+                modifier = Modifier.size(34.dp),
             )
         }
         Spacer(Modifier.height(MaterialTheme.spacing.lg))

@@ -14,26 +14,36 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mohamed.devz.R
-import com.mohamed.devz.feature.core.presentation.components.ProBadge
+import com.mohamed.devz.ui.components.DevzSurfaceCard
+import com.mohamed.devz.ui.theme.DevzMotion
+import com.mohamed.devz.ui.theme.extendedColors
 import com.mohamed.devz.ui.theme.spacing
 
 /** Display-only progression thresholds. Purely a UI convention — not persisted. */
@@ -42,7 +52,6 @@ private val TIER_THRESHOLDS = listOf(0, 100, 300, 600, 1000, 2000)
 @Composable
 fun GamificationCard(
     points: Int,
-    isPro: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val safePoints = points.coerceAtLeast(0)
@@ -54,16 +63,16 @@ fun GamificationCard(
     val nextThreshold = if (isMaxLevel) currentThreshold else TIER_THRESHOLDS[levelIndex + 1]
     val span = (nextThreshold - currentThreshold).coerceAtLeast(1)
     val targetProgress = if (isMaxLevel) 1f else ((safePoints - currentThreshold).toFloat() / span).coerceIn(0f, 1f)
+    var isShown by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { isShown = true }
     val progress by animateFloatAsState(
-        targetValue = targetProgress,
-        animationSpec = tween(durationMillis = 700),
+        targetValue = if (isShown) targetProgress else 0f,
+        animationSpec = tween(durationMillis = 1_000, easing = DevzMotion.Standard),
         label = "gamifProgress",
     )
     val pointsToNext = (nextThreshold - safePoints).coerceAtLeast(0)
 
-    Surface(
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
+    DevzSurfaceCard(
         modifier = modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(MaterialTheme.spacing.lg)) {
@@ -77,10 +86,9 @@ fun GamificationCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
-                    letterSpacing = 2.sp,
+                    letterSpacing = 1.sp,
                     style = MaterialTheme.typography.titleLarge,
                 )
-                if (isPro) ProBadge()
             }
 
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.md))
@@ -133,14 +141,25 @@ fun GamificationCard(
 
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.lg))
 
-            LinearProgressIndicator(
-                progress = { progress },
+            val trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
+            val barColors = MaterialTheme.extendedColors.brandGradient
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(8.dp)
-                    .clip(RoundedCornerShape(50)),
-                color = MaterialTheme.colorScheme.primary,
-                trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                    .progressSemantics(targetProgress)
+                    .drawBehind {
+                        val radius = CornerRadius(size.height / 2)
+                        drawRoundRect(trackColor, cornerRadius = radius)
+                        val filled = (size.width * progress).coerceAtLeast(if (progress > 0f) size.height else 0f)
+                        val isRtl = layoutDirection == LayoutDirection.Rtl
+                        drawRoundRect(
+                            brush = Brush.horizontalGradient(if (isRtl) barColors.reversed() else barColors),
+                            topLeft = Offset(if (isRtl) size.width - filled else 0f, 0f),
+                            size = Size(filled, size.height),
+                            cornerRadius = radius,
+                        )
+                    },
             )
 
             Spacer(modifier = Modifier.height(MaterialTheme.spacing.sm))

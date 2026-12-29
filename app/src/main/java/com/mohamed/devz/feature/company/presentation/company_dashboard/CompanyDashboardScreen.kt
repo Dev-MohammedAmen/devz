@@ -6,7 +6,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,7 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
@@ -33,14 +32,10 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
@@ -70,7 +65,14 @@ import com.mohamed.devz.R
 import com.mohamed.devz.feature.company.presentation.edit_company_profile.EditCompanyProfileOverlay
 import com.mohamed.devz.feature.core.presentation.components.DevzBrandHeader
 import com.mohamed.devz.feature.core.presentation.util.formatTimestamp
+import com.mohamed.devz.ui.components.DevzFab
+import com.mohamed.devz.ui.components.DevzSegmentedTabs
+import com.mohamed.devz.ui.components.DevzSurfaceCard
 import com.mohamed.devz.ui.components.ErrorState
+import com.mohamed.devz.ui.components.ListSkeleton
+import com.mohamed.devz.ui.components.brandCanvas
+import com.mohamed.devz.ui.components.tabPosition
+import com.mohamed.devz.ui.motion.entrance
 import com.mohamed.devz.ui.theme.DevzTheme
 import com.mohamed.devz.ui.theme.ThemeMode
 import com.mohamed.devz.ui.theme.extendedColors
@@ -129,9 +131,10 @@ fun CompanyDashboardContent(
     var showEditProfileDialog by rememberSaveable { mutableStateOf(false) }
 
     Box(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
+            .brandCanvas()
+            .then(modifier),
     ) {
         Column(
             modifier = Modifier
@@ -168,12 +171,7 @@ fun CompanyDashboardContent(
 
             when {
                 state.isLoading -> {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
-                    }
+                    ListSkeleton()
                 }
 
                 state.error != null -> {
@@ -201,9 +199,7 @@ fun CompanyDashboardContent(
                         },
                     ) {
                         Column(modifier = Modifier.fillMaxSize()) {
-                            Surface(
-                                shape = RoundedCornerShape(16.dp),
-                                color = MaterialTheme.colorScheme.surfaceContainer,
+                            DevzSurfaceCard(
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
                                 Column(
@@ -278,46 +274,21 @@ fun CompanyDashboardContent(
                                 }
                             }
 
-                            Spacer(modifier = Modifier.height(4.dp))
+                            Spacer(modifier = Modifier.height(12.dp))
 
-                            PrimaryTabRow(
-                                selectedTabIndex = pagerState.currentPage,
-                                containerColor = MaterialTheme.colorScheme.background,
-                                divider = {},
-                            ) {
-                                Tab(
-                                    selected = pagerState.currentPage == 0,
-                                    onClick = { coroutineScope.launch { pagerState.animateScrollToPage(0) } },
-                                    text = {
-                                        Text(
-                                            stringResource(R.string.company_tab_offered, state.offeredJobs.size),
-                                            fontWeight = if (pagerState.currentPage == 0) FontWeight.Bold else FontWeight.Normal,
-                                            color = if (pagerState.currentPage == 0) {
-                                                MaterialTheme.colorScheme.primary
-                                            } else {
-                                                MaterialTheme.colorScheme.onSurfaceVariant
-                                            },
-                                        )
-                                    },
-                                )
-                                Tab(
-                                    selected = pagerState.currentPage == 1,
-                                    onClick = { coroutineScope.launch { pagerState.animateScrollToPage(1) } },
-                                    text = {
-                                        Text(
-                                            stringResource(R.string.company_tab_reserved, state.reservedJobs.size),
-                                            fontWeight = if (pagerState.currentPage == 1) FontWeight.Bold else FontWeight.Normal,
-                                            color = if (pagerState.currentPage == 1) {
-                                                MaterialTheme.colorScheme.primary
-                                            } else {
-                                                MaterialTheme.colorScheme.onSurfaceVariant
-                                            },
-                                        )
-                                    },
-                                )
-                            }
+                            DevzSegmentedTabs(
+                                titles = listOf(
+                                    stringResource(R.string.company_tab_offered, state.offeredJobs.size),
+                                    stringResource(R.string.company_tab_reserved, state.reservedJobs.size),
+                                ),
+                                selectedIndex = pagerState.currentPage,
+                                onSelect = { index ->
+                                    coroutineScope.launch { pagerState.animateScrollToPage(index) }
+                                },
+                                position = pagerState::tabPosition,
+                            )
 
-                            Spacer(modifier = Modifier.height(8.dp))
+                            Spacer(modifier = Modifier.height(12.dp))
 
                             HorizontalPager(
                                 state = pagerState,
@@ -345,13 +316,13 @@ fun CompanyDashboardContent(
                                         verticalArrangement = Arrangement.spacedBy(12.dp),
                                         modifier = Modifier.fillMaxSize(),
                                     ) {
-                                        items(currentJobs, key = { it.id }) { job ->
-                                            Surface(
-                                                shape = RoundedCornerShape(12.dp),
-                                                color = MaterialTheme.colorScheme.surfaceContainer,
+                                        itemsIndexed(currentJobs, key = { _, it -> it.id }) { index, job ->
+                                            DevzSurfaceCard(
                                                 modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .clickable { onJobClick(job.id) },
+                                                    .animateItem()
+                                                    .entrance(index)
+                                                    .fillMaxWidth(),
+                                                onClick = { onJobClick(job.id) },
                                             ) {
                                                 Column(modifier = Modifier.padding(16.dp)) {
                                                     Row(
@@ -400,16 +371,14 @@ fun CompanyDashboardContent(
         }
 
         if (state.subscriptionStatus == "active" && !state.isLoading) {
-            FloatingActionButton(
+            DevzFab(
+                icon = Icons.Filled.Add,
+                contentDescription = stringResource(R.string.company_profile_post_job),
                 onClick = onPostJob,
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .padding(16.dp),
-            ) {
-                Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.company_profile_post_job))
-            }
+            )
         }
 
         AnimatedVisibility(

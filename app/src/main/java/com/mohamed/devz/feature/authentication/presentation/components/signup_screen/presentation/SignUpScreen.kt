@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AlternateEmail
@@ -26,7 +25,6 @@ import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -56,6 +54,7 @@ import com.mohamed.devz.R
 import com.mohamed.devz.ui.components.BrandHero
 import com.mohamed.devz.ui.components.DevzButton
 import com.mohamed.devz.ui.components.DevzFieldLabel
+import com.mohamed.devz.ui.components.DevzSurfaceCard
 import com.mohamed.devz.ui.components.DevzTextField
 import com.mohamed.devz.ui.theme.DevzTheme
 
@@ -134,7 +133,7 @@ fun SignUpContent(
             )
         ) {
             item {
-                BrandHero(logoSize = 48.dp, cornerRadius = 16.dp, fontSize = 26.sp)
+                BrandHero(logoSize = 60.dp, fontSize = 30.sp)
                 Spacer(modifier = Modifier.height(36.dp))
             }
 
@@ -193,12 +192,10 @@ fun SignUpContent(
             }
 
             item {
-                Surface(
+                DevzSurfaceCard(
                     modifier = Modifier
                         .imePadding()
                         .fillMaxWidth(),
-                    shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainer
                 ) {
                     Column(modifier = Modifier.padding(20.dp)) {
                         if (state.isCompany) {

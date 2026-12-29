@@ -23,6 +23,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.mohamed.devz.ui.motion.floating
 
 /**
  * Shared onboarding page: illustration + two-tone title (neutral intro +
@@ -49,7 +50,8 @@ fun OnboardingPage(
             contentDescription = null,
             modifier = Modifier
                 .fillMaxWidth()
-                .fillMaxHeight(0.5f),
+                .fillMaxHeight(0.5f)
+                .floating(),
             contentScale = ContentScale.Fit,
         )
 

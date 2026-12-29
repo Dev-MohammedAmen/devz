@@ -170,8 +170,8 @@ fun OnboardingContent(
                 label = stringResource(R.string.onboarding_skip),
                 onClick = onFinish,
                 modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(end = 16.dp, bottom = 16.dp)
+                    .align(Alignment.TopEnd)
+                    .padding(end = 12.dp, top = 12.dp)
                     .alpha(alpha)
                     .scale(scale),
             )

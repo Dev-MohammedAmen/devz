@@ -1,5 +1,7 @@
 package com.mohamed.devz.ui.components
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,13 +19,17 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.mohamed.devz.ui.theme.DevzMotion
 import com.mohamed.devz.ui.theme.spacing
 
 /**
@@ -38,17 +44,28 @@ fun DevzChip(
     onClick: (() -> Unit)? = null,
     onRemove: (() -> Unit)? = null,
     leadingIcon: ImageVector? = null,
+    accent: Color = MaterialTheme.colorScheme.primary,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
-    val shape = RoundedCornerShape(8.dp)
-    val background = when {
-        selected -> MaterialTheme.colorScheme.secondaryContainer
-        else -> MaterialTheme.colorScheme.surfaceContainer
-    }
-    val contentColor = when {
-        selected -> MaterialTheme.colorScheme.onSecondaryContainer
-        else -> MaterialTheme.colorScheme.onSurfaceVariant
-    }
+    val shape = RoundedCornerShape(50)
+    val background by animateColorAsState(
+        targetValue = if (selected) {
+            accent.copy(alpha = 0.14f)
+        } else {
+            MaterialTheme.colorScheme.surfaceContainer
+        },
+        animationSpec = tween(DevzMotion.MEDIUM),
+        label = "chipBackground",
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (selected) {
+            accent
+        } else {
+            MaterialTheme.colorScheme.onSurfaceVariant
+        },
+        animationSpec = tween(DevzMotion.MEDIUM),
+        label = "chipContent",
+    )
 
     Box(
         modifier = modifier
@@ -57,7 +74,7 @@ fun DevzChip(
             .border(
                 BorderStroke(
                     width = 1.dp,
-                    color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                    color = if (selected) accent.copy(alpha = 0.5f) else MaterialTheme.colorScheme.outlineVariant,
                 ),
                 shape,
             )
@@ -74,7 +91,7 @@ fun DevzChip(
                     Modifier
                 }
             )
-            .padding(horizontal = MaterialTheme.spacing.md, vertical = MaterialTheme.spacing.xs),
+            .padding(horizontal = 14.dp, vertical = 7.dp),
         contentAlignment = Alignment.Center,
     ) {
         Row(
@@ -92,7 +109,8 @@ fun DevzChip(
             Text(
                 text = label,
                 color = contentColor,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                fontSize = 13.sp,
                 style = MaterialTheme.typography.labelLarge,
             )
             if (onRemove != null) {

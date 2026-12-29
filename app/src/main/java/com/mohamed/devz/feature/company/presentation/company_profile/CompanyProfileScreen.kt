@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -26,13 +26,10 @@ import androidx.compose.material.icons.filled.AlternateEmail
 import androidx.compose.material.icons.filled.Business
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Language
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -57,7 +54,11 @@ import coil3.compose.AsyncImage
 import com.mohamed.devz.R
 import com.mohamed.devz.feature.company.presentation.company_dashboard.CompanyJobUiModel
 import com.mohamed.devz.feature.core.presentation.util.formatTimestamp
+import com.mohamed.devz.ui.components.DevzFab
+import com.mohamed.devz.ui.components.DevzLoader
+import com.mohamed.devz.ui.components.DevzSurfaceCard
 import com.mohamed.devz.ui.components.ErrorState
+import com.mohamed.devz.ui.motion.entrance
 import com.mohamed.devz.ui.theme.DevzTheme
 import com.mohamed.devz.ui.theme.ThemeMode
 import com.mohamed.devz.ui.theme.extendedColors
@@ -108,10 +109,7 @@ fun CompanyProfileContent(
     ) {
         when {
             state.isLoading -> {
-                CircularProgressIndicator(
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.align(Alignment.Center),
-                )
+                DevzLoader(modifier = Modifier.align(Alignment.Center))
             }
 
             state.error != null -> {
@@ -192,14 +190,14 @@ fun CompanyProfileContent(
                             )
                         }
                     } else {
-                        items(currentJobs, key = { it.id }) { job ->
-                            Surface(
-                                shape = RoundedCornerShape(12.dp),
-                                color = MaterialTheme.colorScheme.surfaceContainer,
+                        itemsIndexed(currentJobs, key = { _, it -> it.id }) { index, job ->
+                            DevzSurfaceCard(
                                 modifier = Modifier
+                                    .animateItem()
+                                    .entrance(index)
                                     .fillMaxWidth()
-                                    .padding(horizontal = 16.dp)
-                                    .clickable { onJobClick(job.id) },
+                                    .padding(horizontal = 16.dp),
+                                onClick = { onJobClick(job.id) },
                             ) {
                                 Column(modifier = Modifier.padding(16.dp)) {
                                     Row(
@@ -252,16 +250,14 @@ fun CompanyProfileContent(
         }
 
         if (state.isOwnProfile && !state.isLoading) {
-            FloatingActionButton(
+            DevzFab(
+                icon = Icons.Filled.Add,
+                contentDescription = stringResource(R.string.company_profile_post_job),
                 onClick = onPostJob,
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .padding(16.dp),
-            ) {
-                Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.company_profile_post_job))
-            }
+            )
         }
     }
 }
@@ -453,9 +449,7 @@ private fun CompanyHeader(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surfaceContainer,
+            DevzSurfaceCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Row(

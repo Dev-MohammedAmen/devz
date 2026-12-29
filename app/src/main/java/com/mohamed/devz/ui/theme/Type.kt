@@ -71,11 +71,11 @@ fun devzTypography(arabic: Boolean): Typography {
         ),
         titleLarge = TextStyle(
             fontFamily = display, fontWeight = FontWeight.Bold,
-            fontSize = 22.sp, lineHeight = 28.sp, letterSpacing = tracking(0f),
+            fontSize = 22.sp, lineHeight = 28.sp, letterSpacing = tracking(-0.2f),
         ),
         titleMedium = TextStyle(
             fontFamily = display, fontWeight = FontWeight.Medium,
-            fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = tracking(0.15f),
+            fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = tracking(0f),
         ),
         titleSmall = TextStyle(
             fontFamily = display, fontWeight = FontWeight.Medium,
@@ -83,15 +83,15 @@ fun devzTypography(arabic: Boolean): Typography {
         ),
         bodyLarge = TextStyle(
             fontFamily = body, fontWeight = FontWeight.Normal,
-            fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = tracking(0.5f),
+            fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = tracking(0f),
         ),
         bodyMedium = TextStyle(
             fontFamily = body, fontWeight = FontWeight.Normal,
-            fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = tracking(0.25f),
+            fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = tracking(0f),
         ),
         bodySmall = TextStyle(
             fontFamily = body, fontWeight = FontWeight.Normal,
-            fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = tracking(0.4f),
+            fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = tracking(0.1f),
         ),
         labelLarge = TextStyle(
             fontFamily = body, fontWeight = FontWeight.Medium,
@@ -99,11 +99,11 @@ fun devzTypography(arabic: Boolean): Typography {
         ),
         labelMedium = TextStyle(
             fontFamily = body, fontWeight = FontWeight.Medium,
-            fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = tracking(0.5f),
+            fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = tracking(0.2f),
         ),
         labelSmall = TextStyle(
             fontFamily = body, fontWeight = FontWeight.Medium,
-            fontSize = 11.sp, lineHeight = 16.sp, letterSpacing = tracking(0.5f),
+            fontSize = 11.sp, lineHeight = 16.sp, letterSpacing = tracking(0.2f),
         ),
     )
 }

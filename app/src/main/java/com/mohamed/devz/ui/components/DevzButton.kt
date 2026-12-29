@@ -1,13 +1,18 @@
 package com.mohamed.devz.ui.components
 
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -19,14 +24,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.mohamed.devz.ui.motion.halo
+import com.mohamed.devz.ui.motion.sheen
+import com.mohamed.devz.ui.theme.DevzMotion
+import com.mohamed.devz.ui.theme.extendedColors
 import com.mohamed.devz.ui.theme.spacing
 
-private val DevzButtonShape: Shape = RoundedCornerShape(50)
+private val DevzButtonShape: Shape = RoundedCornerShape(16.dp)
 
-/** Primary filled CTA (brand cyan on dark, deep-teal on light). Height 54dp, pill shape. */
+/**
+ * Primary CTA filled with the signature gradient. Full width by default; pass
+ * [fillWidth] = false for compact actions such as a toolbar button.
+ */
 @Composable
 fun DevzButton(
     label: String,
@@ -34,46 +51,80 @@ fun DevzButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     loading: Boolean = false,
+    fillWidth: Boolean = true,
+    height: Dp = 52.dp,
     leadingIcon: (@Composable () -> Unit)? = null,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
+    val extended = MaterialTheme.extendedColors
+    val isFilled = enabled || loading
+
     Button(
         onClick = onClick,
         modifier = modifier
-            .fillMaxWidth()
-            .height(54.dp)
-            .pressScale(interactionSource),
+            .then(if (fillWidth) Modifier.fillMaxWidth() else Modifier)
+            .height(height)
+            .pressScale(interactionSource)
+            .then(
+                if (isFilled) {
+                    Modifier
+                        .halo(color = extended.glow, cornerRadius = 16.dp, spread = 10.dp)
+                        .clip(DevzButtonShape)
+                        .sheen()
+                        .background(extended.brandBrush)
+                } else {
+                    Modifier
+                }
+            ),
         enabled = enabled && !loading,
         shape = DevzButtonShape,
         interactionSource = interactionSource,
+        contentPadding = PaddingValues(horizontal = 20.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
+            containerColor = Color.Transparent,
+            contentColor = extended.onBrand,
+            disabledContainerColor = if (loading) {
+                Color.Transparent
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerHighest
+            },
+            disabledContentColor = if (loading) extended.onBrand else MaterialTheme.colorScheme.outline,
         ),
     ) {
-        if (loading) {
-            CircularProgressIndicator(
-                color = MaterialTheme.colorScheme.onPrimary,
-                modifier = Modifier.size(22.dp),
-                strokeWidth = 2.dp,
-            )
-        } else {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.sm),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                leadingIcon?.invoke()
-                Text(
-                    text = label,
-                    fontWeight = FontWeight.Bold,
-                    style = MaterialTheme.typography.bodyLarge,
-                )
+        Crossfade(
+            targetState = loading,
+            animationSpec = tween(DevzMotion.MEDIUM),
+            label = "buttonLoading",
+        ) { isLoading ->
+            Box(contentAlignment = Alignment.Center) {
+                // The label keeps its space while loading, so the button never resizes.
+                Row(
+                    modifier = Modifier.alpha(if (isLoading) 0f else 1f),
+                    horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.sm),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    leadingIcon?.invoke()
+                    Text(
+                        text = label,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = if (height < 48.dp) 14.sp else 16.sp,
+                        maxLines = 1,
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                }
+                if (isLoading) {
+                    CircularProgressIndicator(
+                        color = extended.onBrand,
+                        modifier = Modifier.size(20.dp),
+                        strokeWidth = 2.dp,
+                    )
+                }
             }
         }
     }
 }
 
-/** Outlined (secondary) CTA. Same pill geometry as [DevzButton]. */
+/** Outlined (secondary) CTA. Same geometry as [DevzButton]. */
 @Composable
 fun DevzOutlinedButton(
     label: String,
@@ -87,12 +138,12 @@ fun DevzOutlinedButton(
         onClick = onClick,
         modifier = modifier
             .fillMaxWidth()
-            .height(54.dp)
+            .height(52.dp)
             .pressScale(interactionSource),
         enabled = enabled,
         shape = DevzButtonShape,
         interactionSource = interactionSource,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         colors = ButtonDefaults.outlinedButtonColors(
             contentColor = MaterialTheme.colorScheme.primary,
         ),

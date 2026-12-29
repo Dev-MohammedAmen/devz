@@ -16,7 +16,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -31,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mohamed.devz.R
 import com.mohamed.devz.feature.profile.presentation.view_profile.util.ProfileAnswerUiModel
+import com.mohamed.devz.ui.components.DevzSurfaceCard
 import com.mohamed.devz.ui.theme.DevzTheme
 
 @Composable
@@ -38,11 +38,9 @@ fun ProfileAnswerCard(
     answer: ProfileAnswerUiModel,
     onClick: () -> Unit,
 ) {
-    Surface(
+    DevzSurfaceCard(
         onClick = onClick,
-        shape = RoundedCornerShape(14.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     ) {
         Column(
             modifier = Modifier

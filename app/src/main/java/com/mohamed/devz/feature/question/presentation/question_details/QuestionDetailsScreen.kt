@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -48,6 +47,7 @@ import com.mohamed.devz.feature.question.presentation.question_details.component
 import com.mohamed.devz.feature.question.presentation.util.SyntaxLanguage
 import com.mohamed.devz.feature.report.presentation.ReportSheet
 import com.mohamed.devz.feature.report.presentation.ReportTarget
+import com.mohamed.devz.ui.components.DevzLoader
 import com.mohamed.devz.ui.components.ErrorState
 import com.mohamed.devz.ui.theme.DevzTheme
 import com.mohamed.devz.ui.theme.ThemeMode
@@ -157,6 +157,7 @@ fun QuestionDetailContent(
             Column(modifier = Modifier.fillMaxSize()) {
                 val questionForReport = state.question
                 TopBar(
+                    navigateUp = navigateUp,
                     onReport = if (questionForReport != null
                         && state.currentAccountId != 0
                         && questionForReport.authorAccountId != state.currentAccountId
@@ -187,7 +188,7 @@ fun QuestionDetailContent(
                                 retryLabel = stringResource(R.string.action_retry),
                             )
                         } else {
-                            CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                            DevzLoader()
                         }
                     }
                 } else {
@@ -199,7 +200,6 @@ fun QuestionDetailContent(
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f),
-                        navigateUp = navigateUp,
                         onLikeClick = onLikeClick,
                         onAnswerVoteClick = onAnswerVoteClick,
                         onAcceptAnswer = onAcceptAnswer,

@@ -1,6 +1,5 @@
 package com.mohamed.devz.ui.components
 
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
@@ -10,8 +9,10 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.unit.sp
 
 /**
  * App-standard outlined text field. Error state uses [errorMessage] and the
@@ -36,15 +37,23 @@ fun DevzTextField(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE,
 ) {
+    // A floating label cuts a notch in the border, which only blends with the page
+    // when the field itself is not filled.
+    val containerColor = if (label == null) {
+        MaterialTheme.colorScheme.surfaceContainerHigh
+    } else {
+        Color.Transparent
+    }
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
         modifier = modifier.fillMaxWidth(),
         enabled = enabled,
+        textStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp),
         singleLine = singleLine,
         maxLines = maxLines,
         label = label?.let { { Text(it) } },
-        placeholder = placeholder?.let { { Text(it) } },
+        placeholder = placeholder?.let { { Text(it, fontSize = 15.sp) } },
         leadingIcon = leadingIcon?.let { icon ->
             {
                 Icon(
@@ -71,6 +80,12 @@ fun DevzTextField(
             focusedBorderColor = MaterialTheme.colorScheme.primary,
             unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
             focusedLabelColor = MaterialTheme.colorScheme.primary,
+            focusedContainerColor = containerColor,
+            unfocusedContainerColor = containerColor,
+            errorContainerColor = containerColor,
+            unfocusedLeadingIconColor = MaterialTheme.colorScheme.outline,
+            unfocusedPlaceholderColor = MaterialTheme.colorScheme.outline,
+            focusedPlaceholderColor = MaterialTheme.colorScheme.outline,
         ),
     )
 }

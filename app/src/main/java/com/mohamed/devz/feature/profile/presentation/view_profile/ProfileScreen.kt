@@ -2,13 +2,13 @@ package com.mohamed.devz.feature.profile.presentation.view_profile
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,6 +27,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -41,7 +43,7 @@ import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.outlined.AdminPanelSettings
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -50,6 +52,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
@@ -57,6 +60,7 @@ import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -65,14 +69,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -97,7 +98,16 @@ import com.mohamed.devz.feature.profile.presentation.view_profile.util.ProfileUi
 import com.mohamed.devz.feature.report.presentation.ReportMenu
 import com.mohamed.devz.feature.report.presentation.ReportSheet
 import com.mohamed.devz.feature.report.presentation.ReportTarget
+import com.mohamed.devz.ui.components.DevzAvatar
+import com.mohamed.devz.ui.components.DevzButton
+import com.mohamed.devz.ui.components.DevzLoader
+import com.mohamed.devz.ui.components.DevzSegmentedTabs
+import com.mohamed.devz.ui.components.DevzSurfaceCard
 import com.mohamed.devz.ui.components.ErrorState
+import com.mohamed.devz.ui.motion.RollingText
+import com.mohamed.devz.ui.motion.entrance
+import com.mohamed.devz.ui.motion.orbitRing
+import com.mohamed.devz.ui.theme.DevzMotion
 import com.mohamed.devz.ui.theme.DevzTheme
 import com.mohamed.devz.ui.theme.ThemeMode
 import com.mohamed.devz.ui.theme.extendedColors
@@ -210,7 +220,6 @@ fun ProfileContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
             .then(modifier)
     ) {
         Box(
@@ -219,10 +228,7 @@ fun ProfileContent(
         ) {
             when {
                 state.isLoading && state.profile == null -> {
-                    CircularProgressIndicator(
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.align(Alignment.Center)
-                    )
+                    DevzLoader(modifier = Modifier.align(Alignment.Center))
                 }
 
                 state.error != null && state.profile == null -> {
@@ -268,17 +274,35 @@ fun ProfileContent(
                             )
                         },
                     ) {
+                        val listState = rememberLazyListState()
+                        val isScrolled by remember {
+                            derivedStateOf {
+                                listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0
+                            }
+                        }
+                        // Clear at rest so the backdrop shows; solid once content slides under it.
+                        val headerColor by animateColorAsState(
+                            targetValue = if (isScrolled) {
+                                MaterialTheme.colorScheme.background
+                            } else {
+                                MaterialTheme.colorScheme.background.copy(alpha = 0f)
+                            },
+                            animationSpec = tween(DevzMotion.MEDIUM),
+                            label = "profileHeader",
+                        )
                         LazyColumn(
+                            state = listState,
                             modifier = Modifier
                                 .fillMaxSize()
-                                .padding(horizontal = 16.dp, vertical = 16.dp),
+                                .padding(horizontal = 16.dp),
+                            contentPadding = PaddingValues(top = 16.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             stickyHeader {
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .background(MaterialTheme.colorScheme.background),
+                                        .background(headerColor),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
@@ -328,75 +352,29 @@ fun ProfileContent(
                                 val isPro = state.profile?.isPro == true
                                 val proColor = MaterialTheme.extendedColors.pro
                                 Box(
-                                    modifier = Modifier.clickable {
-                                        onImagePreviewChange(true)
-                                        onFullScreenChanged(true)
-                                    },
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(if (isPro) 118.dp else 110.dp)
-                                            .clip(CircleShape)
-                                            .background(
-                                                if (isPro) Brush.radialGradient(
-                                                    colors = listOf(
-                                                        proColor.copy(alpha = 0.4f),
-                                                        MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
-                                                        Color.Transparent
-                                                    )
-                                                ) else Brush.radialGradient(
-                                                    colors = listOf(
-                                                        MaterialTheme.colorScheme.primary.copy(alpha = 0.3f),
-                                                        Color.Transparent
-                                                    )
-                                                )
-                                            )
-                                    )
-                                    Box(
-                                        modifier = Modifier
-                                            .size(100.dp)
-                                            .shadow(
-                                                elevation = if (isPro) 32.dp else 24.dp,
-                                                spotColor = if (isPro) proColor else MaterialTheme.colorScheme.primary,
-                                                shape = CircleShape
-                                            )
-                                            .clip(CircleShape)
-                                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                                            .then(
-                                                if (isPro) Modifier.border(
-                                                    3.dp,
-                                                    Brush.sweepGradient(
-                                                        listOf(proColor, MaterialTheme.colorScheme.primary, proColor)
-                                                    ),
-                                                    CircleShape
-                                                ) else Modifier.border(
-                                                    2.dp,
-                                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
-                                                    CircleShape
-                                                )
-                                            ),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        val avatarUrl = state.profile?.imageUrl
-                                        if (avatarUrl != null && avatarUrl.isNotEmpty()) {
-                                            AsyncImage(
-                                                model = avatarUrl,
-                                                contentDescription = stringResource(R.string.profile_avatar_desc),
-                                                modifier = Modifier
-                                                    .size(100.dp)
-                                                    .clip(CircleShape),
-                                                contentScale = ContentScale.Crop
-                                            )
-                                        } else {
-                                            Icon(
-                                                Icons.Filled.Person,
-                                                contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.primary,
-                                                modifier = Modifier.size(52.dp)
-                                            )
+                                    modifier = Modifier
+                                        .clip(CircleShape)
+                                        .clickable(
+                                            onClickLabel = stringResource(R.string.profile_avatar_desc),
+                                        ) {
+                                            onImagePreviewChange(true)
+                                            onFullScreenChanged(true)
                                         }
-                                    }
+                                        .orbitRing(
+                                            colors = if (isPro) {
+                                                listOf(proColor, MaterialTheme.colorScheme.primary, proColor)
+                                            } else {
+                                                MaterialTheme.extendedColors.brandGradient
+                                            },
+                                            spinning = isPro,
+                                        )
+                                        .padding(6.dp),
+                                ) {
+                                    DevzAvatar(
+                                        imageUrl = state.profile?.imageUrl.orEmpty(),
+                                        name = state.profile?.fullName.orEmpty(),
+                                        size = 96.dp,
+                                    )
                                 }
                                 Spacer(modifier = Modifier.height(16.dp))
                             }
@@ -448,7 +426,7 @@ fun ProfileContent(
                                         textAlign = TextAlign.Center
                                     )
                                 }
-                                Spacer(modifier = Modifier.height(8.dp))
+                                Spacer(modifier = Modifier.height(16.dp))
                             }
 
                             // ── Action button + Followers/Following row ──────────
@@ -459,24 +437,12 @@ fun ProfileContent(
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     if (state.isOwnProfile) {
-                                        Button(
+                                        DevzButton(
+                                            label = stringResource(R.string.profile_edit_profile),
                                             onClick = onEditProfile,
-                                            modifier = Modifier
-                                                .weight(1f)
-                                                .height(40.dp),
-                                            shape = RoundedCornerShape(16.dp),
-                                            colors = ButtonDefaults.buttonColors(
-                                                containerColor = MaterialTheme.colorScheme.primary,
-                                                contentColor = MaterialTheme.colorScheme.onPrimary
-                                            )
-                                        ) {
-                                            Text(
-                                                text = stringResource(R.string.profile_edit_profile),
-                                                fontWeight = FontWeight.Bold,
-                                                fontSize = 15.sp,
-                                                style = MaterialTheme.typography.bodyMedium
-                                            )
-                                        }
+                                            height = 48.dp,
+                                            modifier = Modifier.weight(1f),
+                                        )
                                     } else {
                                         val isFollowing = state.isFollowing
                                         if (isFollowing) {
@@ -484,8 +450,8 @@ fun ProfileContent(
                                                 onClick = { onToggleFollow(state.id) },
                                                 modifier = Modifier
                                                     .weight(1f)
-                                                    .height(40.dp),
-                                                shape = RoundedCornerShape(16.dp),
+                                                    .height(48.dp),
+                                                shape = MaterialTheme.shapes.large,
                                                 colors = ButtonDefaults.outlinedButtonColors(
                                                     contentColor = MaterialTheme.colorScheme.onSurface,
                                                 ),
@@ -499,24 +465,12 @@ fun ProfileContent(
                                                 )
                                             }
                                         } else {
-                                            Button(
+                                            DevzButton(
+                                                label = stringResource(R.string.profile_follow),
                                                 onClick = { onToggleFollow(state.id) },
-                                                modifier = Modifier
-                                                    .weight(1f)
-                                                    .height(40.dp),
-                                                shape = RoundedCornerShape(16.dp),
-                                                colors = ButtonDefaults.buttonColors(
-                                                    containerColor = MaterialTheme.colorScheme.primary,
-                                                    contentColor = MaterialTheme.colorScheme.onPrimary
-                                                )
-                                            ) {
-                                                Text(
-                                                    text = stringResource(R.string.profile_follow),
-                                                    fontWeight = FontWeight.Bold,
-                                                    fontSize = 15.sp,
-                                                    style = MaterialTheme.typography.bodyMedium
-                                                )
-                                            }
+                                                height = 48.dp,
+                                                modifier = Modifier.weight(1f),
+                                            )
                                         }
                                     }
                                     FollowCountBox(
@@ -530,7 +484,7 @@ fun ProfileContent(
                                         onClick = onShowFollowing,
                                     )
                                 }
-                                Spacer(modifier = Modifier.height(8.dp))
+                                Spacer(modifier = Modifier.height(12.dp))
                             }
 
                             // ── Admin Panel ───────────────────────────────────────
@@ -540,24 +494,30 @@ fun ProfileContent(
                                         onClick = onAdminPanelClick,
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .height(44.dp),
-                                        shape = RoundedCornerShape(14.dp),
+                                            .height(48.dp),
+                                        shape = MaterialTheme.shapes.large,
                                         colors = ButtonDefaults.outlinedButtonColors(
                                             contentColor = MaterialTheme.colorScheme.primary,
                                         ),
                                         border = BorderStroke(
                                             1.dp,
-                                            MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
+                                            MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
                                         ),
                                     ) {
+                                        Icon(
+                                            imageVector = Icons.Outlined.AdminPanelSettings,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(20.dp),
+                                        )
+                                        Spacer(modifier = Modifier.width(8.dp))
                                         Text(
-                                            text = "\uD83D\uDEE0\uFE0F " + stringResource(R.string.profile_admin_panel),
+                                            text = stringResource(R.string.profile_admin_panel),
                                             fontWeight = FontWeight.Bold,
                                             fontSize = 15.sp,
                                             style = MaterialTheme.typography.bodyMedium
                                         )
                                     }
-                                    Spacer(modifier = Modifier.height(8.dp))
+                                    Spacer(modifier = Modifier.height(12.dp))
                                 }
                             }
 
@@ -565,15 +525,15 @@ fun ProfileContent(
                             item {
                                 GamificationCard(
                                     points = state.profile?.points?.toIntOrNull() ?: 0,
-                                    isPro = state.profile?.isPro == true,
+                                    modifier = Modifier.entrance(1),
                                 )
-                                Spacer(modifier = Modifier.height(10.dp))
+                                Spacer(modifier = Modifier.height(12.dp))
                             }
 
                             // ── Stats grid ────────────────────────────────────────
                             item {
                                 Row(
-                                    modifier = Modifier.fillMaxWidth(),
+                                    modifier = Modifier.fillMaxWidth().entrance(2),
                                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                                 ) {
                                     StatCard(
@@ -592,7 +552,7 @@ fun ProfileContent(
                                         modifier = Modifier.weight(1f)
                                     )
                                 }
-                                Spacer(modifier = Modifier.height(8.dp))
+                                Spacer(modifier = Modifier.height(12.dp))
                             }
 
                             // ── Skills & Social Links (collapsible) ───────────────
@@ -612,9 +572,7 @@ fun ProfileContent(
                                 )
 
                                 Column(
-                                    modifier = Modifier
-                                        .padding(top = 8.dp)
-                                        .fillMaxWidth()
+                                    modifier = Modifier.fillMaxWidth()
                                 ) {
                                     AnimatedVisibility(
                                         visible = sectionsExpanded,
@@ -662,13 +620,11 @@ fun ProfileContent(
                                                     else "https://$url"
                                                 }
                                                 socialLinks.forEach { (icon, label, url) ->
-                                                    Surface(
+                                                    DevzSurfaceCard(
                                                         onClick = { uriHandler.openUri(ensureScheme(url)) },
                                                         modifier = Modifier
                                                             .fillMaxWidth()
                                                             .padding(vertical = 4.dp),
-                                                        shape = RoundedCornerShape(12.dp),
-                                                        color = MaterialTheme.colorScheme.surfaceContainer,
                                                     ) {
                                                         Row(
                                                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
@@ -738,43 +694,10 @@ fun ProfileContent(
 
                             // ── Tabs ──────────────────────────────────────────────
                             item {
-                                Row(modifier = Modifier.fillMaxWidth()) {
-                                    tabs.forEachIndexed { index, tab ->
-                                        val isSelected = selectedTab == index
-                                        Column(
-                                            modifier = Modifier
-                                                .weight(1f)
-                                                .clickable { selectedTab = index },
-                                            horizontalAlignment = Alignment.CenterHorizontally
-                                        ) {
-                                            Text(
-                                                text = tab,
-                                                color = if (isSelected) MaterialTheme.colorScheme.primary
-                                                else MaterialTheme.colorScheme.onSurfaceVariant,
-                                                fontSize = 12.sp,
-                                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                                letterSpacing = 1.sp,
-                                                style = MaterialTheme.typography.titleLarge
-                                            )
-                                            Spacer(modifier = Modifier.height(8.dp))
-                                            Box(
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .height(2.dp)
-                                                    .clip(RoundedCornerShape(50))
-                                                    .background(
-                                                        if (isSelected) MaterialTheme.colorScheme.primary
-                                                        else Color.Transparent
-                                                    )
-                                            )
-                                        }
-                                    }
-                                }
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(1.dp)
-                                        .background(MaterialTheme.colorScheme.outlineVariant)
+                                DevzSegmentedTabs(
+                                    titles = tabs,
+                                    selectedIndex = selectedTab,
+                                    onSelect = { selectedTab = it },
                                 )
                                 Spacer(modifier = Modifier.height(16.dp))
                             }
@@ -865,7 +788,7 @@ fun ProfileContent(
                                 }
                             }
 
-                            item { Spacer(modifier = Modifier.height(80.dp)) }
+                            item { Spacer(modifier = Modifier.height(MaterialTheme.spacing.bottomBar)) }
                         }
                     }
                 }
@@ -972,7 +895,7 @@ private fun SectionLabel(text: String) {
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         fontSize = 11.sp,
         fontWeight = FontWeight.Bold,
-        letterSpacing = 2.sp,
+        letterSpacing = 1.sp,
         style = MaterialTheme.typography.titleLarge
     )
 }
@@ -985,23 +908,29 @@ private fun FollowCountBox(
 ) {
     Box(
         modifier = Modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f))
+            .height(48.dp)
+            .clip(MaterialTheme.shapes.large)
+            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 6.dp),
+            .padding(horizontal = 14.dp),
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                text = "$count",
-                color = MaterialTheme.colorScheme.primary,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
+            RollingText(
+                text = count.toString(),
+                color = MaterialTheme.colorScheme.onSurface,
+                style = MaterialTheme.typography.titleMedium.copy(
+                    fontSize = 15.sp,
+                    lineHeight = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                ),
             )
             Text(
                 text = label,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 11.sp,
+                lineHeight = 14.sp,
             )
         }
     }
@@ -1018,12 +947,10 @@ private fun ApplicationCard(
         else -> MaterialTheme.extendedColors.warning
     }
 
-    Surface(
-        shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
+    DevzSurfaceCard(
         modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick),
+            .fillMaxWidth(),
+        onClick = onClick,
     ) {
         Row(
             modifier = Modifier.padding(14.dp),

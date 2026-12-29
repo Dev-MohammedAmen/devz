@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- The in-app splash is the animated logo itself, so the system one is just its
+         backdrop: without this the finished logo would flash before being drawn. -->
+    <style name="Theme.Devz" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/devz_window_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowSplashScreenBackground">@color/devz_window_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+    </style>
+</resources>

@@ -9,5 +9,5 @@
     <color name="white">#FFFFFFFF</color>
 
     <!-- Cold-start window background; matches the dark brand surface. -->
-    <color name="devz_window_background">#FF131313</color>
+    <color name="devz_window_background">#FF080D12</color>
 </resources>

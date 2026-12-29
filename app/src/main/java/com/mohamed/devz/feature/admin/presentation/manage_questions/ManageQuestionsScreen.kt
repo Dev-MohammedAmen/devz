@@ -2,9 +2,7 @@ package com.mohamed.devz.feature.admin.presentation.manage_questions
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -14,31 +12,21 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
@@ -56,8 +44,13 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.mohamed.devz.R
 import com.mohamed.devz.feature.core.domain.model.Question
+import com.mohamed.devz.ui.components.DevzChip
+import com.mohamed.devz.ui.components.DevzSurfaceCard
 import com.mohamed.devz.ui.components.DevzTextField
+import com.mohamed.devz.ui.components.DevzTopBar
 import com.mohamed.devz.ui.components.EmptyState
+import com.mohamed.devz.ui.components.ListSkeleton
+import com.mohamed.devz.ui.motion.entrance
 import com.mohamed.devz.ui.theme.DevzTheme
 import com.mohamed.devz.ui.theme.ThemeMode
 
@@ -139,25 +132,9 @@ fun ManageQuestionsContent(
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        stringResource(R.string.admin_questions_title),
-                        color = MaterialTheme.colorScheme.onBackground,
-                        fontWeight = FontWeight.Bold,
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateUp) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.action_back),
-                            tint = MaterialTheme.colorScheme.onBackground,
-                            modifier = Modifier.size(24.dp),
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+            DevzTopBar(
+                title = stringResource(R.string.admin_questions_title),
+                onNavigateUp = onNavigateUp,
             )
         },
     ) { innerPadding ->
@@ -179,39 +156,16 @@ fun ManageQuestionsContent(
             Spacer(modifier = Modifier.height(12.dp))
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(
+                DevzChip(
+                    label = stringResource(R.string.admin_filter_all),
                     selected = state.selectedFilter == 0,
                     onClick = onFilterAll,
-                    label = { Text(stringResource(R.string.admin_filter_all), fontSize = 13.sp) },
-                    colors = FilterChipDefaults.filterChipColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
-                        selectedLabelColor = MaterialTheme.colorScheme.primary,
-                    ),
-                    border = FilterChipDefaults.filterChipBorder(
-                        borderColor = MaterialTheme.colorScheme.outlineVariant,
-                        selectedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
-                        enabled = true,
-                        selected = state.selectedFilter == 0,
-                    ),
                 )
-                FilterChip(
+                DevzChip(
+                    label = stringResource(R.string.admin_filter_hidden),
                     selected = state.selectedFilter == 1,
                     onClick = onFilterHidden,
-                    label = { Text(stringResource(R.string.admin_filter_hidden), fontSize = 13.sp) },
-                    colors = FilterChipDefaults.filterChipColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        selectedContainerColor = MaterialTheme.colorScheme.error.copy(alpha = 0.2f),
-                        selectedLabelColor = MaterialTheme.colorScheme.error,
-                    ),
-                    border = FilterChipDefaults.filterChipBorder(
-                        borderColor = MaterialTheme.colorScheme.outlineVariant,
-                        selectedBorderColor = MaterialTheme.colorScheme.error.copy(alpha = 0.5f),
-                        enabled = true,
-                        selected = state.selectedFilter == 1,
-                    ),
+                    accent = MaterialTheme.colorScheme.error,
                 )
             }
 
@@ -219,12 +173,7 @@ fun ManageQuestionsContent(
 
             when {
                 state.isLoading -> {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
-                    }
+                    ListSkeleton(modifier = Modifier.padding(vertical = 8.dp))
                 }
                 state.filteredQuestions.isEmpty() -> {
                     EmptyState(
@@ -251,8 +200,9 @@ fun ManageQuestionsContent(
                         LazyColumn(
                             verticalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
-                            items(state.filteredQuestions, key = { it.id }) { question ->
+                            itemsIndexed(state.filteredQuestions, key = { _, it -> it.id }) { index, question ->
                                 QuestionCard(
+                                    modifier = Modifier.animateItem().entrance(index),
                                     question = question,
                                     authorName = state.authorNames[question.accountId]
                                         ?: stringResource(R.string.admin_unknown),
@@ -278,13 +228,12 @@ private fun QuestionCard(
     onQuestionClick: () -> Unit,
     onHide: () -> Unit,
     onUnhide: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onQuestionClick() },
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
+    DevzSurfaceCard(
+        modifier = modifier
+            .fillMaxWidth(),
+        onClick = { onQuestionClick() },
     ) {
         Column(
             modifier = Modifier

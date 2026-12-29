@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.mohamed.devz.feature.core.presentation.util.formatTimestamp
 import com.mohamed.devz.feature.job.presentation.jobs_screen.JobListingUiModel
+import com.mohamed.devz.ui.components.DevzSurfaceCard
 import com.mohamed.devz.ui.theme.DevzTheme
 import com.mohamed.devz.ui.theme.ThemeMode
 
@@ -39,12 +40,10 @@ fun JobCard(
     onCompanyClick: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
-    Surface(
+    DevzSurfaceCard(
         modifier = modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick),
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
+            .fillMaxWidth(),
+        onClick = onClick,
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
@@ -94,7 +93,7 @@ fun JobCard(
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.clickable(onClick = onCompanyClick),
                 )
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(8.dp))
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically,

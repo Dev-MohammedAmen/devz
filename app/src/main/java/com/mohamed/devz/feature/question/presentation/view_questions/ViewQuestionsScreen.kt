@@ -1,10 +1,5 @@
 package com.mohamed.devz.feature.question.presentation.view_questions
 
-import androidx.compose.animation.core.EaseInOut
-import androidx.compose.animation.core.EaseOutBack
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
@@ -28,12 +24,8 @@ import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.PersonSearch
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRowDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
@@ -47,9 +39,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -64,10 +53,15 @@ import com.mohamed.devz.feature.question.presentation.view_questions.components.
 import com.mohamed.devz.feature.question.presentation.view_questions.util.QuestionFeedUiModel
 import com.mohamed.devz.feature.report.presentation.ReportSheet
 import com.mohamed.devz.feature.report.presentation.ReportTarget
+import com.mohamed.devz.ui.components.DevzSegmentedTabs
+import com.mohamed.devz.ui.components.DevzSurfaceCard
 import com.mohamed.devz.ui.components.DevzTextField
 import com.mohamed.devz.ui.components.EmptyState
 import com.mohamed.devz.ui.components.ErrorState
 import com.mohamed.devz.ui.components.ShimmerBox
+import com.mohamed.devz.ui.components.brandCanvas
+import com.mohamed.devz.ui.components.tabPosition
+import com.mohamed.devz.ui.motion.entrance
 import com.mohamed.devz.ui.theme.DevzTheme
 import com.mohamed.devz.ui.theme.ThemeMode
 import com.mohamed.devz.ui.theme.spacing
@@ -143,7 +137,6 @@ fun ViewQuestionsContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
             .then(modifier)
     ) {
         Column(modifier = Modifier.padding(horizontal = MaterialTheme.spacing.lg)) {
@@ -167,41 +160,15 @@ fun ViewQuestionsContent(
                 stringResource(R.string.feed_tab_for_you),
                 stringResource(R.string.feed_tab_following),
             )
-            PrimaryTabRow(
-                selectedTabIndex = pagerState.currentPage,
-                containerColor = Color.Transparent,
-                contentColor = MaterialTheme.colorScheme.primary,
-                indicator = {
-                    TabRowDefaults.PrimaryIndicator(
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.tabIndicatorOffset(pagerState.currentPage, matchContentSize = true)
-                    )
+            DevzSegmentedTabs(
+                titles = tabs,
+                selectedIndex = pagerState.currentPage,
+                onSelect = { index ->
+                    coroutineScope.launch { pagerState.animateScrollToPage(index) }
+                    onTabSelected(index)
                 },
-                divider = {},
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                tabs.forEachIndexed { index, title ->
-                    Tab(
-                        selected = pagerState.currentPage == index,
-                        onClick = {
-                            coroutineScope.launch { pagerState.animateScrollToPage(index) }
-                            onTabSelected(index)
-                        },
-                        text = {
-                            Text(
-                                text = title,
-                                fontSize = 15.sp,
-                                fontWeight = if (pagerState.currentPage == index) FontWeight.Bold else FontWeight.Normal,
-                                color = if (pagerState.currentPage == index) {
-                                    MaterialTheme.colorScheme.primary
-                                } else {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
-                                },
-                            )
-                        },
-                    )
-                }
-            }
+                position = pagerState::tabPosition,
+            )
 
             Spacer(Modifier.height(MaterialTheme.spacing.sm))
         }
@@ -347,16 +314,16 @@ private fun ForYouFeed(
                     }
                 }
                 else -> {
-                    items(
+                    itemsIndexed(
                         items = feedItems,
-                        key = {
+                        key = { index, it ->
                             when (it) {
                                 is FeedItem.QuestionItem -> "q_${it.question.id}"
-                                is FeedItem.AdBanner -> "ad_${it.hashCode()}"
+                                is FeedItem.AdBanner -> "ad_$index"
                             }
                         },
-                    ) { item ->
-                        Column(modifier = Modifier.animateItem()) {
+                    ) { index, item ->
+                        Column(modifier = Modifier.animateItem().entrance(index)) {
                             when (item) {
                                 is FeedItem.QuestionItem -> {
                                     QuestionCard(
@@ -395,7 +362,7 @@ private fun ForYouFeed(
                             .padding(vertical = MaterialTheme.spacing.lg),
                         contentAlignment = Alignment.Center
                     ) {
-                        com.mohamed.devz.ui.components.ShimmerBox(
+                        ShimmerBox(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(72.dp),
@@ -405,7 +372,7 @@ private fun ForYouFeed(
                 }
             }
 
-            item { Spacer(Modifier.height(80.dp)) }
+            item { Spacer(Modifier.height(MaterialTheme.spacing.bottomBar)) }
         }
     }
 }
@@ -495,16 +462,16 @@ private fun FollowingFeed(
                     }
                 }
                 else -> {
-                    items(
+                    itemsIndexed(
                         items = feedItems,
-                        key = {
+                        key = { index, it ->
                             when (it) {
                                 is FeedItem.QuestionItem -> "q_${it.question.id}"
-                                is FeedItem.AdBanner -> "ad_${it.hashCode()}"
+                                is FeedItem.AdBanner -> "ad_$index"
                             }
                         },
-                    ) { item ->
-                        Column(modifier = Modifier.animateItem()) {
+                    ) { index, item ->
+                        Column(modifier = Modifier.animateItem().entrance(index)) {
                             when (item) {
                                 is FeedItem.QuestionItem -> {
                                     QuestionCard(
@@ -543,7 +510,7 @@ private fun FollowingFeed(
                             .padding(vertical = MaterialTheme.spacing.lg),
                         contentAlignment = Alignment.Center
                     ) {
-                        com.mohamed.devz.ui.components.ShimmerBox(
+                        ShimmerBox(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(72.dp),
@@ -553,7 +520,7 @@ private fun FollowingFeed(
                 }
             }
 
-            item { Spacer(Modifier.height(80.dp)) }
+            item { Spacer(Modifier.height(MaterialTheme.spacing.bottomBar)) }
         }
     }
 }
@@ -564,21 +531,9 @@ private fun FeedEmptyState(
     title: String,
     subtitle: String,
 ) {
-    val animAlpha by animateFloatAsState(
-        targetValue = 1f,
-        animationSpec = tween(durationMillis = 500, easing = EaseInOut),
-        label = "emptyAlpha",
-    )
-    val animScale by animateFloatAsState(
-        targetValue = 1f,
-        animationSpec = tween(durationMillis = 500, easing = EaseOutBack),
-        label = "emptyScale",
-    )
     Box(
         modifier = Modifier
-            .fillMaxWidth()
-            .alpha(animAlpha)
-            .scale(animScale),
+            .fillMaxWidth(),
     ) {
         EmptyState(icon = icon, title = title, message = subtitle)
     }
@@ -588,10 +543,8 @@ private fun FeedEmptyState(
 private fun FeedSkeleton() {
     Column(modifier = Modifier.fillMaxWidth()) {
         repeat(3) {
-            Surface(
+            DevzSurfaceCard(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surfaceContainer,
             ) {
                 Column(modifier = Modifier.padding(MaterialTheme.spacing.lg)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -664,6 +617,7 @@ private fun AdBannerItem() {
 private fun PreviewViewQuestionsScreenDark() {
     DevzTheme(themeMode = ThemeMode.DARK) {
         ViewQuestionsContent(
+            modifier = Modifier.brandCanvas(),
             state = ViewQuestionsState(
                 questions = listOf(previewQuestion, previewQuestion2),
                 pinnedQuestions = listOf(previewQuestionPinned),
@@ -689,6 +643,7 @@ private fun PreviewViewQuestionsScreenDark() {
 private fun PreviewViewQuestionsScreenLight() {
     DevzTheme(themeMode = ThemeMode.LIGHT) {
         ViewQuestionsContent(
+            modifier = Modifier.brandCanvas(),
             state = ViewQuestionsState(
                 questions = listOf(previewQuestion, previewQuestion2),
                 pinnedQuestions = listOf(previewQuestionPinned),

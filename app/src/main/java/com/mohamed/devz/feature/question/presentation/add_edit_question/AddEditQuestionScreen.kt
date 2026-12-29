@@ -18,8 +18,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
@@ -27,7 +27,6 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -45,9 +44,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -63,6 +60,7 @@ import com.mohamed.devz.feature.question.presentation.add_edit_question.componen
 import com.mohamed.devz.feature.question.presentation.add_edit_question.components.LanguageDropdownField
 import com.mohamed.devz.feature.question.presentation.util.SyntaxLanguage
 import com.mohamed.devz.feature.question.presentation.util.formatCode
+import com.mohamed.devz.ui.components.DevzButton
 import com.mohamed.devz.ui.theme.DevzTheme
 import com.mohamed.devz.ui.theme.ThemeMode
 
@@ -157,31 +155,13 @@ fun AddEditQuestionContent(
                     style = MaterialTheme.typography.titleLarge
                 )
             }
-            Button(
+            DevzButton(
+                label = stringResource(R.string.addedit_publish),
                 onClick = onPublish,
-                shape = RoundedCornerShape(10.dp),
-                enabled = !state.isLoading,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
-                ),
-                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
-            ) {
-                if (state.isLoading) {
-                    CircularProgressIndicator(
-                        color = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(18.dp),
-                        strokeWidth = 2.dp,
-                    )
-                } else {
-                    Text(
-                        stringResource(R.string.addedit_publish),
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 14.sp,
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                }
-            }
+                loading = state.isLoading,
+                fillWidth = false,
+                height = 42.dp,
+            )
         }
 
         Text(
@@ -190,7 +170,7 @@ fun AddEditQuestionContent(
                     style = SpanStyle(
                         color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 28.sp
+                        fontSize = 26.sp
                     )
                 ) {
                     append(stringResource(R.string.addedit_hero_line1))
@@ -199,12 +179,7 @@ fun AddEditQuestionContent(
                     style = SpanStyle(
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 28.sp,
-                        shadow = Shadow(
-                            color = MaterialTheme.colorScheme.primary,
-                            offset = Offset(0f, 0f),
-                            blurRadius = 20f
-                        )
+                        fontSize = 26.sp
                     )
                 ) {
                     append("\n" + stringResource(R.string.addedit_hero_line2))
@@ -394,7 +369,7 @@ fun AddEditQuestionContent(
                         .padding(vertical = 4.dp)
                         .height(40.dp)
                         .clip(RoundedCornerShape(50))
-                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
                         .border(
                             width = 1.dp,
                             color = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),

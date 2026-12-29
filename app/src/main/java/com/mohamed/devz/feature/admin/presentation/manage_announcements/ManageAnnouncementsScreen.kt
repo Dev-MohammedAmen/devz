@@ -2,7 +2,6 @@ package com.mohamed.devz.feature.admin.presentation.manage_announcements
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,30 +9,22 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
@@ -55,8 +46,12 @@ import com.mohamed.devz.R
 import com.mohamed.devz.feature.core.domain.model.Notification
 import com.mohamed.devz.feature.core.presentation.util.UiText
 import com.mohamed.devz.feature.core.presentation.util.formatTimestampUtcPlus3
+import com.mohamed.devz.ui.components.DevzSurfaceCard
 import com.mohamed.devz.ui.components.DevzTextField
+import com.mohamed.devz.ui.components.DevzTopBar
 import com.mohamed.devz.ui.components.EmptyState
+import com.mohamed.devz.ui.components.ListSkeleton
+import com.mohamed.devz.ui.motion.entrance
 import com.mohamed.devz.ui.theme.DevzTheme
 import com.mohamed.devz.ui.theme.ThemeMode
 
@@ -198,25 +193,9 @@ fun ManageAnnouncementsContent(
         containerColor = MaterialTheme.colorScheme.background,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        stringResource(R.string.admin_announcements_title),
-                        color = MaterialTheme.colorScheme.onBackground,
-                        fontWeight = FontWeight.Bold,
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateUp) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.action_back),
-                            tint = MaterialTheme.colorScheme.onBackground,
-                            modifier = Modifier.size(24.dp),
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+            DevzTopBar(
+                title = stringResource(R.string.admin_announcements_title),
+                onNavigateUp = onNavigateUp,
             )
         },
     ) { innerPadding ->
@@ -243,12 +222,7 @@ fun ManageAnnouncementsContent(
 
             when {
                 state.isLoading -> {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
-                    }
+                    ListSkeleton(modifier = Modifier.padding(vertical = 8.dp))
                 }
                 state.announcements.isEmpty() -> {
                     EmptyState(
@@ -275,8 +249,9 @@ fun ManageAnnouncementsContent(
                         LazyColumn(
                             verticalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
-                            items(state.announcements, key = { it.id }) { notification ->
+                            itemsIndexed(state.announcements, key = { _, it -> it.id }) { index, notification ->
                                 SystemNotificationCard(
+                                    modifier = Modifier.animateItem().entrance(index),
                                     notification = notification,
                                     onDelete = { onDeleteAnnouncement(notification) },
                                 )
@@ -294,15 +269,14 @@ fun ManageAnnouncementsContent(
 private fun SystemNotificationCard(
     notification: Notification,
     onDelete: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val parts = notification.message.split("\n", limit = 2)
     val title = parts.getOrElse(0) { "" }
     val body = parts.getOrElse(1) { "" }
 
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
+    DevzSurfaceCard(
+        modifier = modifier.fillMaxWidth(),
     ) {
         Column(
             modifier = Modifier

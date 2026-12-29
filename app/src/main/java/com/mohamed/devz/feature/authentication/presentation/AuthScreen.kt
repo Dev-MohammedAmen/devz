@@ -1,33 +1,25 @@
 package com.mohamed.devz.feature.authentication.presentation
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.EaseInOut
 import androidx.compose.animation.core.EaseInOutCubic
-import androidx.compose.animation.core.EaseOutBack
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateOffsetAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.tooling.preview.Preview
 import com.mohamed.devz.feature.authentication.presentation.components.login_screen.presentation.LoginScreen
 import com.mohamed.devz.feature.authentication.presentation.components.signup_screen.presentation.SignUpScreen
 import com.mohamed.devz.ui.components.BrandBackground
+import com.mohamed.devz.ui.motion.entrance
+import com.mohamed.devz.ui.motion.sharedAxisEnter
+import com.mohamed.devz.ui.motion.sharedAxisExit
 import com.mohamed.devz.ui.theme.DevzTheme
 
 @Composable
@@ -52,22 +44,6 @@ fun AuthScreen(
         label = "gradientCenterAnimation"
     )
 
-    var visible by remember { mutableStateOf(false) }
-    val alpha by animateFloatAsState(
-        targetValue = if (visible) 1f else 0f,
-        animationSpec = tween(durationMillis = 900, easing = EaseInOut),
-        label = "alpha"
-    )
-    val scale by animateFloatAsState(
-        targetValue = if (visible) 1f else 0.75f,
-        animationSpec = tween(durationMillis = 900, easing = EaseOutBack),
-        label = "scale"
-    )
-
-    LaunchedEffect(Unit) {
-        visible = true
-    }
-
     BrandBackground(
         modifier = modifier,
         accentCenter = animatedOffset,
@@ -75,14 +51,13 @@ fun AuthScreen(
         AnimatedContent(
             targetState = index,
             transitionSpec = {
-                (fadeIn(tween(400)) + scaleIn(tween(400), initialScale = 0.96f))
-                    .togetherWith(fadeOut(tween(250)) + scaleOut(tween(250), targetScale = 0.98f))
+                val forward = targetState > initialState
+                sharedAxisEnter(forward) togetherWith sharedAxisExit(forward)
             },
             label = "auth_swap",
             modifier = Modifier
                 .fillMaxSize()
-                .alpha(alpha)
-                .scale(scale),
+                .entrance(),
         ) { target ->
             when (target) {
                 0 -> LoginScreen(

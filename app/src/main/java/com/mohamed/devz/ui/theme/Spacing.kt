@@ -19,6 +19,8 @@ data class Spacing(
     val xxxl: Dp = 48.dp,
     val screenHorizontal: Dp = 16.dp,
     val screenVertical: Dp = 16.dp,
+    /** Room lists leave at their end so the floating bottom bar never covers an item. */
+    val bottomBar: Dp = 100.dp,
 )
 
 val LocalSpacing = staticCompositionLocalOf { Spacing() }

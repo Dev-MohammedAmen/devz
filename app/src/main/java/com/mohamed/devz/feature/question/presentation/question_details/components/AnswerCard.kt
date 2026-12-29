@@ -6,18 +6,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -26,19 +23,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil3.compose.AsyncImage
 import com.mohamed.devz.R
 import com.mohamed.devz.feature.core.presentation.components.ProBadge
-import com.mohamed.devz.feature.report.presentation.ReportMenu
 import com.mohamed.devz.feature.question.presentation.util.SyntaxLanguage
+import com.mohamed.devz.feature.report.presentation.ReportMenu
+import com.mohamed.devz.ui.components.DevzAvatar
+import com.mohamed.devz.ui.components.DevzSurfaceCard
+import com.mohamed.devz.ui.motion.RollingText
+import com.mohamed.devz.ui.motion.celebrate
 import com.mohamed.devz.ui.theme.DevzTheme
+import com.mohamed.devz.ui.theme.extendedColors
+import com.mohamed.devz.ui.theme.spacing
 
 data class AnswerUiModel(
     val answerId: Int,
@@ -63,53 +64,42 @@ fun AnswerCard(
     onAcceptClick: () -> Unit = {},
     onAuthorClick: () -> Unit = {},
     onReport: (() -> Unit)? = null,
+    modifier: Modifier = Modifier,
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(
-                if (answer.isAccepted) {
-                    MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)
-                } else {
-                    Color.Transparent
-                }
-            )
+    val success = MaterialTheme.extendedColors.success
+
+    DevzSurfaceCard(
+        modifier = modifier.fillMaxWidth(),
+        borderColor = if (answer.isAccepted) {
+            success.copy(alpha = 0.45f)
+        } else {
+            MaterialTheme.colorScheme.outlineVariant
+        },
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(start = if (answer.isAccepted) 3.dp else 0.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                .padding(18.dp)
-        ) {
+        Column(modifier = Modifier.padding(MaterialTheme.spacing.lg)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Top
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(
-                    modifier = Modifier.clickable(onClick = onAuthorClick),
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(MaterialTheme.shapes.small)
+                        .clickable(onClick = onAuthorClick),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    AsyncImage(
-                        model = answer.avatarUrl,
-                        contentDescription = null,
-                        modifier = Modifier
-                            .size(40.dp)
-                            .clip(CircleShape),
-                        contentScale = ContentScale.Crop
-                    )
-                    Spacer(Modifier.width(12.dp))
+                    DevzAvatar(imageUrl = answer.avatarUrl, name = answer.authorName, size = 38.dp)
+                    Spacer(Modifier.width(10.dp))
                     Column {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
                                 text = answer.authorName,
                                 color = MaterialTheme.colorScheme.onSurface,
-                                fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                style = MaterialTheme.typography.titleLarge
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier.weight(1f, fill = false),
                             )
                             if (answer.isAuthorPro) {
                                 Spacer(modifier = Modifier.width(6.dp))
@@ -118,34 +108,33 @@ fun AnswerCard(
                         }
                         Text(
                             text = answer.timeAgo,
-                            color = if (answer.isAccepted) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.outline
-                            },
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.2.sp,
-                            style = MaterialTheme.typography.bodyMedium
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.bodySmall
                         )
                     }
                 }
 
                 if (answer.isAccepted) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Spacer(Modifier.width(8.dp))
+                    Row(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(success.copy(alpha = 0.13f))
+                            .padding(horizontal = 10.dp, vertical = 5.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
                         Icon(
-                            Icons.Default.VerifiedUser,
+                            Icons.Default.CheckCircle,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(24.dp)
+                            tint = success,
+                            modifier = Modifier.size(14.dp)
                         )
                         Text(
                             text = stringResource(R.string.details_accepted),
-                            color = MaterialTheme.colorScheme.primary,
-                            fontSize = 8.sp,
-                            fontWeight = FontWeight.Black,
-                            letterSpacing = 0.8.sp,
-                            style = MaterialTheme.typography.bodyMedium
+                            color = success,
+                            fontWeight = FontWeight.SemiBold,
+                            style = MaterialTheme.typography.labelMedium
                         )
                     }
                 }
@@ -155,7 +144,7 @@ fun AnswerCard(
                 }
             }
 
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(12.dp))
 
             Text(
                 text = answer.body,
@@ -178,7 +167,7 @@ fun AnswerCard(
             ) {
                 Surface(
                     onClick = onVoteClick,
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(50),
                     color = if (answer.isLiked) {
                         MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
                     } else {
@@ -186,7 +175,7 @@ fun AnswerCard(
                     }
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
@@ -202,18 +191,21 @@ fun AnswerCard(
                             } else {
                                 MaterialTheme.colorScheme.outline
                             },
-                            modifier = Modifier.size(18.dp)
+                            modifier = Modifier
+                                .size(18.dp)
+                                .celebrate(answer.isLiked, MaterialTheme.colorScheme.primary)
                         )
-                        Text(
+                        RollingText(
                             text = answer.likes.toString(),
                             color = if (answer.isLiked) {
                                 MaterialTheme.colorScheme.primary
                             } else {
                                 MaterialTheme.colorScheme.outline
                             },
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
-                            style = MaterialTheme.typography.bodyMedium
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                            ),
                         )
                     }
                 }
@@ -221,11 +213,11 @@ fun AnswerCard(
                 if (isAcceptButtonVisible && !answer.isAccepted) {
                     Surface(
                         onClick = onAcceptClick,
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(50),
                         color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {

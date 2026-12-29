@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -22,7 +21,6 @@ import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -47,7 +45,9 @@ import com.mohamed.devz.R
 import com.mohamed.devz.ui.components.BrandHero
 import com.mohamed.devz.ui.components.DevzButton
 import com.mohamed.devz.ui.components.DevzFieldLabel
+import com.mohamed.devz.ui.components.DevzSurfaceCard
 import com.mohamed.devz.ui.components.DevzTextField
+import com.mohamed.devz.ui.motion.sharedLogo
 import com.mohamed.devz.ui.theme.DevzTheme
 
 @Composable
@@ -94,7 +94,7 @@ fun LoginContent(
         ) {
             Spacer(modifier = Modifier.height(60.dp))
 
-            BrandHero(logoSize = 48.dp, cornerRadius = 16.dp, fontSize = 26.sp)
+            BrandHero(logoSize = 60.dp, fontSize = 30.sp, logoModifier = Modifier.sharedLogo())
 
             Spacer(modifier = Modifier.height(36.dp))
 
@@ -120,10 +120,8 @@ fun LoginContent(
 
             Spacer(modifier = Modifier.height(36.dp))
 
-            Surface(
+            DevzSurfaceCard(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(20.dp),
-                color = MaterialTheme.colorScheme.surfaceContainer
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     DevzFieldLabel(text = stringResource(R.string.login_username_label))

@@ -1,6 +1,7 @@
 package com.mohamed.devz.ui.theme
 
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
 /**
@@ -68,7 +69,14 @@ data class ExtendedColors(
     val pro: Color,
     val proContainer: Color,
     val codeSyntax: SyntaxPalette,
-)
+    /** Stops of the signature gradient; [onBrand] keeps AA contrast on all of them. */
+    val brandGradient: List<Color>,
+    val onBrand: Color,
+    /** Second hue of ambient glows, paired with the primary colour. */
+    val glow: Color,
+) {
+    val brandBrush: Brush get() = Brush.linearGradient(brandGradient)
+}
 
 internal val DarkExtendedColors = ExtendedColors(
     success = Color(0xFF6BD98A),
@@ -81,12 +89,15 @@ internal val DarkExtendedColors = ExtendedColors(
     onWarningContainer = Color(0xFFFFDF9E),
     info = Color(0xFF44D8F1),
     onInfo = Color(0xFF00363E),
-    codeBackground = Color(0xFF0D1117),
-    codeBorder = Color(0xFF2A3A3A),
+    codeBackground = Color(0xFF060A0E),
+    codeBorder = Color(0xFF22313D),
     codeText = Color(0xFFE6EDF3),
     pro = Color(0xFFFFD700),
     proContainer = Color(0xFF3D3200),
     codeSyntax = DarkSyntaxPalette,
+    brandGradient = listOf(Color(0xFF7EEBFA), Color(0xFF38D3F2), Color(0xFF3D9BFA)),
+    onBrand = Color(0xFF00212B),
+    glow = Color(0xFF2E7CF6),
 )
 
 internal val LightExtendedColors = ExtendedColors(
@@ -106,6 +117,9 @@ internal val LightExtendedColors = ExtendedColors(
     pro = Color(0xFF9A7B00),
     proContainer = Color(0xFFFFF3C4),
     codeSyntax = LightSyntaxPalette,
+    brandGradient = listOf(Color(0xFF007C91), Color(0xFF00687A), Color(0xFF0B5CAD)),
+    onBrand = Color(0xFFFFFFFF),
+    glow = Color(0xFF4C9BFF),
 )
 
 val LocalExtendedColors = staticCompositionLocalOf { DarkExtendedColors }

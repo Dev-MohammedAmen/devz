@@ -24,7 +24,7 @@
     <string name="nav_profile">Profile</string>
 
     <!-- Components -->
-    <string name="pro_badge">⭐ Pro</string>
+    <string name="pro_badge">Pro</string>
 
     <!-- Splash -->
     <string name="splash_logo_desc">DevZ logo</string>
@@ -32,13 +32,13 @@
     <string name="splash_version">v1.0.0</string>
 
     <!-- Onboarding -->
-    <string name="onboarding_welcome_intro">Welcome to </string>
+    <string name="onboarding_welcome_intro">"Welcome to "</string>
     <string name="onboarding_welcome_accent">devZ!</string>
     <string name="onboarding_welcome_body">Ask freely. devZ supports beginners with helpful, judgment-free answers.</string>
-    <string name="onboarding_code_intro">Share code, get </string>
+    <string name="onboarding_code_intro">"Share code, get "</string>
     <string name="onboarding_code_accent">reviews</string>
     <string name="onboarding_code_body">Share your code and get detailed feedback to improve quality and performance.</string>
-    <string name="onboarding_reputation_intro">Grow your </string>
+    <string name="onboarding_reputation_intro">"Grow your "</string>
     <string name="onboarding_reputation_accent">reputation</string>
     <string name="onboarding_reputation_body">Help others, earn reputation, and become a recognized expert.</string>
     <string name="onboarding_next">Next</string>
@@ -53,7 +53,7 @@
     <string name="login_password_label">PASSWORD</string>
     <string name="login_password_hint">••••••••</string>
     <string name="login_button">Login</string>
-    <string name="login_no_account">Don\'t have an account? </string>
+    <string name="login_no_account">"Don\'t have an account? "</string>
     <string name="login_sign_up">Sign Up</string>
 
     <!-- Sign up -->
@@ -72,14 +72,14 @@
     <string name="signup_hint_username">architect_dev</string>
     <string name="signup_hint_email">architect@devz.io</string>
     <string name="signup_hint_password">••••••••••••</string>
-    <string name="signup_terms_prefix">By signing up, you agree to our </string>
+    <string name="signup_terms_prefix">"By signing up, you agree to our "</string>
     <string name="signup_terms_tos">Terms of Service</string>
-    <string name="signup_terms_and"> and </string>
+    <string name="signup_terms_and">" and "</string>
     <string name="signup_terms_privacy">Privacy Policy</string>
     <string name="signup_terms_suffix">.</string>
     <string name="signup_button_developer">Sign Up</string>
     <string name="signup_button_company">Register Company</string>
-    <string name="signup_have_account">Already have an account? </string>
+    <string name="signup_have_account">"Already have an account? "</string>
     <string name="signup_login">Log In</string>
 
     <!-- Banned -->
@@ -104,7 +104,7 @@
     <string name="feed_empty_following_subtitle">Follow developers to see their questions here.\nSearch for people or browse questions to find\ndevelopers who share your interests.</string>
     <string name="feed_empty_no_questions_title">No questions yet</string>
     <string name="feed_empty_no_questions_subtitle">Questions from developers you follow\nwill appear here.</string>
-    <string name="feed_ad_space">📢 Ad space</string>
+    <string name="feed_ad_space">Ad space</string>
     <string name="feed_view_discussion">VIEW DISCUSSION →</string>
     <string name="feed_pinned">Pinned</string>
     <string name="feed_edited">Edited</string>
@@ -267,7 +267,7 @@
     <string name="notif_empty_message">You\'re all caught up</string>
     <string name="notif_error_title">Couldn\'t load notifications</string>
     <string name="notif_system_badge">System</string>
-    <string name="notif_system_brand">📢 devZ</string>
+    <string name="notif_system_brand">devZ</string>
     <string name="notif_someone">Someone</string>
     <string name="notif_congrats">Congrats! </string>
     <string name="jobtype_full_time">Full-time</string>
