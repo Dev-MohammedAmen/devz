@@ -26,12 +26,19 @@ source files.
 
 ### The bottom navigation bar
 
-The in-app tab screens captured with the bar (Feed, View profile,
-Notifications, and the admin profile) are drawn with the home shell's **bottom
-navigation bar** underneath them, including the raised cyan **Add** button at
-center. The production bar lives inside the Hilt-bound `HomeContent`, so the test
-uses a small visual replica (same icons, colors, height, selected-tab state and
-center FAB) rather than importing it.
+The tab screens (Feed, View profile, Notifications and the admin profile) are drawn the
+way `HomeContent` layers them: the brand backdrop, the tab, and the production
+`HomeBottomBar` floating on top with its gradient **Add** button. `HomeContent` itself
+is bound to Hilt, so the test assembles these three parts instead of calling it.
+
+### Animated screens
+
+The clock is stopped 2 seconds after the first frame, when one-time animations (splash,
+logo, count-up numbers, list entrance) have finished. Endless ones, such as the drifting
+backdrop, are caught wherever they are at that moment.
+
+[`docs/motion/`](../motion) holds the moving version of the splash for the main README.
+It was captured from the same UI but is **not** refreshed by this test.
 
 ### Screens that are not captured
 
@@ -60,7 +67,7 @@ downloads the Android 14 (`android-all-instrumented`) runtime jar into
 | Login | empty form | [dark](login-content-dark.png) | [light](login-content-light.png) |
 | Sign up | empty form | [dark](signup-content-dark.png) | [light](signup-content-light.png) |
 | Banned | suspended account | [dark](banned-content-dark.png) | [light](banned-content-light.png) |
-| Splash | animated splash | [dark](splash-content-dark.png) | [light](splash-content-light.png) |
+| Splash | last frame of the animated logo | [dark](splash-content-dark.png) | [light](splash-content-light.png) |
 | Onboarding | pager, page 1 | [dark](onboarding-content-dark.png) | [light](onboarding-content-light.png) |
 | Feed | For You + pinned, with bottom nav | [dark](feed-content-dark.png) | [light](feed-content-light.png) |
 | Question details | Q + accepted answer | [dark](question-details-content-dark.png) | [light](question-details-content-light.png) |

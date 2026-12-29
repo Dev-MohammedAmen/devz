@@ -17,11 +17,11 @@
 <a href="#-screenshots"><img alt="Bilingual" src="https://img.shields.io/badge/Bilingual-English_%C2%B7_AR-00BCD4?style=for-the-badge&logo=googletranslate&logoColor=white"></a>
 <a href="#-screenshots"><img alt="Themes" src="https://img.shields.io/badge/Themes-Dark_%C2%B7_Light-455A64?style=for-the-badge&logo=materialdesign&logoColor=white"></a>
 
-<a href="https://github.com/mohammed-amin20/devz/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/mohammed-amin20/devz?style=for-the-badge&logo=github&color=FFD700"></a>
-<a href="https://github.com/mohammed-amin20/devz/network/members"><img alt="Forks" src="https://img.shields.io/github/forks/mohammed-amin20/devz?style=for-the-badge&logo=github&color=44D8F1"></a>
-<a href="https://github.com/mohammed-amin20/devz/issues"><img alt="Issues" src="https://img.shields.io/github/issues/mohammed-amin20/devz?style=for-the-badge&logo=github&color=FF7A59"></a>
-<img alt="Last commit" src="https://img.shields.io/github/last-commit/mohammed-amin20/devz?style=for-the-badge&logo=git&color=44D8F1">
-<img alt="Repo size" src="https://img.shields.io/github/repo-size/mohammed-amin20/devz?style=for-the-badge&color=00BCD4">
+<a href="https://github.com/Dev-MohammedAmen/devz/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Dev-MohammedAmen/devz?style=for-the-badge&logo=github&color=FFD700"></a>
+<a href="https://github.com/Dev-MohammedAmen/devz/network/members"><img alt="Forks" src="https://img.shields.io/github/forks/Dev-MohammedAmen/devz?style=for-the-badge&logo=github&color=44D8F1"></a>
+<a href="https://github.com/Dev-MohammedAmen/devz/issues"><img alt="Issues" src="https://img.shields.io/github/issues/Dev-MohammedAmen/devz?style=for-the-badge&logo=github&color=FF7A59"></a>
+<img alt="Last commit" src="https://img.shields.io/github/last-commit/Dev-MohammedAmen/devz?style=for-the-badge&logo=git&color=44D8F1">
+<img alt="Repo size" src="https://img.shields.io/github/repo-size/Dev-MohammedAmen/devz?style=for-the-badge&color=00BCD4">
 
 <br/>
 
@@ -36,6 +36,7 @@ questions, earn reputation, follow great developers, hire and get hired.
 
 <a href="#-screenshots">Screenshots</a> ·
 <a href="#-features">Features</a> ·
+<a href="#-design--motion">Design&nbsp;&amp;&nbsp;Motion</a> ·
 <a href="#-architecture">Architecture</a> ·
 <a href="#-tech-stack">Tech&nbsp;Stack</a> ·
 <a href="#-getting-started">Setup</a>
@@ -48,7 +49,7 @@ questions, earn reputation, follow great developers, hire and get hired.
 
 | 🖼️ Screens | 🧩 Kotlin files | 🗄️ Tables | 🧭 Routes | 🛠️ Migrations | 🧪 Test suites |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **28** | **239** | **10** | **22** | **4** | **25** |
+| **28** | **254** | **10** | **22** | **5** | **27** |
 
 > Every screenshot in this README is rendered straight from the real Compose UI by an
 > automated **Robolectric + Roborazzi** test — **28 screens × dark & light = 56 images**,
@@ -99,7 +100,7 @@ A full-featured developer community app, built as a single-module Android projec
 **🛡️ Admin & Moderation**
 - Dashboard with live stat cards
 - Manage users · questions · answers · announcements · jobs · companies · reports
-- Report questions, answers, jobs or users; dedup enforced client-side
+- Report questions, answers, jobs or users; duplicates blocked in the app and by a unique index
 - Each report pings **every admin** (DB notification + FCM push)
 - Dismiss · delete content · ban user
 
@@ -107,6 +108,39 @@ A full-featured developer community app, built as a single-module Android projec
 - Real-time **FCM** push (answers, likes, votes, follows, announcements)
 - **Deep links** straight to the relevant screen
 - Mark-all-read, system announcements, type-aware icons
+
+</td>
+</tr>
+</table>
+
+---
+
+## 🎨 Design & Motion
+
+<table>
+<tr>
+<td width="300" align="center" valign="top">
+<img src="docs/motion/splash-to-login.webp" width="260" alt="The logo is typed as a terminal prompt, becomes the letter Z and flies into the login screen"/>
+<br/><sub>Splash → login, frame by frame from the real UI</sub>
+</td>
+<td valign="top">
+
+**The mark** — a terminal prompt `>_` that turns into the **Z** of devZ; its cursor is the base
+of the letter. One vector ([`DevzLogo`](app/src/main/java/com/mohamed/devz/ui/components/DevzLogo.kt))
+drives the header, the loader, the splash scene, the themed launcher icon and the
+notification icon.
+
+**One visual system**
+- Cyan → azure signature gradient on ink (dark) or cool white (light) surfaces
+- Shared building blocks in `ui/components/`: cards, buttons, tabs, avatars, chips, skeletons, empty and error states
+- Text contrast of the theme and the gradient is held at WCAG AA (4.5:1) by a unit test
+
+**Motion with a meaning**
+- Details slide in sideways and **mirror in Arabic**; forms rise from the bottom; app states cross-fade
+- The logo **travels** from splash to login, and doubles as the loading indicator
+- Floating bottom bar and tabs with a gliding highlight, rolling counters, a small burst on like
+- Lists arrive in sequence once, never again on scroll or on the way back
+- Durations and easings live in one place, `DevzMotion`, and follow the system animation setting
 
 </td>
 </tr>
@@ -139,7 +173,7 @@ A full-featured developer community app, built as a single-module Android projec
 
 | Screen | 🌙 Dark | ☀️ Light |
 |:---|:---:|:---:|
-| **Splash**<br/><sub>animated splash</sub> | [<img src="docs/screenshots/splash-content-dark.png" width="200" alt="Splash dark"/>](docs/screenshots/splash-content-dark.png) | [<img src="docs/screenshots/splash-content-light.png" width="200" alt="Splash light"/>](docs/screenshots/splash-content-light.png) |
+| **Splash**<br/><sub>last frame of the animated logo</sub> | [<img src="docs/screenshots/splash-content-dark.png" width="200" alt="Splash dark"/>](docs/screenshots/splash-content-dark.png) | [<img src="docs/screenshots/splash-content-light.png" width="200" alt="Splash light"/>](docs/screenshots/splash-content-light.png) |
 | **Onboarding**<br/><sub>pager, page 1</sub> | [<img src="docs/screenshots/onboarding-content-dark.png" width="200" alt="Onboarding dark"/>](docs/screenshots/onboarding-content-dark.png) | [<img src="docs/screenshots/onboarding-content-light.png" width="200" alt="Onboarding light"/>](docs/screenshots/onboarding-content-light.png) |
 
 ### 🔐 Authentication
@@ -154,7 +188,7 @@ A full-featured developer community app, built as a single-module Android projec
 
 | Screen | 🌙 Dark | ☀️ Light |
 |:---|:---:|:---:|
-| **Feed**<br/><sub>For You + pinned, bottom nav</sub> | [<img src="docs/screenshots/feed-content-dark.png" width="200" alt="Feed dark"/>](docs/screenshots/feed-content-dark.png) | [<img src="docs/screenshots/feed-content-light.png" width="200" alt="Feed light"/>](docs/screenshots/feed-content-light.png) |
+| **Feed**<br/><sub>For You + pinned, floating nav</sub> | [<img src="docs/screenshots/feed-content-dark.png" width="200" alt="Feed dark"/>](docs/screenshots/feed-content-dark.png) | [<img src="docs/screenshots/feed-content-light.png" width="200" alt="Feed light"/>](docs/screenshots/feed-content-light.png) |
 | **Question details**<br/><sub>Q + accepted answer</sub> | [<img src="docs/screenshots/question-details-content-dark.png" width="200" alt="Question details dark"/>](docs/screenshots/question-details-content-dark.png) | [<img src="docs/screenshots/question-details-content-light.png" width="200" alt="Question details light"/>](docs/screenshots/question-details-content-light.png) |
 | **Add / Edit Question**<br/><sub>create</sub> | [<img src="docs/screenshots/add-edit-question-content-dark.png" width="200" alt="Add / edit question dark"/>](docs/screenshots/add-edit-question-content-dark.png) | [<img src="docs/screenshots/add-edit-question-content-light.png" width="200" alt="Add / edit question light"/>](docs/screenshots/add-edit-question-content-light.png) |
 
@@ -162,7 +196,7 @@ A full-featured developer community app, built as a single-module Android projec
 
 | Screen | 🌙 Dark | ☀️ Light |
 |:---|:---:|:---:|
-| **View profile**<br/><sub>own profile, bottom nav</sub> | [<img src="docs/screenshots/profile-content-dark.png" width="200" alt="Profile dark"/>](docs/screenshots/profile-content-dark.png) | [<img src="docs/screenshots/profile-content-light.png" width="200" alt="Profile light"/>](docs/screenshots/profile-content-light.png) |
+| **View profile**<br/><sub>own profile, floating nav</sub> | [<img src="docs/screenshots/profile-content-dark.png" width="200" alt="Profile dark"/>](docs/screenshots/profile-content-dark.png) | [<img src="docs/screenshots/profile-content-light.png" width="200" alt="Profile light"/>](docs/screenshots/profile-content-light.png) |
 | **Admin profile**<br/><sub>+ Admin Panel entry</sub> | [<img src="docs/screenshots/admin-profile-content-dark.png" width="200" alt="Admin profile dark"/>](docs/screenshots/admin-profile-content-dark.png) | [<img src="docs/screenshots/admin-profile-content-light.png" width="200" alt="Admin profile light"/>](docs/screenshots/admin-profile-content-light.png) |
 | **Edit profile**<br/><sub>filled</sub> | [<img src="docs/screenshots/edit-profile-content-dark.png" width="200" alt="Edit profile dark"/>](docs/screenshots/edit-profile-content-dark.png) | [<img src="docs/screenshots/edit-profile-content-light.png" width="200" alt="Edit profile light"/>](docs/screenshots/edit-profile-content-light.png) |
 | **Settings**<br/><sub>theme + language</sub> | [<img src="docs/screenshots/settings-content-dark.png" width="200" alt="Settings dark"/>](docs/screenshots/settings-content-dark.png) | [<img src="docs/screenshots/settings-content-light.png" width="200" alt="Settings light"/>](docs/screenshots/settings-content-light.png) |
@@ -173,7 +207,7 @@ A full-featured developer community app, built as a single-module Android projec
 
 | Screen | 🌙 Dark | ☀️ Light |
 |:---|:---:|:---:|
-| **Notifications**<br/><sub>mixed read/unread, bottom nav</sub> | [<img src="docs/screenshots/notifications-content-dark.png" width="200" alt="Notifications dark"/>](docs/screenshots/notifications-content-dark.png) | [<img src="docs/screenshots/notifications-content-light.png" width="200" alt="Notifications light"/>](docs/screenshots/notifications-content-light.png) |
+| **Notifications**<br/><sub>mixed read/unread, floating nav</sub> | [<img src="docs/screenshots/notifications-content-dark.png" width="200" alt="Notifications dark"/>](docs/screenshots/notifications-content-dark.png) | [<img src="docs/screenshots/notifications-content-light.png" width="200" alt="Notifications light"/>](docs/screenshots/notifications-content-light.png) |
 | **Job detail**<br/><sub>approved job</sub> | [<img src="docs/screenshots/job-detail-content-dark.png" width="200" alt="Job detail dark"/>](docs/screenshots/job-detail-content-dark.png) | [<img src="docs/screenshots/job-detail-content-light.png" width="200" alt="Job detail light"/>](docs/screenshots/job-detail-content-light.png) |
 | **Post job**<br/><sub>filled form</sub> | [<img src="docs/screenshots/post-job-content-dark.png" width="200" alt="Post job dark"/>](docs/screenshots/post-job-content-dark.png) | [<img src="docs/screenshots/post-job-content-light.png" width="200" alt="Post job light"/>](docs/screenshots/post-job-content-light.png) |
 
@@ -245,6 +279,7 @@ Each feature follows the same four-file shape:
 - **One-shot events** — a `SharedFlow` (used by Splash) collected in `LaunchedEffect`.
 - **DI** — Dagger Hilt (KSP, no kapt); a single `CoreModule` provides Supabase, Postgrest, Storage, the 10 repositories, `UserPreferences`, and `FcmPushSender`.
 - **Stateless content composables** — every screen splits a `hiltViewModel()` wrapper from a pure `*Content(state, callbacks)` composable, which is what makes the automated screenshot gallery possible.
+- **Design system** — `ui/theme` holds the tokens (colour, type, spacing, motion), `ui/components` the shared composables and `ui/motion` the animations; feature screens only combine them.
 - **Preferences** — DataStore (`is_first_time`, `is_logged_in`, `current_account_id`) + a separate FCM-token store.
 
 </details>
@@ -315,6 +350,7 @@ erDiagram
 | 002 | `sql/002_question_updated_at.sql` | `updated_at` column + trigger on `Question` |
 | 003 | `sql/003_unique_job_application.sql` | One application per user per job |
 | 004 | `sql/004_report.sql` | `Report` table — content reporting + admin alerts |
+| 005 | `sql/005_report_unique_index.sql` | Removes duplicate reports, then allows one report per user and target |
 
 ---
 
@@ -342,7 +378,7 @@ erDiagram
 1. A user signs up and selects **Company** as their account type.
 2. They land on a **Pending Approval** screen until an admin reviews them.
 3. An admin approves them via **Manage Companies**.
-4. Once approved, the company sees a **Company Dashboard** instead of the 5-tab home — their posted jobs and received applications.
+4. Once approved, the company sees a **Company Dashboard** instead of the tabbed home — their posted jobs and received applications.
 5. Posting a job creates a `pending` posting that needs a **separate admin approval** before it appears in the Jobs feed.
 
 </details>
@@ -353,7 +389,7 @@ erDiagram
 <br/>
 
 - Report a **question**, **answer**, **job**, or **user** from a bottom sheet with reasons (Spam, Harassment, Inappropriate, Other).
-- Duplicate reports from the same reporter for the same target are blocked client-side.
+- Duplicate reports from the same reporter for the same target are blocked in the app and by a unique index (migration 005).
 - Each report inserts a `Report` row and fires a **notification + FCM push** to **every admin**.
 - Admins triage in **Manage Reports** (filter chips: All / Pending / Reviewed / Dismissed) and can **dismiss**, **delete content**, or **ban the user**.
 
@@ -391,7 +427,7 @@ FCM notifications deep-link to **QuestionDetails**, **Profile**, **JobDetail**, 
 
 <br/>
 
-- Android Studio Hedgehog or newer
+- An Android Studio release that supports **AGP 9.0**
 - **JDK 21** (e.g. Android Studio's bundled JBR)
 - A **Supabase** project (schema above)
 - A **Firebase** project with FCM enabled
@@ -405,7 +441,7 @@ FCM notifications deep-link to **QuestionDetails**, **Profile**, **JobDetail**, 
 
 **1. Clone**
 ```bash
-git clone https://github.com/mohammed-amin20/devz.git
+git clone https://github.com/Dev-MohammedAmen/devz.git
 cd devz
 ```
 
@@ -465,9 +501,11 @@ unique index.
 ./gradlew lint                    # lint
 ```
 
-Unit tests (**JUnit 4 + MockK + kotlinx-coroutines-test + Turbine**) cover Splash / Login / SignUp,
+Unit tests (**JUnit 4 + MockK + kotlinx-coroutines-test + Robolectric**) cover Splash / Login / SignUp,
 the feed, question details (like / vote / accept / points), add-edit question, profile & edit
-profile (follow / points), notifications, data mappers, and domain utilities.
+profile (follow / points), jobs, reports, settings, notifications, data mappers, and domain
+utilities — plus the design system: screen transitions (including right-to-left), the logo
+animation and colour contrast.
 
 ### 📸 Regenerating the screenshots
 
@@ -496,8 +534,12 @@ app/src/main/java/com/mohamed/devz/
 ├── navigation/
 │   ├── Route.kt                  # 22 type-safe @Serializable routes
 │   ├── DevzNavHost.kt            # NavHost wiring
-│   └── components/home/          # HomeScreen (5 tabs) · HomeViewModel
-├── ui/theme/                     # Color.kt · Theme.kt · Type.kt
+│   ├── NavTransitions.kt         # how each route enters and leaves
+│   └── components/home/          # HomeScreen (4 tabs) · HomeBottomBar · HomeViewModel
+├── ui/
+│   ├── theme/                    # colour · type · spacing · shape · DevzMotion
+│   ├── components/               # DevzLogo · cards · buttons · tabs · avatars · skeletons
+│   └── motion/                   # transitions · list entrance · feedback · ambient effects
 └── feature/
     ├── splash/ · onboarding/
     ├── authentication/           # Login · SignUp · Banned
