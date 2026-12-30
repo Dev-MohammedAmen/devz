@@ -3,39 +3,23 @@
        becomes the letter Z. Without animation support the finished logo is shown. -->
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#080D12"/>
-      <stop offset="1" stop-color="#0F1A24"/>
-    </linearGradient>
-    <radialGradient id="halo" cx="0.42" cy="0.2" r="0.55">
-      <stop offset="0" stop-color="#2FD0F0" stop-opacity="0.20"/>
-      <stop offset="1" stop-color="#2FD0F0" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="haloAzure" cx="0.78" cy="0.95" r="0.5">
-      <stop offset="0" stop-color="#2E7CF6" stop-opacity="0.20"/>
-      <stop offset="1" stop-color="#2E7CF6" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7EEBFA"/>
-      <stop offset="0.5" stop-color="#38D3F2"/>
-      <stop offset="1" stop-color="#3D9BFA"/>
+      <stop offset="0" stop-color="#0D1115"/>
+      <stop offset="1" stop-color="#12181E"/>
     </linearGradient>
     <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="14" cy="14" r="1.2" fill="#1B2C38"/>
+      <circle cx="14" cy="14" r="1.2" fill="#20282F"/>
     </pattern>
-    <radialGradient id="tile" gradientUnits="userSpaceOnUse" cx="28" cy="15" r="97">
-      <stop offset="0" stop-color="#183A48"/>
-      <stop offset="1" stop-color="#081015"/>
-    </radialGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E2830"/>
+      <stop offset="1" stop-color="#10161B"/>
+    </linearGradient>
     <linearGradient id="mark" gradientUnits="userSpaceOnUse" x1="26" y1="26" x2="72" y2="74">
-      <stop offset="0" stop-color="#8EF3FF"/>
-      <stop offset="0.5" stop-color="#2FD0F0"/>
-      <stop offset="1" stop-color="#2E7CF6"/>
+      <stop offset="0" stop-color="#C9ECF2"/>
+      <stop offset="0.5" stop-color="#7FC6D6"/>
+      <stop offset="1" stop-color="#4F93A8"/>
     </linearGradient>
     <filter id="tileShadow" x="-60%" y="-60%" width="220%" height="220%">
-      <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#2E7CF6" flood-opacity="0.45"/>
-    </filter>
-    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="5"/>
+      <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#000000" flood-opacity="0.35"/>
     </filter>
     <path id="glyph" d="M29,31 L69,31 L31,69" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0">
       <animate attributeName="d" dur="8s" repeatCount="indefinite" keyTimes="0;0.1688;0.2062;0.2313;1" values="M30,31 L55,50 L30,69;M30,31 L55,50 L30,69;M29,29 L72,29 L30,70;M29,31 L69,31 L31,69;M29,31 L69,31 L31,69"/>
@@ -49,21 +33,17 @@
 
   <rect width="1600" height="340" fill="url(#bg)"/>
   <rect width="1600" height="340" fill="url(#dots)"/>
-  <rect width="1600" height="340" fill="url(#halo)"/>
-  <rect width="1600" height="340" fill="url(#haloAzure)"/>
-  <rect width="1600" height="3" fill="url(#accent)"/>
 
   <g transform="translate(727 28) scale(1.46)" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <rect width="100" height="100" rx="27" fill="url(#tile)" filter="url(#tileShadow)"/>
-    <rect x="0.7" y="0.7" width="98.6" height="98.6" rx="26.5" stroke="url(#mark)" stroke-width="1.4" opacity="0.5"/>
+    <rect x="0.7" y="0.7" width="98.6" height="98.6" rx="26.5" stroke="#33404A" stroke-width="1.4"/>
     <g>
       <animate attributeName="opacity" dur="8s" repeatCount="indefinite" keyTimes="0;0.0187;0.025;0.95;0.9938;1" values="0;0;1;1;0;0"/>
-      <use xlink:href="#glyph" href="#glyph" stroke="url(#mark)" stroke-width="15" opacity="0.55" filter="url(#glow)"/>
       <use xlink:href="#glyph" href="#glyph" stroke="url(#mark)" stroke-width="12"/>
-      <use xlink:href="#cursor" href="#cursor" stroke="#F0FDFF" stroke-width="12"/>
+      <use xlink:href="#cursor" href="#cursor" stroke="#E3B989" stroke-width="12"/>
     </g>
   </g>
 
-  <text x="800" y="252" text-anchor="middle" font-size="76" font-weight="800" font-family="'Space Grotesk', Inter, 'Segoe UI', sans-serif" fill="#EAF6FA">dev<tspan fill="#38D3F2">Z</tspan></text>
-  <text x="800" y="299" text-anchor="middle" font-size="23" letter-spacing="1" font-family="Inter, 'Segoe UI', sans-serif" fill="#A4B5BF">Ask. Answer. Grow.</text>
+  <text x="800" y="252" text-anchor="middle" font-size="76" font-weight="800" font-family="'Space Grotesk', Inter, 'Segoe UI', sans-serif" fill="#E8ECEF">dev<tspan fill="#7FC6D6">Z</tspan></text>
+  <text x="800" y="299" text-anchor="middle" font-size="23" letter-spacing="1" font-family="Inter, 'Segoe UI', sans-serif" fill="#97A3AD">Ask. Answer. Grow.</text>
 </svg>

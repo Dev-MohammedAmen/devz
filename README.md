@@ -5,25 +5,12 @@
   <img src="docs/hero-dark.svg" alt="devZ — Ask. Answer. Grow." width="100%"/>
 </picture>
 
-<img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=600&size=30&duration=3200&pause=900&color=44D8F1&center=true&vCenter=true&width=680&height=70&lines=Ask.+Answer.+Grow.;A+Q%26A+platform+for+developers.;Ask+questions+%C2%B7+ship+answers+%C2%B7+land+jobs." alt="Ask. Answer. Grow."/>
-
-<a href="#-screenshots"><img alt="Screens" src="https://img.shields.io/badge/Screens-28-44D8F1?style=for-the-badge&logo=android&logoColor=white"></a>
-<a href="#-architecture"><img alt="Clean Architecture" src="https://img.shields.io/badge/Architecture-Clean_+_MVI-00BCD4?style=for-the-badge&logo=dependencyci&logoColor=white"></a>
-<a href="#-tech-stack"><img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-2.3.21-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white"></a>
-<a href="#-tech-stack"><img alt="Jetpack Compose" src="https://img.shields.io/badge/Compose-2026.05-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white"></a>
-<a href="#-tech-stack"><img alt="Supabase" src="https://img.shields.io/badge/Supabase-3.6.0-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white"></a>
-<a href="#-tech-stack"><img alt="Firebase" src="https://img.shields.io/badge/Firebase_FCM-FFCA28?style=for-the-badge&logo=firebase&logoColor=black"></a>
-<a href="#-getting-started"><img alt="Min SDK" src="https://img.shields.io/badge/Min_SDK-26-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
-<a href="#-screenshots"><img alt="Bilingual" src="https://img.shields.io/badge/Bilingual-English_%C2%B7_AR-00BCD4?style=for-the-badge&logo=googletranslate&logoColor=white"></a>
-<a href="#-screenshots"><img alt="Themes" src="https://img.shields.io/badge/Themes-Dark_%C2%B7_Light-455A64?style=for-the-badge&logo=materialdesign&logoColor=white"></a>
-
-<a href="https://github.com/Dev-MohammedAmen/devz/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Dev-MohammedAmen/devz?style=for-the-badge&logo=github&color=FFD700"></a>
-<a href="https://github.com/Dev-MohammedAmen/devz/network/members"><img alt="Forks" src="https://img.shields.io/github/forks/Dev-MohammedAmen/devz?style=for-the-badge&logo=github&color=44D8F1"></a>
-<a href="https://github.com/Dev-MohammedAmen/devz/issues"><img alt="Issues" src="https://img.shields.io/github/issues/Dev-MohammedAmen/devz?style=for-the-badge&logo=github&color=FF7A59"></a>
-<img alt="Last commit" src="https://img.shields.io/github/last-commit/Dev-MohammedAmen/devz?style=for-the-badge&logo=git&color=44D8F1">
-<img alt="Repo size" src="https://img.shields.io/github/repo-size/Dev-MohammedAmen/devz?style=for-the-badge&color=00BCD4">
-
-<br/>
+<a href="#-tech-stack"><img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-2.3.21-17677D?style=flat-square&logo=kotlin&logoColor=white&labelColor=12181E"></a>
+<a href="#-tech-stack"><img alt="Jetpack Compose" src="https://img.shields.io/badge/Compose-2026.05-17677D?style=flat-square&logo=jetpackcompose&logoColor=white&labelColor=12181E"></a>
+<a href="#-architecture"><img alt="Clean Architecture" src="https://img.shields.io/badge/Architecture-Clean_%2B_MVI-17677D?style=flat-square&logo=android&logoColor=white&labelColor=12181E"></a>
+<a href="#-tech-stack"><img alt="Supabase" src="https://img.shields.io/badge/Supabase-3.6.0-17677D?style=flat-square&logo=supabase&logoColor=white&labelColor=12181E"></a>
+<a href="#-getting-started"><img alt="Min SDK" src="https://img.shields.io/badge/Min_SDK-26-8A5C24?style=flat-square&logo=android&logoColor=white&labelColor=12181E"></a>
+<a href="#-screenshots"><img alt="English and Arabic" src="https://img.shields.io/badge/UI-English_%C2%B7_Arabic-8A5C24?style=flat-square&logo=googletranslate&logoColor=white&labelColor=12181E"></a>
 
 <p>
 <b>devZ</b> is a mobile Q&amp;A platform with a built-in job board — ask coding<br/>
@@ -41,6 +28,10 @@ questions, earn reputation, follow great developers, hire and get hired.
 <a href="#-tech-stack">Tech&nbsp;Stack</a> ·
 <a href="#-getting-started">Setup</a>
 
+<br/><br/>
+
+<img src="docs/showcase/hero.webp" width="100%" alt="devZ in dark theme: notifications, question details, feed, profile and company dashboard"/>
+
 </div>
 
 ---
@@ -49,7 +40,7 @@ questions, earn reputation, follow great developers, hire and get hired.
 
 | 🖼️ Screens | 🧩 Kotlin files | 🗄️ Tables | 🧭 Routes | 🛠️ Migrations | 🧪 Test suites |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **28** | **254** | **10** | **22** | **5** | **27** |
+| **28** | **264** | **10** | **22** | **5** | **29** |
 
 > Every screenshot in this README is rendered straight from the real Compose UI by an
 > automated **Robolectric + Roborazzi** test — **28 screens × dark & light = 56 images**,
@@ -131,14 +122,16 @@ drives the header, the loader, the splash scene, the themed launcher icon and th
 notification icon.
 
 **One visual system**
-- Cyan → azure signature gradient on ink (dark) or cool white (light) surfaces
+- Quiet surfaces, ink or paper, with **one glacier cyan** for what matters and **one warm sand** for distinction: Pro, pinned, levels and the logo cursor
+- The language of a terminal: search is a prompt, code has line numbers and highlighting in the feed itself, tags read `#compose`, empty states are a command that found nothing
+- JetBrains Mono for code, tags and figures next to Space Grotesk and Inter
 - Shared building blocks in `ui/components/`: cards, buttons, tabs, avatars, chips, skeletons, empty and error states
-- Text contrast of the theme and the gradient is held at WCAG AA (4.5:1) by a unit test
+- Text contrast of the theme and the primary actions is held at WCAG AA (4.5:1) by a unit test
 
 **Motion with a meaning**
 - Details slide in sideways and **mirror in Arabic**; forms rise from the bottom; app states cross-fade
 - The logo **travels** from splash to login, and doubles as the loading indicator
-- Floating bottom bar and tabs with a gliding highlight, rolling counters, a small burst on like
+- Floating bottom bar that steps aside while reading, tabs with a gliding underline, rolling counters, a small burst on like
 - Lists arrive in sequence once, never again on scroll or on the way back
 - Durations and easings live in one place, `DevzMotion`, and follow the system animation setting
 
@@ -152,31 +145,35 @@ notification icon.
 
 <div align="center">
 
-<sub>Every screen in <b>both themes</b> — <b>28 screens × dark &amp; light = 56 renders</b>. Click any image to open it full-size.</sub>
+**Light theme** — warm paper, the same hierarchy
 
-<br/><br/>
+<img src="docs/showcase/light.webp" width="100%" alt="devZ in light theme: settings, question details, feed, profile and job details"/>
 
-<b>⭐ Featured</b>
+**العربية** — mirrored layout, code stays left-to-right
 
-<table>
-<tr>
-<td align="center"><a href="docs/screenshots/feed-content-dark.png"><img src="docs/screenshots/feed-content-dark.png" width="230" alt="Feed"/></a><br/><sub><b>Feed</b><br/>For You + Following, pinned on top</sub></td>
-<td align="center"><a href="docs/screenshots/question-details-content-dark.png"><img src="docs/screenshots/question-details-content-dark.png" width="230" alt="Question details"/></a><br/><sub><b>Question details</b><br/>accepted answer + voting</sub></td>
-<td align="center"><a href="docs/screenshots/company-dashboard-content-dark.png"><img src="docs/screenshots/company-dashboard-content-dark.png" width="230" alt="Company dashboard"/></a><br/><sub><b>Company dashboard</b><br/>jobs + applicants</sub></td>
-<td align="center"><a href="docs/screenshots/admin-dashboard-content-dark.png"><img src="docs/screenshots/admin-dashboard-content-dark.png" width="230" alt="Admin dashboard"/></a><br/><sub><b>Admin dashboard</b><br/>live moderation stats</sub></td>
-</tr>
-</table>
+<img src="docs/showcase/arabic.webp" width="100%" alt="devZ in Arabic: notifications, question details, feed, profile and settings"/>
 
 </div>
 
-### 🚀 Splash & Onboarding
+### All 28 screens, dark and light
+
+Open a group; click any image to see it full-size.
+
+<details>
+<summary><b>🚀 Splash & Onboarding</b> · 2 screens</summary>
+<br/>
 
 | Screen | 🌙 Dark | ☀️ Light |
 |:---|:---:|:---:|
 | **Splash**<br/><sub>last frame of the animated logo</sub> | [<img src="docs/screenshots/splash-content-dark.png" width="200" alt="Splash dark"/>](docs/screenshots/splash-content-dark.png) | [<img src="docs/screenshots/splash-content-light.png" width="200" alt="Splash light"/>](docs/screenshots/splash-content-light.png) |
 | **Onboarding**<br/><sub>pager, page 1</sub> | [<img src="docs/screenshots/onboarding-content-dark.png" width="200" alt="Onboarding dark"/>](docs/screenshots/onboarding-content-dark.png) | [<img src="docs/screenshots/onboarding-content-light.png" width="200" alt="Onboarding light"/>](docs/screenshots/onboarding-content-light.png) |
 
-### 🔐 Authentication
+</details>
+
+
+<details>
+<summary><b>🔐 Authentication</b> · 3 screens</summary>
+<br/>
 
 | Screen | 🌙 Dark | ☀️ Light |
 |:---|:---:|:---:|
@@ -184,7 +181,12 @@ notification icon.
 | **Sign up**<br/><sub>empty form</sub> | [<img src="docs/screenshots/signup-content-dark.png" width="200" alt="Sign up dark"/>](docs/screenshots/signup-content-dark.png) | [<img src="docs/screenshots/signup-content-light.png" width="200" alt="Sign up light"/>](docs/screenshots/signup-content-light.png) |
 | **Banned**<br/><sub>suspended account</sub> | [<img src="docs/screenshots/banned-content-dark.png" width="200" alt="Banned dark"/>](docs/screenshots/banned-content-dark.png) | [<img src="docs/screenshots/banned-content-light.png" width="200" alt="Banned light"/>](docs/screenshots/banned-content-light.png) |
 
-### 💬 Feed & Questions
+</details>
+
+
+<details>
+<summary><b>💬 Feed & Questions</b> · 3 screens</summary>
+<br/>
 
 | Screen | 🌙 Dark | ☀️ Light |
 |:---|:---:|:---:|
@@ -192,7 +194,12 @@ notification icon.
 | **Question details**<br/><sub>Q + accepted answer</sub> | [<img src="docs/screenshots/question-details-content-dark.png" width="200" alt="Question details dark"/>](docs/screenshots/question-details-content-dark.png) | [<img src="docs/screenshots/question-details-content-light.png" width="200" alt="Question details light"/>](docs/screenshots/question-details-content-light.png) |
 | **Add / Edit Question**<br/><sub>create</sub> | [<img src="docs/screenshots/add-edit-question-content-dark.png" width="200" alt="Add / edit question dark"/>](docs/screenshots/add-edit-question-content-dark.png) | [<img src="docs/screenshots/add-edit-question-content-light.png" width="200" alt="Add / edit question light"/>](docs/screenshots/add-edit-question-content-light.png) |
 
-### 👤 Profile & Settings
+</details>
+
+
+<details>
+<summary><b>👤 Profile & Settings</b> · 4 screens</summary>
+<br/>
 
 | Screen | 🌙 Dark | ☀️ Light |
 |:---|:---:|:---:|
@@ -203,7 +210,12 @@ notification icon.
 
 > 🛠️ Admins get an extra **Admin Panel** entry on their profile → Admin Dashboard.
 
-### 🔔 Notifications & Jobs
+</details>
+
+
+<details>
+<summary><b>🔔 Notifications & Jobs</b> · 3 screens</summary>
+<br/>
 
 | Screen | 🌙 Dark | ☀️ Light |
 |:---|:---:|:---:|
@@ -211,7 +223,12 @@ notification icon.
 | **Job detail**<br/><sub>approved job</sub> | [<img src="docs/screenshots/job-detail-content-dark.png" width="200" alt="Job detail dark"/>](docs/screenshots/job-detail-content-dark.png) | [<img src="docs/screenshots/job-detail-content-light.png" width="200" alt="Job detail light"/>](docs/screenshots/job-detail-content-light.png) |
 | **Post job**<br/><sub>filled form</sub> | [<img src="docs/screenshots/post-job-content-dark.png" width="200" alt="Post job dark"/>](docs/screenshots/post-job-content-dark.png) | [<img src="docs/screenshots/post-job-content-light.png" width="200" alt="Post job light"/>](docs/screenshots/post-job-content-light.png) |
 
-### 🏢 Company
+</details>
+
+
+<details>
+<summary><b>🏢 Company</b> · 5 screens</summary>
+<br/>
 
 | Screen | 🌙 Dark | ☀️ Light |
 |:---|:---:|:---:|
@@ -221,7 +238,12 @@ notification icon.
 | **Edit company profile**<br/><sub>filled</sub> | [<img src="docs/screenshots/edit-company-profile-content-dark.png" width="200" alt="Edit company profile dark"/>](docs/screenshots/edit-company-profile-content-dark.png) | [<img src="docs/screenshots/edit-company-profile-content-light.png" width="200" alt="Edit company profile light"/>](docs/screenshots/edit-company-profile-content-light.png) |
 | **Pending approval**<br/><sub>company interstitial</sub> | [<img src="docs/screenshots/pending-approval-content-dark.png" width="200" alt="Pending approval dark"/>](docs/screenshots/pending-approval-content-dark.png) | [<img src="docs/screenshots/pending-approval-content-light.png" width="200" alt="Pending approval light"/>](docs/screenshots/pending-approval-content-light.png) |
 
-### 🛡️ Admin
+</details>
+
+
+<details>
+<summary><b>🛡️ Admin</b> · 8 screens</summary>
+<br/>
 
 | Screen | 🌙 Dark | ☀️ Light |
 |:---|:---:|:---:|
@@ -233,6 +255,8 @@ notification icon.
 | **Manage jobs**<br/><sub>pending approval</sub> | [<img src="docs/screenshots/manage-jobs-content-dark.png" width="200" alt="Manage jobs dark"/>](docs/screenshots/manage-jobs-content-dark.png) | [<img src="docs/screenshots/manage-jobs-content-light.png" width="200" alt="Manage jobs light"/>](docs/screenshots/manage-jobs-content-light.png) |
 | **Manage companies**<br/><sub>approval list</sub> | [<img src="docs/screenshots/manage-companies-content-dark.png" width="200" alt="Manage companies dark"/>](docs/screenshots/manage-companies-content-dark.png) | [<img src="docs/screenshots/manage-companies-content-light.png" width="200" alt="Manage companies light"/>](docs/screenshots/manage-companies-content-light.png) |
 | **Manage reports**<br/><sub>report list</sub> | [<img src="docs/screenshots/manage-reports-content-dark.png" width="200" alt="Manage reports dark"/>](docs/screenshots/manage-reports-content-dark.png) | [<img src="docs/screenshots/manage-reports-content-light.png" width="200" alt="Manage reports light"/>](docs/screenshots/manage-reports-content-light.png) |
+
+</details>
 
 ---
 
