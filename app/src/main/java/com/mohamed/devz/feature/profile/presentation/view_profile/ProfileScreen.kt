@@ -70,13 +70,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -89,24 +87,25 @@ import com.mohamed.devz.feature.core.presentation.components.ProBadge
 import com.mohamed.devz.feature.core.presentation.util.formatTimestamp
 import com.mohamed.devz.feature.profile.presentation.view_profile.components.EmptyTabContent
 import com.mohamed.devz.feature.profile.presentation.view_profile.components.FollowListSheet
-import com.mohamed.devz.feature.profile.presentation.view_profile.components.GamificationCard
+import com.mohamed.devz.feature.profile.presentation.view_profile.components.LevelAvatar
+import com.mohamed.devz.feature.profile.presentation.view_profile.components.LevelCard
 import com.mohamed.devz.feature.profile.presentation.view_profile.components.ProfileAnswerCard
 import com.mohamed.devz.feature.profile.presentation.view_profile.components.ProfileQuestionCard
-import com.mohamed.devz.feature.profile.presentation.view_profile.components.StatCard
 import com.mohamed.devz.feature.profile.presentation.view_profile.util.ProfileJobApplicationUiModel
 import com.mohamed.devz.feature.profile.presentation.view_profile.util.ProfileUiModel
+import com.mohamed.devz.feature.profile.presentation.view_profile.util.TierLevel
 import com.mohamed.devz.feature.report.presentation.ReportMenu
 import com.mohamed.devz.feature.report.presentation.ReportSheet
 import com.mohamed.devz.feature.report.presentation.ReportTarget
-import com.mohamed.devz.ui.components.DevzAvatar
 import com.mohamed.devz.ui.components.DevzButton
 import com.mohamed.devz.ui.components.DevzLoader
-import com.mohamed.devz.ui.components.DevzSegmentedTabs
 import com.mohamed.devz.ui.components.DevzSurfaceCard
+import com.mohamed.devz.ui.components.DevzTabs
 import com.mohamed.devz.ui.components.ErrorState
+import com.mohamed.devz.ui.components.StatsCard
 import com.mohamed.devz.ui.motion.RollingText
 import com.mohamed.devz.ui.motion.entrance
-import com.mohamed.devz.ui.motion.orbitRing
+import com.mohamed.devz.ui.theme.DevzMono
 import com.mohamed.devz.ui.theme.DevzMotion
 import com.mohamed.devz.ui.theme.DevzTheme
 import com.mohamed.devz.ui.theme.ThemeMode
@@ -274,6 +273,8 @@ fun ProfileContent(
                             )
                         },
                     ) {
+                        val points = state.profile?.points?.toIntOrNull() ?: 0
+                        val level = remember(points) { TierLevel(points) }
                         val listState = rememberLazyListState()
                         val isScrolled by remember {
                             derivedStateOf {
@@ -346,87 +347,83 @@ fun ProfileContent(
                                 }
                             }
 
-                            // ── Avatar ────────────────────────────────────────────
+                            // ── Who ───────────────────────────────────────────────
                             item {
-                                Spacer(modifier = Modifier.height(16.dp))
-                                val isPro = state.profile?.isPro == true
-                                val proColor = MaterialTheme.extendedColors.pro
-                                Box(
-                                    modifier = Modifier
-                                        .clip(CircleShape)
-                                        .clickable(
-                                            onClickLabel = stringResource(R.string.profile_avatar_desc),
-                                        ) {
-                                            onImagePreviewChange(true)
-                                            onFullScreenChanged(true)
-                                        }
-                                        .orbitRing(
-                                            colors = if (isPro) {
-                                                listOf(proColor, MaterialTheme.colorScheme.primary, proColor)
-                                            } else {
-                                                MaterialTheme.extendedColors.brandGradient
-                                            },
-                                            spinning = isPro,
-                                        )
-                                        .padding(6.dp),
-                                ) {
-                                    DevzAvatar(
-                                        imageUrl = state.profile?.imageUrl.orEmpty(),
-                                        name = state.profile?.fullName.orEmpty(),
-                                        size = 96.dp,
-                                    )
-                                }
-                                Spacer(modifier = Modifier.height(16.dp))
-                            }
-
-                            item {
-                                Text(
-                                    text = state.profile?.fullName.orEmpty(),
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontSize = 22.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    style = MaterialTheme.typography.titleLarge
-                                )
-                                Spacer(modifier = Modifier.height(6.dp))
+                                val profile = state.profile
                                 Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(top = 12.dp, bottom = 14.dp),
                                     verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(16.dp),
                                 ) {
-                                    val username = state.profile?.username
-                                    if (!username.isNullOrEmpty()) {
+                                    LevelAvatar(
+                                        imageUrl = profile?.imageUrl.orEmpty(),
+                                        name = profile?.fullName.orEmpty(),
+                                        level = level,
+                                        modifier = Modifier
+                                            .clip(CircleShape)
+                                            .clickable(
+                                                onClickLabel = stringResource(R.string.profile_avatar_desc),
+                                            ) {
+                                                onImagePreviewChange(true)
+                                                onFullScreenChanged(true)
+                                            },
+                                    )
+                                    Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            text = "@$username",
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            fontSize = 14.sp,
-                                            style = MaterialTheme.typography.bodyMedium
+                                            text = profile?.fullName.orEmpty(),
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            fontSize = 22.sp,
+                                            lineHeight = 28.sp,
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis,
+                                            style = MaterialTheme.typography.titleLarge,
                                         )
-                                        if (state.profile?.isPro == true) {
-                                            ProBadge()
+                                        Spacer(modifier = Modifier.height(4.dp))
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        ) {
+                                            val username = profile?.username
+                                            if (username.isNullOrEmpty()) {
+                                                Text(
+                                                    text = stringResource(R.string.profile_no_username),
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                    style = MaterialTheme.typography.bodyMedium,
+                                                )
+                                            } else {
+                                                Text(
+                                                    text = "@$username",
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                    fontFamily = DevzMono,
+                                                    fontSize = 13.sp,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis,
+                                                    modifier = Modifier.weight(1f, fill = false),
+                                                )
+                                            }
+                                            if (profile?.isPro == true) ProBadge()
                                         }
-                                    } else {
-                                        Text(
-                                            text = stringResource(R.string.profile_no_username),
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                                            fontSize = 14.sp,
-                                            style = MaterialTheme.typography.bodyMedium
-                                        )
                                     }
                                 }
-                                val bio = state.profile?.bio
-                                if (bio != null && bio.isNotEmpty()) {
-                                    Spacer(modifier = Modifier.height(8.dp))
+                            }
+
+                            val bio = state.profile?.bio.orEmpty()
+                            if (bio.isNotEmpty()) {
+                                item {
                                     Text(
                                         text = bio,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        fontSize = 14.sp,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        modifier = Modifier.padding(horizontal = 8.dp),
-                                        maxLines = 2,
+                                        lineHeight = 22.sp,
+                                        maxLines = 3,
                                         overflow = TextOverflow.Ellipsis,
-                                        textAlign = TextAlign.Center
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(bottom = 16.dp),
                                     )
                                 }
-                                Spacer(modifier = Modifier.height(16.dp))
                             }
 
                             // ── Action button + Followers/Following row ──────────
@@ -521,37 +518,22 @@ fun ProfileContent(
                                 }
                             }
 
-                            // ── Gamification ──────────────────────────────────────
+                            // ── Stats ─────────────────────────────────────────────
                             item {
-                                GamificationCard(
-                                    points = state.profile?.points?.toIntOrNull() ?: 0,
+                                StatsCard(
+                                    stats = listOf(
+                                        stringResource(R.string.profile_stat_answers) to "${state.profile?.answerCount ?: 0}",
+                                        stringResource(R.string.profile_stat_questions) to "${state.profile?.questionCount ?: 0}",
+                                        stringResource(R.string.profile_stat_accepted) to (state.profile?.acceptedRate ?: "0%"),
+                                    ),
                                     modifier = Modifier.entrance(1),
                                 )
                                 Spacer(modifier = Modifier.height(12.dp))
                             }
 
-                            // ── Stats grid ────────────────────────────────────────
+                            // ── Level ─────────────────────────────────────────────
                             item {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth().entrance(2),
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                                ) {
-                                    StatCard(
-                                        label = stringResource(R.string.profile_stat_answers),
-                                        value = "${state.profile?.answerCount ?: 0}",
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                    StatCard(
-                                        label = stringResource(R.string.profile_stat_questions),
-                                        value = "${state.profile?.questionCount ?: 0}",
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                    StatCard(
-                                        label = stringResource(R.string.profile_stat_accepted),
-                                        value = state.profile?.acceptedRate ?: "0%",
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                }
+                                LevelCard(level = level, modifier = Modifier.entrance(2))
                                 Spacer(modifier = Modifier.height(12.dp))
                             }
 
@@ -591,7 +573,7 @@ fun ProfileContent(
                                                         Box(
                                                             modifier = Modifier
                                                                 .clip(RoundedCornerShape(8.dp))
-                                                                .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                                                                .background(MaterialTheme.colorScheme.surfaceContainer)
                                                                 .border(
                                                                     1.dp,
                                                                     MaterialTheme.colorScheme.outlineVariant,
@@ -602,8 +584,8 @@ fun ProfileContent(
                                                             Text(
                                                                 text = skill,
                                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                                fontSize = 13.sp,
-                                                                style = MaterialTheme.typography.bodyMedium
+                                                                fontFamily = DevzMono,
+                                                                fontSize = 12.sp,
                                                             )
                                                         }
                                                     }
@@ -694,7 +676,7 @@ fun ProfileContent(
 
                             // ── Tabs ──────────────────────────────────────────────
                             item {
-                                DevzSegmentedTabs(
+                                DevzTabs(
                                     titles = tabs,
                                     selectedIndex = selectedTab,
                                     onSelect = { selectedTab = it },
@@ -816,9 +798,8 @@ fun ProfileContent(
                     Box(
                         modifier = Modifier
                             .size(280.dp)
-                            .shadow(32.dp, CircleShape, spotColor = MaterialTheme.colorScheme.primary)
                             .clip(CircleShape)
-                            .border(3.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.8f), CircleShape)
+                            .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape)
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh),
                         contentAlignment = Alignment.Center
                     ) {
@@ -892,11 +873,8 @@ fun ProfileContent(
 private fun SectionLabel(text: String) {
     Text(
         text = text,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        fontSize = 11.sp,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 1.sp,
-        style = MaterialTheme.typography.titleLarge
+        color = MaterialTheme.colorScheme.onSurface,
+        style = MaterialTheme.typography.titleSmall,
     )
 }
 
@@ -910,7 +888,6 @@ private fun FollowCountBox(
         modifier = Modifier
             .height(48.dp)
             .clip(MaterialTheme.shapes.large)
-            .background(MaterialTheme.colorScheme.surfaceContainer)
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp),

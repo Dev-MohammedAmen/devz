@@ -8,3 +8,7 @@ enum class SyntaxLanguage(
     PYTHON("Python"),
     GENERIC("Other")
 }
+
+/** Highlighting rules for a language name coming from the backend. */
+fun syntaxLanguageOf(name: String): SyntaxLanguage =
+    SyntaxLanguage.entries.firstOrNull { it.label.equals(name, ignoreCase = true) } ?: SyntaxLanguage.GENERIC

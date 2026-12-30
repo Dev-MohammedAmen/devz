@@ -19,6 +19,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -36,6 +38,7 @@ import com.mohamed.devz.ui.components.DevzLoader
 import com.mohamed.devz.ui.components.brandCanvas
 import com.mohamed.devz.ui.motion.fadeThroughEnter
 import com.mohamed.devz.ui.motion.fadeThroughExit
+import com.mohamed.devz.ui.motion.rememberHideOnScrollState
 import com.mohamed.devz.ui.motion.sharedAxisEnter
 import com.mohamed.devz.ui.motion.sharedAxisExit
 import com.mohamed.devz.ui.motion.sharedLogo
@@ -177,6 +180,9 @@ fun HomeContent(
     var isFullScreenImage by remember { mutableStateOf(false) }
     var isDialogOpen by remember { mutableStateOf(false) }
 
+    val barScroll = rememberHideOnScrollState()
+    LaunchedEffect(selectedIndex) { barScroll.show() }
+
     BackHandler(enabled = selectedIndex != TAB_FEED) {
         onBackToFeed()
     }
@@ -190,7 +196,9 @@ fun HomeContent(
                 val forward = targetState > initialState
                 sharedAxisEnter(forward) togetherWith sharedAxisExit(forward)
             },
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .nestedScroll(barScroll.connection),
             label = "homeTabs",
         ) { tab ->
             when (tab) {
@@ -238,6 +246,7 @@ fun HomeContent(
                 unreadCount = unreadCount,
                 onTabSelected = onTabSelected,
                 onAddQuestion = onAddQuestion,
+                modifier = Modifier.graphicsLayer { translationY = size.height * barScroll.hiddenFraction },
             )
         }
     }

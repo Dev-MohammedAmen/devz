@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -29,8 +30,6 @@ import androidx.compose.material.icons.filled.Language
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -39,7 +38,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
@@ -57,7 +55,10 @@ import com.mohamed.devz.feature.core.presentation.util.formatTimestamp
 import com.mohamed.devz.ui.components.DevzFab
 import com.mohamed.devz.ui.components.DevzLoader
 import com.mohamed.devz.ui.components.DevzSurfaceCard
+import com.mohamed.devz.ui.components.DevzTabs
 import com.mohamed.devz.ui.components.ErrorState
+import com.mohamed.devz.ui.components.StatsCard
+import com.mohamed.devz.ui.components.brandCanvas
 import com.mohamed.devz.ui.motion.entrance
 import com.mohamed.devz.ui.theme.DevzTheme
 import com.mohamed.devz.ui.theme.ThemeMode
@@ -134,42 +135,14 @@ fun CompanyProfileContent(
 
                     item {
                         Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-                            PrimaryTabRow(
-                                selectedTabIndex = state.selectedTab,
-                                containerColor = MaterialTheme.colorScheme.background,
-                                divider = {},
-                            ) {
-                                Tab(
-                                    selected = state.selectedTab == 0,
-                                    onClick = { onSelectTab(0) },
-                                    text = {
-                                        Text(
-                                            stringResource(R.string.company_profile_tab_posted, state.postedJobs.size),
-                                            fontWeight = if (state.selectedTab == 0) FontWeight.Bold else FontWeight.Normal,
-                                            color = if (state.selectedTab == 0) {
-                                                MaterialTheme.colorScheme.primary
-                                            } else {
-                                                MaterialTheme.colorScheme.onSurfaceVariant
-                                            },
-                                        )
-                                    },
-                                )
-                                Tab(
-                                    selected = state.selectedTab == 1,
-                                    onClick = { onSelectTab(1) },
-                                    text = {
-                                        Text(
-                                            stringResource(R.string.company_profile_tab_filled, state.filledJobs.size),
-                                            fontWeight = if (state.selectedTab == 1) FontWeight.Bold else FontWeight.Normal,
-                                            color = if (state.selectedTab == 1) {
-                                                MaterialTheme.colorScheme.primary
-                                            } else {
-                                                MaterialTheme.colorScheme.onSurfaceVariant
-                                            },
-                                        )
-                                    },
-                                )
-                            }
+                            DevzTabs(
+                                titles = listOf(
+                                    stringResource(R.string.company_profile_tab_posted, state.postedJobs.size),
+                                    stringResource(R.string.company_profile_tab_filled, state.filledJobs.size),
+                                ),
+                                selectedIndex = state.selectedTab,
+                                onSelect = onSelectTab,
+                            )
                         }
                     }
 
@@ -262,6 +235,8 @@ fun CompanyProfileContent(
     }
 }
 
+private val LogoShape = RoundedCornerShape(26.dp)
+
 @Composable
 private fun CompanyHeader(
     state: CompanyProfileUiState,
@@ -272,14 +247,7 @@ private fun CompanyHeader(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(
-                        MaterialTheme.colorScheme.primary.copy(alpha = 0.18f),
-                        MaterialTheme.colorScheme.background,
-                    )
-                )
-            ),
+            .brandCanvas(),
     ) {
         Row(
             modifier = Modifier
@@ -304,10 +272,10 @@ private fun CompanyHeader(
             Box(contentAlignment = Alignment.BottomEnd) {
                 Box(
                     modifier = Modifier
-                        .size(104.dp)
-                        .clip(CircleShape)
+                        .size(96.dp)
+                        .clip(LogoShape)
                         .background(MaterialTheme.colorScheme.surfaceContainer)
-                        .border(3.dp, gold, CircleShape),
+                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, LogoShape),
                     contentAlignment = Alignment.Center,
                 ) {
                     if (state.logoUrl.isNotBlank()) {
@@ -315,8 +283,8 @@ private fun CompanyHeader(
                             model = state.logoUrl,
                             contentDescription = null,
                             modifier = Modifier
-                                .size(104.dp)
-                                .clip(CircleShape),
+                                .size(96.dp)
+                                .clip(LogoShape),
                             contentScale = ContentScale.Crop,
                         )
                     } else {
@@ -324,14 +292,15 @@ private fun CompanyHeader(
                             Icons.Filled.Business,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(52.dp),
+                            modifier = Modifier.size(40.dp),
                         )
                     }
                 }
                 if (state.isVerified) {
                     Box(
                         modifier = Modifier
-                            .size(32.dp)
+                            .offset(x = 8.dp, y = 8.dp)
+                            .size(30.dp)
                             .clip(CircleShape)
                             .background(gold)
                             .border(2.dp, MaterialTheme.colorScheme.background, CircleShape),
@@ -357,15 +326,6 @@ private fun CompanyHeader(
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
                 )
-                if (state.isVerified) {
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Icon(
-                        Icons.Filled.Check,
-                        contentDescription = null,
-                        tint = gold,
-                        modifier = Modifier.size(20.dp),
-                    )
-                }
             }
 
             if (state.industry.isNotBlank() || state.location.isNotBlank()) {
@@ -449,54 +409,16 @@ private fun CompanyHeader(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            DevzSurfaceCard(
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 16.dp),
-                    horizontalArrangement = Arrangement.SpaceEvenly,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    StatItem(
-                        value = state.totalJobs.toString(),
-                        label = stringResource(R.string.company_profile_stat_jobs),
-                    )
-                    StatItem(
-                        value = state.totalApplicants.toString(),
-                        label = stringResource(R.string.company_profile_stat_applicants),
-                    )
-                    StatItem(
-                        value = state.filledJobs.size.toString(),
-                        label = stringResource(R.string.company_profile_stat_filled),
-                    )
-                }
-            }
+            StatsCard(
+                stats = listOf(
+                    stringResource(R.string.company_profile_stat_jobs) to state.totalJobs.toString(),
+                    stringResource(R.string.company_profile_stat_applicants) to state.totalApplicants.toString(),
+                    stringResource(R.string.company_profile_stat_filled) to state.filledJobs.size.toString(),
+                ),
+            )
 
             Spacer(modifier = Modifier.height(16.dp))
         }
-    }
-}
-
-@Composable
-private fun StatItem(
-    value: String,
-    label: String,
-) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            text = value,
-            color = MaterialTheme.colorScheme.onSurface,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
-        )
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = label,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            fontSize = 11.sp,
-        )
     }
 }
 

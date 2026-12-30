@@ -7,7 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-/** Small uppercase section label used above form fields. */
+/** Small label used above form fields. */
 @Composable
 fun DevzFieldLabel(
     text: String,
@@ -17,9 +17,8 @@ fun DevzFieldLabel(
         text = text,
         modifier = modifier,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        fontSize = 11.sp,
-        fontWeight = FontWeight.SemiBold,
-        letterSpacing = 1.5.sp,
+        fontSize = 13.sp,
+        fontWeight = FontWeight.Medium,
         style = MaterialTheme.typography.labelLarge,
     )
 }

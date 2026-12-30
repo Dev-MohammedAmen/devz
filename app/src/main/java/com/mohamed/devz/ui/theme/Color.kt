@@ -4,101 +4,93 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Brand primitives — cyan-forward identity used to build both Material3 schemes.
-// ─────────────────────────────────────────────────────────────────────────────
-private val Cyan050 = Color(0xFFA1EFFF)
-private val Cyan200 = Color(0xFF44D8F1)
-private val Cyan600 = Color(0xFF00687A)
-private val Amber400 = Color(0xFFF19640)
-private val Amber700 = Color(0xFF845400)
-private val Gold500 = Color(0xFFFFD700)
+// Palette: neutral ink or paper, one glacier cyan for what matters (primary action,
+// selection, links) and one warm sand for distinction (Pro, pinned, the logo cursor).
 
 /**
- * Dark theme — brand cyan on cool ink surfaces. Every container step shares the same
- * blue undertone, so cards read as layers of one material.
+ * Dark theme — quiet ink surfaces with small, even steps between layers.
  * All foreground/background pairs target WCAG AA (>= 4.5:1 for body text).
  */
 internal val DevzDarkColorScheme = darkColorScheme(
-    primary = Cyan200,
-    onPrimary = Color(0xFF00363E),
-    primaryContainer = Color(0xFF0A3A4A),
-    onPrimaryContainer = Cyan050,
-    secondary = Color(0xFFA9BDC4),
-    onSecondary = Color(0xFF14262C),
-    secondaryContainer = Color(0xFF14323F),
-    onSecondaryContainer = Color(0xFFB9E6F0),
-    tertiary = Amber400,
-    onTertiary = Color(0xFF472A00),
-    tertiaryContainer = Color(0xFF653E00),
-    onTertiaryContainer = Color(0xFFFFDCC2),
-    error = Color(0xFFFFB4AB),
-    onError = Color(0xFF690005),
-    errorContainer = Color(0xFF93000A),
-    onErrorContainer = Color(0xFFFFDAD6),
-    background = Color(0xFF080D12),
-    onBackground = Color(0xFFE6EDF0),
-    surface = Color(0xFF080D12),
-    onSurface = Color(0xFFE6EDF0),
-    surfaceVariant = Color(0xFF22303C),
-    onSurfaceVariant = Color(0xFFA4B5BF),
-    surfaceTint = Cyan200,
-    inverseSurface = Color(0xFFE6EDF0),
-    inverseOnSurface = Color(0xFF080D12),
-    inversePrimary = Cyan600,
-    outline = Color(0xFF8097A3),
-    outlineVariant = Color(0xFF22313D),
+    primary = Color(0xFF7FC6D6),
+    onPrimary = Color(0xFF06212A),
+    primaryContainer = Color(0xFF17343D),
+    onPrimaryContainer = Color(0xFFC9ECF2),
+    secondary = Color(0xFFA9B8C2),
+    onSecondary = Color(0xFF17222A),
+    secondaryContainer = Color(0xFF25313A),
+    onSecondaryContainer = Color(0xFFD5E0E7),
+    tertiary = Color(0xFFDDB384),
+    onTertiary = Color(0xFF3A2609),
+    tertiaryContainer = Color(0xFF4A3518),
+    onTertiaryContainer = Color(0xFFF6DFC3),
+    error = Color(0xFFE89B92),
+    onError = Color(0xFF4A0F0B),
+    errorContainer = Color(0xFF5C2420),
+    onErrorContainer = Color(0xFFFBDAD6),
+    background = Color(0xFF0D1115),
+    onBackground = Color(0xFFE8ECEF),
+    surface = Color(0xFF0D1115),
+    onSurface = Color(0xFFE8ECEF),
+    surfaceVariant = Color(0xFF252E37),
+    onSurfaceVariant = Color(0xFF97A3AD),
+    surfaceTint = Color(0xFF7FC6D6),
+    inverseSurface = Color(0xFFE8ECEF),
+    inverseOnSurface = Color(0xFF0D1115),
+    inversePrimary = Color(0xFF17677D),
+    outline = Color(0xFF84919B),
+    outlineVariant = Color(0xFF252D35),
     scrim = Color(0xFF000000),
-    surfaceBright = Color(0xFF2A3946),
-    surfaceDim = Color(0xFF080D12),
-    surfaceContainerLowest = Color(0xFF05090C),
-    surfaceContainerLow = Color(0xFF0D141A),
-    surfaceContainer = Color(0xFF121A22),
-    surfaceContainerHigh = Color(0xFF19242E),
-    surfaceContainerHighest = Color(0xFF22303C),
+    surfaceBright = Color(0xFF2B343D),
+    surfaceDim = Color(0xFF0D1115),
+    surfaceContainerLowest = Color(0xFF090C0F),
+    surfaceContainerLow = Color(0xFF11161B),
+    surfaceContainer = Color(0xFF141A20),
+    surfaceContainerHigh = Color(0xFF1B2229),
+    surfaceContainerHighest = Color(0xFF252E37),
 )
 
 /**
- * Light theme — white cards on a cool grey canvas with a deep-cyan primary so the brand
- * stays recognisable while every pair stays AA-compliant.
+ * Light theme — white cards on cool paper with the same cyan, deepened to stay
+ * AA-compliant.
  */
 internal val DevzLightColorScheme = lightColorScheme(
-    primary = Cyan600,
+    primary = Color(0xFF17677D),
     onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Cyan050,
-    onPrimaryContainer = Color(0xFF001F26),
-    secondary = Color(0xFF4A6366),
+    primaryContainer = Color(0xFFD8EBF0),
+    onPrimaryContainer = Color(0xFF08303B),
+    secondary = Color(0xFF4C5C66),
     onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFCCE8EB),
-    onSecondaryContainer = Color(0xFF051F22),
-    tertiary = Amber700,
+    secondaryContainer = Color(0xFFDCE5EA),
+    onSecondaryContainer = Color(0xFF1A252C),
+    tertiary = Color(0xFF8A5C24),
     onTertiary = Color(0xFFFFFFFF),
-    tertiaryContainer = Color(0xFFFFDCC2),
-    onTertiaryContainer = Color(0xFF2A1800),
-    error = Color(0xFFBA1A1A),
+    tertiaryContainer = Color(0xFFF6E3CC),
+    onTertiaryContainer = Color(0xFF2E1B04),
+    error = Color(0xFFB3433A),
     onError = Color(0xFFFFFFFF),
-    errorContainer = Color(0xFFFFDAD6),
-    onErrorContainer = Color(0xFF410002),
-    background = Color(0xFFF2F7FA),
-    onBackground = Color(0xFF11191C),
-    surface = Color(0xFFF2F7FA),
-    onSurface = Color(0xFF11191C),
-    surfaceVariant = Color(0xFFE0E9EE),
-    onSurfaceVariant = Color(0xFF46555B),
-    surfaceTint = Cyan600,
-    inverseSurface = Color(0xFF2D3132),
-    inverseOnSurface = Color(0xFFEFF1F1),
-    inversePrimary = Cyan200,
-    outline = Color(0xFF6B7A80),
-    outlineVariant = Color(0xFFD5E0E6),
+    errorContainer = Color(0xFFF8DEDB),
+    onErrorContainer = Color(0xFF410E0A),
+    background = Color(0xFFF5F6F7),
+    onBackground = Color(0xFF141A1F),
+    surface = Color(0xFFF5F6F7),
+    onSurface = Color(0xFF141A1F),
+    surfaceVariant = Color(0xFFE1E7EB),
+    onSurfaceVariant = Color(0xFF56626C),
+    surfaceTint = Color(0xFF17677D),
+    inverseSurface = Color(0xFF262D33),
+    inverseOnSurface = Color(0xFFEEF1F3),
+    inversePrimary = Color(0xFF7FC6D6),
+    outline = Color(0xFF66737D),
+    outlineVariant = Color(0xFFE0E5E9),
     scrim = Color(0xFF000000),
     surfaceBright = Color(0xFFFFFFFF),
-    surfaceDim = Color(0xFFD5DDE0),
+    surfaceDim = Color(0xFFD9DFE3),
     surfaceContainerLowest = Color(0xFFFFFFFF),
-    surfaceContainerLow = Color(0xFFF9FBFD),
+    surfaceContainerLow = Color(0xFFFAFBFB),
     surfaceContainer = Color(0xFFFFFFFF),
-    surfaceContainerHigh = Color(0xFFEBF1F5),
-    surfaceContainerHighest = Color(0xFFE0E9EE),
+    surfaceContainerHigh = Color(0xFFEEF1F3),
+    surfaceContainerHighest = Color(0xFFE1E7EB),
 )
 
 /**
@@ -106,17 +98,14 @@ internal val DevzLightColorScheme = lightColorScheme(
  * in light and dark, exactly like the launcher icon.
  */
 object DevzBrand {
-    val Ice = Color(0xFF8EF3FF)
-    val Cyan = Color(0xFF2FD0F0)
-    val Azure = Color(0xFF2E7CF6)
-    val TileLight = Color(0xFF183A48)
-    val TileDark = Color(0xFF081015)
-    val Cursor = Color(0xFFF0FDFF)
-    val Gradient = listOf(Ice, Cyan, Azure)
-}
+    val Gradient = listOf(Color(0xFFC9ECF2), Color(0xFF7FC6D6), Color(0xFF4F93A8))
+    val TileLight = Color(0xFF1E2830)
+    val TileDark = Color(0xFF10161B)
+    val TileEdge = Color(0xFF33404A)
 
-/** Brand gold, used by Pro affordances. */
-val DevzGold: Color = Gold500
+    /** Warm like an amber terminal; the one accent against the cool glyph. */
+    val Cursor = Color(0xFFE3B989)
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Legacy palette — kept so not-yet-migrated feature screens keep compiling.
@@ -144,7 +133,7 @@ val DevzInput = Color(0xFF0F1A1A)
 val TextGray = Color(0xFFB0B0B0)
 val LabelGray = Color(0xFF8A9A9A)
 
-val QBg = Color(0xFF080D12)
+val QBg = Color(0xFF0D1115)
 val QSurfaceLow = Color(0xFF1C1B1B)
 val QSurfaceHigh = Color(0xFF2A2A2A)
 val QSurfaceHighest = Color(0xFF353534)

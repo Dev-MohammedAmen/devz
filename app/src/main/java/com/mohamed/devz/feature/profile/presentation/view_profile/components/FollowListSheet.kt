@@ -32,7 +32,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -50,7 +49,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -64,7 +62,7 @@ import androidx.compose.ui.unit.sp
 import com.mohamed.devz.R
 import com.mohamed.devz.feature.profile.presentation.view_profile.util.ProfileFollowerUiModel
 import com.mohamed.devz.ui.components.DevzAvatar
-import com.mohamed.devz.ui.components.DevzTextField
+import com.mohamed.devz.ui.components.DevzSearchField
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
@@ -137,14 +135,6 @@ fun FollowListSheet(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(
-                                Brush.horizontalGradient(
-                                    listOf(
-                                        MaterialTheme.colorScheme.primaryContainer,
-                                        MaterialTheme.colorScheme.tertiaryContainer,
-                                    )
-                                )
-                            )
                             .pointerInput(Unit) {
                                 detectVerticalDragGestures(
                                     onDragStart = { scope.launch { dragOffset.stop() } },
@@ -184,7 +174,7 @@ fun FollowListSheet(
                                     .size(width = 36.dp, height = 4.dp)
                                     .clip(RoundedCornerShape(2.dp))
                                     .background(
-                                        MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.35f)
+                                        MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
                                     )
                             )
                         }
@@ -198,7 +188,7 @@ fun FollowListSheet(
                                 Text(
                                     text = title,
                                     style = MaterialTheme.typography.titleLarge,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    color = MaterialTheme.colorScheme.onSurface,
                                     fontWeight = FontWeight.Bold,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
@@ -206,28 +196,26 @@ fun FollowListSheet(
                                 Text(
                                     text = countLabel,
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
                             IconButton(onClick = onDismiss) {
                                 Icon(
                                     imageVector = Icons.Filled.Close,
                                     contentDescription = stringResource(R.string.profile_close_desc),
-                                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    tint = MaterialTheme.colorScheme.onSurface,
                                 )
                             }
                         }
                     }
 
-                    DevzTextField(
+                    DevzSearchField(
                         value = query,
                         onValueChange = { query = it },
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 10.dp),
                         placeholder = stringResource(R.string.profile_follow_list_search),
-                        leadingIcon = Icons.Filled.Search,
-                        singleLine = true,
                     )
 
                     HorizontalDivider(

@@ -40,7 +40,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -169,6 +172,7 @@ fun NotificationsContent(
                             icon = Icons.Filled.NotificationsNone,
                             title = stringResource(R.string.notif_empty_title),
                             message = stringResource(R.string.notif_empty_message),
+                            command = "devz inbox",
                         )
                     }
 
@@ -179,17 +183,33 @@ fun NotificationsContent(
                                 .padding(horizontal = 16.dp),
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            itemsIndexed(notifications, key = { _, it -> it.id }) { index, notification ->
-                                NotificationItem(
-                                    notification = notification,
-                                    onClick = {
-                                        onMarkRead(notification.id)
-                                        onUnreadChanged()
-                                        onNotificationClick(notification)
-                                    },
-                                    modifier = Modifier.animateItem().entrance(index),
-                                )
-                            }
+                            val (unread, read) = notifications.partition { !it.isRead }
+                            listOf(R.string.notif_section_new to unread, R.string.notif_section_earlier to read)
+                                .filter { (_, group) -> group.isNotEmpty() }
+                                .forEach { (labelRes, group) ->
+                                    item(key = "section_$labelRes") {
+                                        Text(
+                                            text = stringResource(labelRes),
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            style = MaterialTheme.typography.titleSmall,
+                                            modifier = Modifier
+                                                .animateItem()
+                                                .padding(top = 8.dp, bottom = 2.dp)
+                                                .semantics { heading() },
+                                        )
+                                    }
+                                    itemsIndexed(group, key = { _, it -> it.id }) { index, notification ->
+                                        NotificationItem(
+                                            notification = notification,
+                                            onClick = {
+                                                onMarkRead(notification.id)
+                                                onUnreadChanged()
+                                                onNotificationClick(notification)
+                                            },
+                                            modifier = Modifier.animateItem().entrance(index),
+                                        )
+                                    }
+                                }
 
                             item { Spacer(modifier = Modifier.height(MaterialTheme.spacing.bottomBar)) }
                         }
@@ -222,22 +242,18 @@ fun NotificationItem(
     DevzSurfaceCard(
         modifier = modifier.fillMaxWidth(),
         onClick = onClick,
-        borderColor = if (isUnread || isSystem) {
-            primary.copy(alpha = 0.3f)
-        } else {
-            MaterialTheme.colorScheme.outlineVariant
-        },
+        color = if (isUnread) MaterialTheme.colorScheme.surfaceContainer else Color.Transparent,
     ) {
         Row(
             modifier = Modifier.padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp)
+            verticalAlignment = Alignment.Top,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Box(
                 modifier = Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .background(accent.copy(alpha = 0.13f)),
+                    .size(40.dp)
+                    .clip(MaterialTheme.shapes.medium)
+                    .background(accent.copy(alpha = 0.1f)),
                 contentAlignment = Alignment.Center
             ) {
                 if (isSystem) {
@@ -245,7 +261,7 @@ fun NotificationItem(
                         imageVector = Icons.Filled.Campaign,
                         contentDescription = null,
                         tint = accent,
-                        modifier = Modifier.size(22.dp)
+                        modifier = Modifier.size(20.dp)
                     )
                 } else {
                     Icon(
@@ -259,7 +275,7 @@ fun NotificationItem(
                         },
                         contentDescription = null,
                         tint = accent,
-                        modifier = Modifier.size(22.dp)
+                        modifier = Modifier.size(20.dp)
                     )
                 }
             }
@@ -362,9 +378,8 @@ fun NotificationItem(
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = notification.timeAgo,
-                        color = if (isUnread) primary else onSurfaceVariant,
+                        color = onSurfaceVariant,
                         fontSize = 12.sp,
-                        fontWeight = if (isUnread) FontWeight.SemiBold else FontWeight.Normal,
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }
@@ -373,9 +388,10 @@ fun NotificationItem(
             if (isUnread && !isSystem) {
                 Box(
                     modifier = Modifier
+                        .padding(top = 6.dp)
                         .size(8.dp)
                         .clip(CircleShape)
-                        .background(primary)
+                        .background(MaterialTheme.colorScheme.tertiary)
                 )
             }
         }

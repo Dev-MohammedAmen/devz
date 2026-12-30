@@ -15,9 +15,8 @@ fun DefaultFieldLabel(
     Text(
         text = text,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        fontSize = 11.sp,
-        fontWeight = FontWeight.SemiBold,
-        letterSpacing = 1.5.sp,
+        fontSize = 13.sp,
+        fontWeight = FontWeight.Medium,
         style = MaterialTheme.typography.bodyMedium,
         modifier = modifier
     )

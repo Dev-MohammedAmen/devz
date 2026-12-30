@@ -395,7 +395,6 @@ private fun FieldLabel(text: String) {
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         fontSize = 11.sp,
         fontWeight = FontWeight.SemiBold,
-        letterSpacing = 1.5.sp,
         style = MaterialTheme.typography.titleLarge,
         modifier = Modifier.fillMaxWidth(),
     )

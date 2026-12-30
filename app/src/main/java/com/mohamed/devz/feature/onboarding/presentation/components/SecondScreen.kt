@@ -7,13 +7,12 @@ import com.mohamed.devz.R
 import com.mohamed.devz.ui.theme.DevzTheme
 
 @Composable
-fun SecondScreen() {
+fun SecondScreen(isActive: Boolean = true) {
     OnboardingPage(
-        imageRes = R.drawable.onboarding2,
         titleIntro = stringResource(R.string.onboarding_code_intro),
         titleAccent = stringResource(R.string.onboarding_code_accent),
         body = stringResource(R.string.onboarding_code_body),
-    )
+    ) { ReviewScene(isActive) }
 }
 
 @Preview(showSystemUi = true)

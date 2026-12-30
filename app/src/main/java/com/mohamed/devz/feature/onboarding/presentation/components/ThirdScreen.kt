@@ -7,13 +7,12 @@ import com.mohamed.devz.R
 import com.mohamed.devz.ui.theme.DevzTheme
 
 @Composable
-fun ThirdScreen() {
+fun ThirdScreen(isActive: Boolean = true) {
     OnboardingPage(
-        imageRes = R.drawable.onboarding3,
         titleIntro = stringResource(R.string.onboarding_reputation_intro),
         titleAccent = stringResource(R.string.onboarding_reputation_accent),
         body = stringResource(R.string.onboarding_reputation_body),
-    )
+    ) { ReputationScene(isActive) }
 }
 
 @Preview(showSystemUi = true)

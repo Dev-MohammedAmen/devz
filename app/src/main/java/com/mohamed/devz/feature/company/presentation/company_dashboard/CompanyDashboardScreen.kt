@@ -66,8 +66,8 @@ import com.mohamed.devz.feature.company.presentation.edit_company_profile.EditCo
 import com.mohamed.devz.feature.core.presentation.components.DevzBrandHeader
 import com.mohamed.devz.feature.core.presentation.util.formatTimestamp
 import com.mohamed.devz.ui.components.DevzFab
-import com.mohamed.devz.ui.components.DevzSegmentedTabs
 import com.mohamed.devz.ui.components.DevzSurfaceCard
+import com.mohamed.devz.ui.components.DevzTabs
 import com.mohamed.devz.ui.components.ErrorState
 import com.mohamed.devz.ui.components.ListSkeleton
 import com.mohamed.devz.ui.components.brandCanvas
@@ -276,7 +276,7 @@ fun CompanyDashboardContent(
 
                             Spacer(modifier = Modifier.height(12.dp))
 
-                            DevzSegmentedTabs(
+                            DevzTabs(
                                 titles = listOf(
                                     stringResource(R.string.company_tab_offered, state.offeredJobs.size),
                                     stringResource(R.string.company_tab_reserved, state.reservedJobs.size),

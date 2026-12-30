@@ -36,4 +36,12 @@ class LogoPoseTest {
         assertEquals(0f, last.trimEnd - last.trimStart, 0.001f)
         assertTrue((0..100).all { LogoPose.loading(it / 100f).run { trimEnd >= trimStart } })
     }
+
+    @Test
+    fun `waiting loop picks up from the complete letter`() {
+        val pose = LogoPose.loadingAfterIntro(0f)
+        assertEquals(0f, pose.trimStart, 0.001f)
+        assertEquals(1f, pose.trimEnd, 0.001f)
+        assertEquals(1f, pose.morph, 0.001f)
+    }
 }

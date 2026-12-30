@@ -32,7 +32,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -60,7 +59,9 @@ import com.mohamed.devz.feature.question.presentation.add_edit_question.componen
 import com.mohamed.devz.feature.question.presentation.add_edit_question.components.LanguageDropdownField
 import com.mohamed.devz.feature.question.presentation.util.SyntaxLanguage
 import com.mohamed.devz.feature.question.presentation.util.formatCode
+import com.mohamed.devz.feature.question.presentation.util.syntaxLanguageOf
 import com.mohamed.devz.ui.components.DevzButton
+import com.mohamed.devz.ui.components.DevzSurfaceCard
 import com.mohamed.devz.ui.theme.DevzTheme
 import com.mohamed.devz.ui.theme.ThemeMode
 
@@ -116,7 +117,7 @@ fun AddEditQuestionContent(
     LaunchedEffect(state.selectedLangTypeId, state.languageTypes) {
         if (state.languageTypes.isNotEmpty()) {
             val match = state.languageTypes.find { it.id == state.selectedLangTypeId }
-            selectedLanguage = match?.let { typeToSyntaxLanguage(it.type) } ?: SyntaxLanguage.KOTLIN
+            selectedLanguage = match?.let { syntaxLanguageOf(it.type) } ?: SyntaxLanguage.KOTLIN
         }
     }
 
@@ -149,7 +150,7 @@ fun AddEditQuestionContent(
                     text = stringResource(
                         if (isEdit) R.string.addedit_title_edit else R.string.addedit_title_ask
                     ),
-                    color = MaterialTheme.colorScheme.primary,
+                    color = MaterialTheme.colorScheme.onSurface,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold,
                     style = MaterialTheme.typography.titleLarge
@@ -334,20 +335,11 @@ fun AddEditQuestionContent(
         }
         Spacer(modifier = Modifier.height(8.dp))
 
-        Surface(
-            shape = RoundedCornerShape(16.dp),
-            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-        ) {
-            CodeEditorField(
-                modifier = Modifier
-                    .padding(start = 3.dp),
-                code = state.code,
-                onCodeChange = onCodeChanged
-            )
-        }
+        CodeEditorField(
+            modifier = Modifier.padding(horizontal = 16.dp),
+            code = state.code,
+            onCodeChange = onCodeChanged
+        )
         Spacer(modifier = Modifier.height(20.dp))
 
         DefaultFieldLabel(
@@ -469,25 +461,19 @@ fun AddEditQuestionContent(
             Spacer(modifier = Modifier.height(12.dp))
         }
 
-        Surface(
-            shape = RoundedCornerShape(12.dp),
-            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
+        DevzSurfaceCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
         ) {
             Row(
-                modifier = Modifier
-                    .padding(start = 3.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                    .padding(16.dp),
+                modifier = Modifier.padding(16.dp),
                 verticalAlignment = Alignment.Top
             ) {
                 Icon(
                     Icons.Filled.Lightbulb,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = MaterialTheme.colorScheme.tertiary,
                     modifier = Modifier.size(20.dp)
                 )
                 Spacer(modifier = Modifier.width(12.dp))
@@ -512,11 +498,6 @@ fun AddEditQuestionContent(
         }
         Spacer(modifier = Modifier.height(32.dp))
     }
-}
-
-private fun typeToSyntaxLanguage(type: String): SyntaxLanguage {
-    return SyntaxLanguage.entries.firstOrNull { it.label.equals(type, ignoreCase = true) }
-        ?: SyntaxLanguage.GENERIC
 }
 
 @Composable

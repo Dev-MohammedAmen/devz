@@ -28,7 +28,7 @@
 
     <!-- Splash -->
     <string name="splash_logo_desc">DevZ logo</string>
-    <string name="splash_tagline">ARCHITECTING SOLUTIONS</string>
+    <string name="splash_tagline">Ask. Answer. Grow.</string>
     <string name="splash_version">v1.0.0</string>
 
     <!-- Onboarding -->
@@ -47,10 +47,10 @@
 
     <!-- Login -->
     <string name="login_title">Welcome Back</string>
-    <string name="login_subtitle">Access your technical knowledge base\nand join the architect\'s community.</string>
-    <string name="login_username_label">USERNAME</string>
+    <string name="login_subtitle">Sign in to ask, answer and grow.</string>
+    <string name="login_username_label">Username</string>
     <string name="login_username_hint">architect_dev</string>
-    <string name="login_password_label">PASSWORD</string>
+    <string name="login_password_label">Password</string>
     <string name="login_password_hint">••••••••</string>
     <string name="login_button">Login</string>
     <string name="login_no_account">"Don\'t have an account? "</string>
@@ -58,15 +58,15 @@
 
     <!-- Sign up -->
     <string name="signup_title">Join the Community</string>
-    <string name="signup_subtitle">Create your account to start\narchitecting solutions.</string>
+    <string name="signup_subtitle">Create your account and start asking.</string>
     <string name="signup_mode_company">Register as Company</string>
     <string name="signup_mode_developer">Register as Developer</string>
-    <string name="signup_label_company_name">COMPANY NAME</string>
-    <string name="signup_label_full_name">FULL NAME</string>
-    <string name="signup_label_username">USERNAME</string>
-    <string name="signup_label_email">EMAIL ADDRESS</string>
-    <string name="signup_label_password">PASSWORD</string>
-    <string name="signup_label_confirm_password">CONFIRM PASSWORD</string>
+    <string name="signup_label_company_name">Company name</string>
+    <string name="signup_label_full_name">Full name</string>
+    <string name="signup_label_username">Username</string>
+    <string name="signup_label_email">Email address</string>
+    <string name="signup_label_password">Password</string>
+    <string name="signup_label_confirm_password">Confirm password</string>
     <string name="signup_hint_company">Acme Inc.</string>
     <string name="signup_hint_full_name">John Doe</string>
     <string name="signup_hint_username">architect_dev</string>
@@ -97,7 +97,7 @@
     <!-- Feed -->
     <string name="feed_tab_for_you">For You</string>
     <string name="feed_tab_following">Following</string>
-    <string name="feed_search_hint">Query the collective intelligence...</string>
+    <string name="feed_search_hint">Search questions, code or tags</string>
     <string name="feed_empty_tech_title">No matching questions</string>
     <string name="feed_empty_tech_subtitle">Add technologies to your profile so we can\nshow you relevant questions.</string>
     <string name="feed_empty_following_title">Your feed is empty</string>
@@ -105,7 +105,6 @@
     <string name="feed_empty_no_questions_title">No questions yet</string>
     <string name="feed_empty_no_questions_subtitle">Questions from developers you follow\nwill appear here.</string>
     <string name="feed_ad_space">Ad space</string>
-    <string name="feed_view_discussion">VIEW DISCUSSION →</string>
     <string name="feed_pinned">Pinned</string>
     <string name="feed_edited">Edited</string>
     <string name="feed_edited_with_time">Edited · %s</string>
@@ -113,7 +112,6 @@
     <!-- Question details -->
     <string name="details_breadcrumb_questions">Questions</string>
     <string name="details_asked">Asked %s</string>
-    <string name="details_answers_count">%1$d Answers</string>
     <string name="details_pin">Pin</string>
     <string name="details_pinned">Pinned</string>
     <string name="details_edit">Edit</string>
@@ -131,8 +129,8 @@
     <string name="details_post_answer_desc">Post answer</string>
 
     <!-- Code block -->
-    <string name="code_copy">COPY</string>
-    <string name="code_copied">COPIED!</string>
+    <string name="code_copy">Copy</string>
+    <string name="code_copied">Copied</string>
     <string name="code_copied_toast">Code copied!</string>
     <string name="code_none">No code</string>
     <string name="code_copy_desc">Copy code</string>
@@ -141,15 +139,15 @@
     <string name="addedit_title_ask">Ask Question</string>
     <string name="addedit_title_edit">Edit Question</string>
     <string name="addedit_publish">Publish</string>
-    <string name="addedit_hero_line1">Architect Your</string>
-    <string name="addedit_hero_line2">Inquiry</string>
-    <string name="addedit_subtitle">Provide as much context as possible. High-quality\ntechnical questions attract high-quality architectural solutions.</string>
-    <string name="addedit_label_language">CHOOSE LANGUAGE</string>
-    <string name="addedit_label_title">PROBLEM STATEMENT</string>
-    <string name="addedit_label_body">TECHNICAL CONTEXT</string>
-    <string name="addedit_label_code">CODE IMPLEMENTATION</string>
-    <string name="addedit_label_tags">CLASSIFICATION TAGS</string>
-    <string name="addedit_format_code">FORMAT CODE</string>
+    <string name="addedit_hero_line1">Ask a clear</string>
+    <string name="addedit_hero_line2">question</string>
+    <string name="addedit_subtitle">Say what you tried and what happened.\nClear questions get better answers.</string>
+    <string name="addedit_label_language">Language</string>
+    <string name="addedit_label_title">Title</string>
+    <string name="addedit_label_body">Details</string>
+    <string name="addedit_label_code">Code</string>
+    <string name="addedit_label_tags">Tags</string>
+    <string name="addedit_format_code">Format code</string>
     <string name="addedit_add_tag">Add Tag</string>
     <string name="addedit_title_placeholder">e.g., How to implement firestore pagination...</string>
     <string name="addedit_body_placeholder">Describe what you\'re trying to achieve and what you\'ve tried so far...</string>
@@ -167,7 +165,7 @@
     <string name="report_type_answer">answer</string>
     <string name="report_type_job">job</string>
     <string name="report_type_user">user</string>
-    <string name="report_why">WHY ARE YOU REPORTING THIS?</string>
+    <string name="report_why">Why are you reporting this?</string>
     <string name="report_reason_spam">Spam</string>
     <string name="report_reason_harassment">Harassment</string>
     <string name="report_reason_inappropriate">Inappropriate</string>
@@ -190,23 +188,22 @@
     <string name="profile_following">Following</string>
     <string name="profile_followers">Followers</string>
     <string name="profile_admin_panel">Admin Panel</string>
-    <string name="profile_tab_my_questions">MY QUESTIONS</string>
-    <string name="profile_tab_their_questions">THEIR QUESTIONS</string>
-    <string name="profile_tab_my_answers">MY ANSWERS</string>
-    <string name="profile_tab_their_answers">THEIR ANSWERS</string>
-    <string name="profile_tab_applications">APPLICATIONS</string>
-    <string name="profile_stat_answers">ANSWERS</string>
-    <string name="profile_stat_questions">QUESTIONS</string>
-    <string name="profile_stat_accepted">ACCEPTED</string>
-    <string name="profile_specialized_skills">SPECIALIZED SKILLS</string>
-    <string name="profile_social_links">SOCIAL LINKS</string>
+    <string name="profile_tab_my_questions">Questions</string>
+    <string name="profile_tab_their_questions">Questions</string>
+    <string name="profile_tab_my_answers">Answers</string>
+    <string name="profile_tab_their_answers">Answers</string>
+    <string name="profile_tab_applications">Applications</string>
+    <string name="profile_stat_answers">Answers</string>
+    <string name="profile_stat_questions">Questions</string>
+    <string name="profile_stat_accepted">Accepted</string>
+    <string name="profile_specialized_skills">Skills</string>
+    <string name="profile_social_links">Links</string>
     <string name="profile_show_more">Show more</string>
     <string name="profile_show_less">Show less</string>
     <string name="profile_no_username">No username</string>
     <string name="profile_avatar_desc">Profile picture</string>
     <string name="profile_asked">Asked %s</string>
     <string name="profile_answered">Answered %s</string>
-    <string name="profile_likes_label">LIKES</string>
     <string name="profile_empty_questions_title">No questions yet</string>
     <string name="profile_empty_questions_subtitle">Your questions will appear here</string>
     <string name="profile_empty_answers_title">No answers yet</string>
@@ -220,10 +217,8 @@
     <string name="something_went_wrong">Something went wrong</string>
 
     <!-- Gamification (Phase 3) -->
-    <string name="gamif_achievement">ACHIEVEMENT</string>
-    <string name="gamif_level">Level %1$d</string>
-    <string name="gamif_points">%1$d PTS</string>
-    <string name="gamif_next_level">%1$d pts to next level</string>
+    <string name="gamif_level">Level %1$s</string>
+    <string name="gamif_points">%1$s pts</string>
     <string name="gamif_max_level">Max level reached</string>
     <string name="gamif_progress_desc">Level progress</string>
     <string name="gamif_tier_newcomer">Newcomer</string>
@@ -236,14 +231,14 @@
     <!-- Edit profile (Phase 3) -->
     <string name="editprofile_title">Edit Profile</string>
     <string name="editprofile_save">Save</string>
-    <string name="editprofile_avatar_selection">AVATAR SELECTION</string>
+    <string name="editprofile_avatar_selection">Change photo</string>
     <string name="editprofile_core_identity">Core Identity</string>
     <string name="editprofile_technical_stack">Technical Stack</string>
     <string name="editprofile_social_mesh">Social Mesh</string>
     <string name="editprofile_governance">Governance</string>
-    <string name="editprofile_full_name">FULL NAME</string>
-    <string name="editprofile_username">USERNAME</string>
-    <string name="editprofile_bio">BIO</string>
+    <string name="editprofile_full_name">Full name</string>
+    <string name="editprofile_username">Username</string>
+    <string name="editprofile_bio">Bio</string>
     <string name="editprofile_full_name_hint">Enter your full name</string>
     <string name="editprofile_username_hint">Choose a username</string>
     <string name="editprofile_bio_hint">Tell us about yourself</string>
@@ -280,7 +275,7 @@
     <string name="jobdetail_back">Back</string>
     <string name="jobdetail_description">Description</string>
     <string name="jobdetail_posted">Posted %1$s</string>
-    <string name="jobdetail_applicants_count">%1$d applicant(s)</string>
+    <string name="jobdetail_applicants_count">%1$s applicant(s)</string>
     <string name="jobdetail_status_reserved">Reserved</string>
     <string name="jobdetail_status_offered">Offered</string>
     <string name="jobdetail_apply">Apply</string>
@@ -306,8 +301,8 @@
     <string name="company_status_active">Active</string>
     <string name="company_status_pending">Pending Approval</string>
     <string name="company_status_expired">Expired</string>
-    <string name="company_tab_offered">Offered (%1$d)</string>
-    <string name="company_tab_reserved">Reserved (%1$d)</string>
+    <string name="company_tab_offered">Offered (%1$s)</string>
+    <string name="company_tab_reserved">Reserved (%1$s)</string>
     <string name="company_empty_offered">No offered jobs</string>
     <string name="company_empty_reserved">No reserved jobs</string>
     <string name="company_profile_back">Back</string>
@@ -317,17 +312,17 @@
     <string name="company_profile_stat_jobs">Jobs</string>
     <string name="company_profile_stat_applicants">Applicants</string>
     <string name="company_profile_stat_filled">Filled</string>
-    <string name="company_profile_tab_posted">Posted (%1$d)</string>
-    <string name="company_profile_tab_filled">Filled (%1$d)</string>
+    <string name="company_profile_tab_posted">Posted (%1$s)</string>
+    <string name="company_profile_tab_filled">Filled (%1$s)</string>
     <string name="company_profile_empty_posted">No open jobs</string>
     <string name="company_profile_empty_filled">No filled jobs yet</string>
     <string name="company_profile_post_job">Post New Job</string>
     <string name="company_profile_open">Open</string>
     <string name="company_profile_filled">Filled</string>
     <string name="company_job_detail_title">Job Details</string>
-    <string name="company_job_detail_applicants">Applicants (%1$d)</string>
+    <string name="company_job_detail_applicants">Applicants (%1$s)</string>
     <string name="company_job_detail_empty">No applications yet</string>
-    <string name="company_job_detail_pts">%1$d pts</string>
+    <string name="company_job_detail_pts">%1$s pts</string>
     <string name="company_job_detail_applied">Applied %1$s</string>
     <string name="company_job_detail_email">Email</string>
     <string name="company_job_detail_whatsapp">WhatsApp</string>
@@ -374,10 +369,10 @@
     <string name="action_remove">Remove</string>
 
     <!-- Admin dashboard -->
-    <string name="admin_stat_users">USERS</string>
-    <string name="admin_stat_questions">QUESTIONS</string>
-    <string name="admin_stat_answers">ANSWERS</string>
-    <string name="admin_stat_banned">BANNED</string>
+    <string name="admin_stat_users">Users</string>
+    <string name="admin_stat_questions">Questions</string>
+    <string name="admin_stat_answers">Answers</string>
+    <string name="admin_stat_banned">Banned</string>
     <string name="admin_menu_users">Users</string>
     <string name="admin_menu_questions">Questions</string>
     <string name="admin_menu_answers">Answers</string>
@@ -411,10 +406,10 @@
     <string name="admin_role_not_admin">Not Admin</string>
     <string name="admin_role_pro">Pro</string>
     <string name="admin_role_not_pro">Not Pro</string>
-    <string name="admin_badge_pro">PRO</string>
-    <string name="admin_badge_admin">ADMIN</string>
-    <string name="admin_badge_banned">BANNED</string>
-    <string name="admin_points">%1$d pts</string>
+    <string name="admin_badge_pro">Pro</string>
+    <string name="admin_badge_admin">Admin</string>
+    <string name="admin_badge_banned">Banned</string>
+    <string name="admin_points">%1$s pts</string>
 
     <!-- Manage questions -->
     <string name="admin_questions_title">Manage Questions</string>
@@ -422,11 +417,11 @@
     <string name="admin_empty_questions">No questions found</string>
     <string name="admin_hide_question_title">Hide Question</string>
     <string name="admin_hide_question_message">Are you sure you want to hide \"%1$s\"? It will no longer be visible to users.</string>
-    <string name="admin_badge_hidden">HIDDEN</string>
+    <string name="admin_badge_hidden">Hidden</string>
     <string name="admin_unknown">Unknown</string>
     <string name="admin_by_author">by %1$s</string>
-    <string name="admin_answers_count">%1$d answers</string>
-    <string name="admin_likes_count">%1$d likes</string>
+    <string name="admin_answers_count">%1$s answers</string>
+    <string name="admin_likes_count">%1$s likes</string>
 
     <!-- Manage answers -->
     <string name="admin_answers_title">Manage Answers</string>
@@ -485,7 +480,20 @@
 
     <!-- Follow list sheet -->
     <string name="profile_follow_list_search">Search people…</string>
-    <string name="profile_followers_count">%1$d Followers</string>
-    <string name="profile_following_count">%1$d Following</string>
+    <string name="profile_followers_count">%1$s Followers</string>
+    <string name="profile_following_count">%1$s Following</string>
     <string name="profile_follow_no_results">No matching people</string>
+    <string name="search_clear">Clear search</string>
+    <string name="notif_section_new">New</string>
+    <string name="notif_section_earlier">Earlier</string>
+    <string name="gamif_next_tier">%1$s pts to %2$s</string>
+    <plurals name="feed_answers">
+        <item quantity="one">%1$s answer</item>
+        <item quantity="other">%1$s answers</item>
+    </plurals>
+    <string name="onboarding_scene_question">Why does my list jump to the top?</string>
+    <string name="onboarding_scene_answer">Give every item a stable key and it keeps its place.</string>
+    <string name="onboarding_scene_review">Nice, the stable key is right. Next: move the card into its own file.</string>
+    <string name="onboarding_scene_accepted">Your answer was accepted</string>
+    <string name="onboarding_scene_upvote">Someone liked your answer</string>
 </resources>

@@ -16,10 +16,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.mohamed.devz.ui.motion.halo
+import com.mohamed.devz.ui.motion.softShadow
 import com.mohamed.devz.ui.theme.extendedColors
 
-/** Floating primary action filled with the signature gradient. */
+/** Floating primary action. */
 @Composable
 fun DevzFab(
     icon: ImageVector,
@@ -33,7 +33,7 @@ fun DevzFab(
         modifier = modifier
             .pressScale(interactionSource, pressedScale = 0.92f)
             .size(58.dp)
-            .halo(color = extended.glow, cornerRadius = 20.dp, spread = 10.dp, intensity = 0.22f)
+            .softShadow(cornerRadius = 20.dp, spread = 14.dp)
             .clip(RoundedCornerShape(20.dp))
             .background(extended.brandBrush)
             .clickable(

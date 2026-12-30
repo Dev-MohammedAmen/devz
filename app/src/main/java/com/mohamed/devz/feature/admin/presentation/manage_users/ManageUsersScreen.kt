@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -50,8 +49,8 @@ import com.mohamed.devz.R
 import com.mohamed.devz.feature.core.domain.model.Account
 import com.mohamed.devz.ui.components.DevzAvatar
 import com.mohamed.devz.ui.components.DevzChip
+import com.mohamed.devz.ui.components.DevzSearchField
 import com.mohamed.devz.ui.components.DevzSurfaceCard
-import com.mohamed.devz.ui.components.DevzTextField
 import com.mohamed.devz.ui.components.DevzTopBar
 import com.mohamed.devz.ui.components.EmptyState
 import com.mohamed.devz.ui.components.ListSkeleton
@@ -240,13 +239,11 @@ fun ManageUsersContent(
                 .padding(innerPadding)
                 .padding(horizontal = 16.dp),
         ) {
-            DevzTextField(
+            DevzSearchField(
                 value = state.searchQuery,
                 onValueChange = onSearchQueryChanged,
                 modifier = Modifier.fillMaxWidth(),
                 placeholder = stringResource(R.string.admin_search_users),
-                leadingIcon = Icons.Filled.Search,
-                singleLine = true,
             )
 
             Spacer(modifier = Modifier.height(12.dp))

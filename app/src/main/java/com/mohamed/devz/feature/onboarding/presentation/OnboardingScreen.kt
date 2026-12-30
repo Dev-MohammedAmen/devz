@@ -1,7 +1,6 @@
 package com.mohamed.devz.feature.onboarding.presentation
 
 import androidx.compose.animation.core.EaseInOut
-import androidx.compose.animation.core.EaseOutBack
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -30,7 +29,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
@@ -76,27 +74,21 @@ fun OnboardingContent(
 
     val alpha by animateFloatAsState(
         targetValue = if (visible) 1f else 0f,
-        animationSpec = tween(durationMillis = 900, easing = EaseInOut),
+        animationSpec = tween(durationMillis = 500, easing = EaseInOut),
         label = "alpha"
-    )
-    val scale by animateFloatAsState(
-        targetValue = if (visible) 1f else 0.75f,
-        animationSpec = tween(durationMillis = 900, easing = EaseOutBack),
-        label = "scale"
     )
 
     LaunchedEffect(Unit) { visible = true }
 
     BrandBackground(
         modifier = modifier,
-        accentCenter = Offset(0.75f, 0.6f),
+        accentCenter = Offset(0.5f, 0.3f),
     ) {
         HorizontalPager(
             state = pagerState,
             modifier = Modifier
                 .fillMaxSize()
                 .alpha(alpha)
-                .scale(scale)
         ) { page ->
             val pageOffset =
                 (pagerState.currentPage - page) + pagerState.currentPageOffsetFraction
@@ -108,10 +100,11 @@ fun OnboardingContent(
                         this.alpha = 1f - 0.6f * pageOffset.absoluteValue.coerceIn(0f, 1f)
                     }
             ) {
+                val isActive = page == pagerState.currentPage
                 when (page) {
-                    0 -> FirstScreen()
-                    1 -> SecondScreen()
-                    2 -> ThirdScreen()
+                    0 -> FirstScreen(isActive)
+                    1 -> SecondScreen(isActive)
+                    2 -> ThirdScreen(isActive)
                 }
             }
         }
@@ -120,8 +113,7 @@ fun OnboardingContent(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(start = 32.dp, end = 32.dp, bottom = 52.dp)
-                .alpha(alpha)
-                .scale(scale),
+                .alpha(alpha),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             DevzButton(
@@ -172,8 +164,7 @@ fun OnboardingContent(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .padding(end = 12.dp, top = 12.dp)
-                    .alpha(alpha)
-                    .scale(scale),
+                    .alpha(alpha),
             )
         }
     }

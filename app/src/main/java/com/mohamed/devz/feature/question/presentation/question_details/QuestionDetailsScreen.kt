@@ -32,8 +32,8 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -49,6 +49,7 @@ import com.mohamed.devz.feature.report.presentation.ReportSheet
 import com.mohamed.devz.feature.report.presentation.ReportTarget
 import com.mohamed.devz.ui.components.DevzLoader
 import com.mohamed.devz.ui.components.ErrorState
+import com.mohamed.devz.ui.theme.DevzMono
 import com.mohamed.devz.ui.theme.DevzTheme
 import com.mohamed.devz.ui.theme.ThemeMode
 import com.mohamed.devz.ui.theme.extendedColors
@@ -320,7 +321,7 @@ private fun CodeEditorOverlay(
                             .verticalScroll(rememberScrollState()),
                         textStyle = TextStyle(
                             color = extended.codeText,
-                            fontFamily = FontFamily.Monospace,
+                            fontFamily = DevzMono,
                             fontSize = 13.sp,
                             lineHeight = 20.sp,
                         ),
@@ -330,8 +331,9 @@ private fun CodeEditorOverlay(
                     if (text.isEmpty()) {
                         Text(
                             text = stringResource(R.string.details_code_hint),
+                            textAlign = TextAlign.Left,
                             color = MaterialTheme.colorScheme.outline,
-                            fontFamily = FontFamily.Monospace,
+                            fontFamily = DevzMono,
                             fontSize = 13.sp,
                         )
                     }

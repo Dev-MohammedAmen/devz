@@ -51,7 +51,6 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -63,7 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mohamed.devz.R
 import com.mohamed.devz.ui.components.pressScale
-import com.mohamed.devz.ui.motion.halo
+import com.mohamed.devz.ui.motion.softShadow
 import com.mohamed.devz.ui.theme.DevzMotion
 import com.mohamed.devz.ui.theme.DevzTheme
 import com.mohamed.devz.ui.theme.extendedColors
@@ -96,7 +95,7 @@ internal fun HomeBottomBar(
     modifier: Modifier = Modifier,
 ) {
     val background = MaterialTheme.colorScheme.background
-    val highlight = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
+    val highlight = MaterialTheme.colorScheme.surfaceContainerHighest
     val slot = animateFloatAsState(
         targetValue = SlotOrder.indexOf(selectedIndex).coerceAtLeast(0).toFloat(),
         animationSpec = spring(dampingRatio = 0.72f, stiffness = 380f),
@@ -113,19 +112,10 @@ internal fun HomeBottomBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(BarHeight)
-                .halo(color = MaterialTheme.extendedColors.glow, cornerRadius = 26.dp, spread = 18.dp, intensity = 0.09f)
+                .softShadow(cornerRadius = 26.dp)
                 .clip(BarShape)
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                .border(
-                    width = 1.dp,
-                    brush = Brush.verticalGradient(
-                        listOf(
-                            lerp(MaterialTheme.colorScheme.outlineVariant, Color.White, 0.22f),
-                            MaterialTheme.colorScheme.outlineVariant,
-                        )
-                    ),
-                    shape = BarShape,
-                )
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, BarShape)
                 .drawBehind {
                     val slotWidth = size.width / SLOTS
                     val centerFromStart = (slot.value + 0.5f) * slotWidth
@@ -194,7 +184,7 @@ private fun NavTab(
 ) {
     val contentColor by animateColorAsState(
         targetValue = if (isSelected) {
-            MaterialTheme.colorScheme.primary
+            MaterialTheme.colorScheme.onSurface
         } else {
             MaterialTheme.colorScheme.onSurfaceVariant
         },
@@ -249,7 +239,7 @@ private fun NavTab(
         Text(
             text = label,
             color = contentColor,
-            fontSize = 10.sp,
+            fontSize = 11.sp,
             lineHeight = 15.sp,
             fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
             maxLines = 1,
@@ -265,13 +255,13 @@ private fun UnreadBadge(count: Int) {
         modifier = Modifier
             .defaultMinSize(minWidth = 16.dp, minHeight = 16.dp)
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.error)
+            .background(MaterialTheme.colorScheme.tertiary)
             .padding(horizontal = 4.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = if (count > 9) "9+" else count.toString(),
-            color = MaterialTheme.colorScheme.onError,
+            color = MaterialTheme.colorScheme.onTertiary,
             fontSize = 10.sp,
             lineHeight = 14.sp,
             fontWeight = FontWeight.Bold,
@@ -296,7 +286,6 @@ private fun AddQuestionButton(onClick: () -> Unit) {
         modifier = Modifier
             .pressScale(interactionSource, pressedScale = 0.9f)
             .size(50.dp)
-            .halo(color = extended.glow, cornerRadius = 18.dp, spread = 7.dp, intensity = 0.2f)
             .clip(shape)
             .background(extended.brandBrush)
             .clickable(

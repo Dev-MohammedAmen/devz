@@ -10,8 +10,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -28,9 +26,9 @@ import androidx.core.os.LocaleListCompat
 import com.mohamed.devz.feature.core.data.data_source.remote.DevzFirebaseMessagingService
 import com.mohamed.devz.feature.core.domain.repository.UserPreferencesRepository
 import com.mohamed.devz.feature.settings.presentation.AppLanguage
+import com.mohamed.devz.feature.splash.presentation.LaunchPlaceholder
 import com.mohamed.devz.navigation.DevzNavHost
 import com.mohamed.devz.ui.theme.DevzTheme
-import com.mohamed.devz.ui.theme.QBg
 import com.mohamed.devz.ui.theme.ThemeMode
 import dagger.hilt.android.AndroidEntryPoint
 import jakarta.inject.Inject
@@ -58,6 +56,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            // The first frame repeats the launch screen, so swap them without an animation.
+            splashScreen.setOnExitAnimationListener { it.remove() }
+        }
         parseDeepLink(intent)
 
         if (intent?.getBooleanExtra(DevzFirebaseMessagingService.EXTRA_REQUEST_PERMISSION, false) == true) {
@@ -67,7 +69,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContent {
             // Read persisted appearance settings before the first themed frame so
-            // there is no theme flash. Until loaded we show a neutral brand surface.
+            // there is no theme flash. Until loaded we keep showing the launch screen.
             val themeModeFlow = remember {
                 userPreferencesRepository.observeThemeMode().map { ThemeMode.fromStorage(it) }
             }
@@ -85,7 +87,7 @@ class MainActivity : AppCompatActivity() {
 
             val resolvedTheme = themeMode
             if (resolvedTheme == null) {
-                Box(modifier = Modifier.fillMaxSize().background(QBg))
+                LaunchPlaceholder()
                 return@setContent
             }
 

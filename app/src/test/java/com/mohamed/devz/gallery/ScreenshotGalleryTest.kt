@@ -122,6 +122,7 @@ class ScreenshotGalleryTest {
         themeMode: ThemeMode,
         ui: @Composable () -> Unit,
         selectedTab: Int? = null,
+        settleMillis: Long = 2_000,
     ) {
         compose.mainClock.autoAdvance = false
         compose.setContent {
@@ -143,7 +144,7 @@ class ScreenshotGalleryTest {
                 }
             }
         }
-        compose.mainClock.advanceTimeBy(2_000)
+        compose.mainClock.advanceTimeBy(settleMillis)
         compose.onRoot().captureRoboImage(
             "../docs/screenshots/$name-content-${themeMode.storageKey}.png",
         )
@@ -162,8 +163,8 @@ class ScreenshotGalleryTest {
 
     // ── Onboarding flow ──────────────────────────────────────────────────────
 
-    @Test fun splashDark() = capture("splash", ThemeMode.DARK, splashUi)
-    @Test fun splashLight() = capture("splash", ThemeMode.LIGHT, splashUi)
+    @Test fun splashDark() = capture("splash", ThemeMode.DARK, splashUi, settleMillis = 1_350)
+    @Test fun splashLight() = capture("splash", ThemeMode.LIGHT, splashUi, settleMillis = 1_350)
 
     @Test fun onboardingDark() = capture("onboarding", ThemeMode.DARK, onboardingUi)
     @Test fun onboardingLight() = capture("onboarding", ThemeMode.LIGHT, onboardingUi)
@@ -775,10 +776,10 @@ private val previewQuestion = QuestionFeedUiModel(
     authorName = "Ahmed Ali",
     authorAvatarUrl = "",
     timeAgo = "2h",
-    category = "Android",
+    category = "Kotlin",
     title = "How to handle deep links in Compose Navigation?",
     preview = "I'm trying to navigate to a specific screen using a deep link but it keeps opening the Home screen.",
-    codeSnippet = null,
+    codeSnippet = "composable<Route.Details>(\n    deepLinks = listOf(navDeepLink<Route.Details>(uri)),\n) { entry -> DetailsScreen(entry.toRoute()) }",
     tags = listOf("compose", "navigation"),
     likes = 12,
     answers = 3,

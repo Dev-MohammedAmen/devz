@@ -45,8 +45,8 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.mohamed.devz.R
 import com.mohamed.devz.feature.core.domain.model.Answer
+import com.mohamed.devz.ui.components.DevzSearchField
 import com.mohamed.devz.ui.components.DevzSurfaceCard
-import com.mohamed.devz.ui.components.DevzTextField
 import com.mohamed.devz.ui.components.DevzTopBar
 import com.mohamed.devz.ui.components.EmptyState
 import com.mohamed.devz.ui.components.ListSkeleton
@@ -139,13 +139,11 @@ fun ManageAnswersContent(
                 .padding(innerPadding)
                 .padding(horizontal = 16.dp),
         ) {
-            DevzTextField(
+            DevzSearchField(
                 value = state.searchQuery,
                 onValueChange = onSearchQueryChanged,
                 modifier = Modifier.fillMaxWidth(),
                 placeholder = stringResource(R.string.admin_search_answers),
-                leadingIcon = Icons.Filled.Search,
-                singleLine = true,
             )
 
             Spacer(modifier = Modifier.height(12.dp))

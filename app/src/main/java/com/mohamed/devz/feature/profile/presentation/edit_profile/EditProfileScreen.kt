@@ -70,6 +70,7 @@ import com.mohamed.devz.feature.profile.presentation.edit_profile.components.Sec
 import com.mohamed.devz.feature.profile.presentation.edit_profile.components.SkillChip
 import com.mohamed.devz.feature.profile.presentation.edit_profile.components.SocialField
 import com.mohamed.devz.ui.components.DevzButton
+import com.mohamed.devz.ui.components.DevzSurfaceCard
 import com.mohamed.devz.ui.components.DevzTextButton
 import com.mohamed.devz.ui.theme.DevzTheme
 import com.mohamed.devz.ui.theme.ThemeMode
@@ -296,7 +297,6 @@ fun EditProfileContent(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 10.sp,
             fontWeight = FontWeight.Bold,
-            letterSpacing = 2.sp,
             style = MaterialTheme.typography.titleLarge
         )
         Spacer(modifier = Modifier.height(32.dp))
@@ -384,17 +384,10 @@ fun EditProfileContent(
         SectionHeader(title = stringResource(R.string.editprofile_technical_stack))
         Spacer(modifier = Modifier.height(16.dp))
 
-        Surface(
-            shape = RoundedCornerShape(14.dp),
-            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
-            modifier = Modifier.fillMaxWidth()
-        ) {
+        DevzSurfaceCard(modifier = Modifier.fillMaxWidth()) {
             Column(
                 modifier = Modifier
-                    .padding(start = 2.dp)
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(MaterialTheme.colorScheme.surfaceContainer)
                     .padding(14.dp)
             ) {
                 FlowRow(
@@ -518,7 +511,6 @@ private fun FieldLabel(text: String) {
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         fontSize = 11.sp,
         fontWeight = FontWeight.SemiBold,
-        letterSpacing = 1.5.sp,
         style = MaterialTheme.typography.titleLarge,
         modifier = Modifier.fillMaxWidth()
     )

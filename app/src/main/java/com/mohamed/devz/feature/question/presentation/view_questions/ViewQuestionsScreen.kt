@@ -1,5 +1,6 @@
 package com.mohamed.devz.feature.question.presentation.view_questions
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -17,15 +19,14 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.PersonSearch
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
@@ -41,11 +42,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.mohamed.devz.R
 import com.mohamed.devz.feature.core.presentation.components.DevzBrandHeader
@@ -53,9 +53,9 @@ import com.mohamed.devz.feature.question.presentation.view_questions.components.
 import com.mohamed.devz.feature.question.presentation.view_questions.util.QuestionFeedUiModel
 import com.mohamed.devz.feature.report.presentation.ReportSheet
 import com.mohamed.devz.feature.report.presentation.ReportTarget
-import com.mohamed.devz.ui.components.DevzSegmentedTabs
+import com.mohamed.devz.ui.components.DevzSearchField
 import com.mohamed.devz.ui.components.DevzSurfaceCard
-import com.mohamed.devz.ui.components.DevzTextField
+import com.mohamed.devz.ui.components.DevzTabs
 import com.mohamed.devz.ui.components.EmptyState
 import com.mohamed.devz.ui.components.ErrorState
 import com.mohamed.devz.ui.components.ShimmerBox
@@ -146,12 +146,10 @@ fun ViewQuestionsContent(
 
             Spacer(Modifier.height(MaterialTheme.spacing.md))
 
-            DevzTextField(
+            DevzSearchField(
                 value = state.searchQuery,
                 onValueChange = onSearchQueryChanged,
                 placeholder = stringResource(R.string.feed_search_hint),
-                leadingIcon = Icons.Filled.Search,
-                singleLine = true,
             )
 
             Spacer(Modifier.height(MaterialTheme.spacing.md))
@@ -160,7 +158,7 @@ fun ViewQuestionsContent(
                 stringResource(R.string.feed_tab_for_you),
                 stringResource(R.string.feed_tab_following),
             )
-            DevzSegmentedTabs(
+            DevzTabs(
                 titles = tabs,
                 selectedIndex = pagerState.currentPage,
                 onSelect = { index ->
@@ -292,6 +290,7 @@ private fun ForYouFeed(
                             icon = Icons.Filled.Lightbulb,
                             title = stringResource(R.string.feed_empty_tech_title),
                             subtitle = stringResource(R.string.feed_empty_tech_subtitle),
+                            command = "devz feed --my-stack",
                         )
                     }
                 }
@@ -301,6 +300,7 @@ private fun ForYouFeed(
                             icon = Icons.Filled.PersonSearch,
                             title = stringResource(R.string.feed_empty_following_title),
                             subtitle = stringResource(R.string.feed_empty_following_subtitle),
+                            command = "devz feed --following",
                         )
                     }
                 }
@@ -449,6 +449,7 @@ private fun FollowingFeed(
                             icon = Icons.Filled.PersonSearch,
                             title = stringResource(R.string.feed_empty_following_title),
                             subtitle = stringResource(R.string.feed_empty_following_subtitle),
+                            command = "devz feed --following",
                         )
                     }
                 }
@@ -530,85 +531,76 @@ private fun FeedEmptyState(
     icon: ImageVector,
     title: String,
     subtitle: String,
+    command: String = "devz feed",
 ) {
     Box(
         modifier = Modifier
             .fillMaxWidth(),
     ) {
-        EmptyState(icon = icon, title = title, message = subtitle)
+        EmptyState(icon = icon, title = title, message = subtitle, command = command)
+    }
+}
+
+/** Same rhythm as [QuestionCard], so nothing jumps when the questions arrive. */
+@Composable
+private fun FeedSkeleton() {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.md),
+    ) {
+        repeat(3) {
+            DevzSurfaceCard(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(MaterialTheme.spacing.lg)) {
+                    SkeletonLine(width = 0.35f, height = 12.dp)
+                    Spacer(Modifier.height(16.dp))
+                    SkeletonLine(width = 0.92f, height = 18.dp)
+                    Spacer(Modifier.height(8.dp))
+                    SkeletonLine(width = 0.55f, height = 18.dp)
+                    Spacer(Modifier.height(14.dp))
+                    SkeletonLine(width = 1f, height = 12.dp)
+                    Spacer(Modifier.height(8.dp))
+                    SkeletonLine(width = 0.7f, height = 12.dp)
+                    Spacer(Modifier.height(20.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        ShimmerBox(modifier = Modifier.size(28.dp), shape = CircleShape)
+                        Spacer(Modifier.width(MaterialTheme.spacing.sm))
+                        SkeletonLine(width = 0.4f, height = 12.dp)
+                    }
+                }
+            }
+        }
     }
 }
 
 @Composable
-private fun FeedSkeleton() {
-    Column(modifier = Modifier.fillMaxWidth()) {
-        repeat(3) {
-            DevzSurfaceCard(
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(modifier = Modifier.padding(MaterialTheme.spacing.lg)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        ShimmerBox(
-                            modifier = Modifier.size(36.dp),
-                            shape = RoundedCornerShape(50),
-                        )
-                        Spacer(Modifier.size(MaterialTheme.spacing.sm))
-                        ShimmerBox(
-                            modifier = Modifier
-                                .height(14.dp)
-                                .fillMaxWidth(0.4f),
-                            shape = RoundedCornerShape(6.dp),
-                        )
-                    }
-                    Spacer(Modifier.height(MaterialTheme.spacing.md))
-                    ShimmerBox(
-                        modifier = Modifier
-                            .height(20.dp)
-                            .fillMaxWidth(0.85f),
-                        shape = RoundedCornerShape(6.dp),
-                    )
-                    Spacer(Modifier.height(MaterialTheme.spacing.sm))
-                    ShimmerBox(
-                        modifier = Modifier
-                            .height(13.dp)
-                            .fillMaxWidth(),
-                        shape = RoundedCornerShape(6.dp),
-                    )
-                    Spacer(Modifier.height(MaterialTheme.spacing.xs))
-                    ShimmerBox(
-                        modifier = Modifier
-                            .height(13.dp)
-                            .fillMaxWidth(0.7f),
-                        shape = RoundedCornerShape(6.dp),
-                    )
-                }
-            }
-            Spacer(Modifier.height(MaterialTheme.spacing.md))
-        }
-    }
+private fun SkeletonLine(width: Float, height: Dp) {
+    ShimmerBox(
+        modifier = Modifier
+            .fillMaxWidth(width)
+            .height(height),
+        shape = RoundedCornerShape(6.dp),
+    )
 }
 
 @Composable
 private fun AdBannerItem() {
-    Surface(
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(120.dp),
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            .height(88.dp)
+            .border(
+                width = 1.dp,
+                color = MaterialTheme.colorScheme.outlineVariant,
+                shape = RoundedCornerShape(20.dp),
+            ),
+        contentAlignment = Alignment.Center,
     ) {
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = stringResource(R.string.feed_ad_space),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Medium,
-                textAlign = TextAlign.Center,
-            )
-        }
+        Text(
+            text = stringResource(R.string.feed_ad_space),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodyMedium,
+        )
     }
 }
 

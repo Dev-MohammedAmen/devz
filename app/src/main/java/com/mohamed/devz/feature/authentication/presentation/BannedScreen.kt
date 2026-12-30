@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -141,7 +140,6 @@ fun BannedScreen(
                 color = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Medium,
-                letterSpacing = 1.sp
             )
 
             Spacer(modifier = Modifier.height(6.dp))
@@ -169,7 +167,6 @@ fun BannedScreen(
                 color = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Medium,
-                letterSpacing = 1.sp
             )
 
             Spacer(modifier = Modifier.height(6.dp))

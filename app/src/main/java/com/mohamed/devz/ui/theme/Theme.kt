@@ -13,7 +13,9 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.view.WindowCompat
 
 /**
@@ -71,7 +73,10 @@ fun DevzTheme(
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = devzTypography(arabic = isArabic),
+            typography = devzTypography(
+                arabic = isArabic,
+                rtl = LocalLayoutDirection.current == LayoutDirection.Rtl,
+            ),
             shapes = DevzShapes,
             content = content,
         )

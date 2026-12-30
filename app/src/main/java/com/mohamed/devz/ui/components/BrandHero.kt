@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.mohamed.devz.ui.theme.extendedColors
 
 /**
  * The "dev" + "Z" wordmark. Wraps the Latin run in an LTR override so the word
@@ -40,7 +39,7 @@ fun DevzWordmark(
             ) { append("dev") }
             withStyle(
                 SpanStyle(
-                    brush = MaterialTheme.extendedColors.brandBrush,
+                    color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold,
                 )
             ) { append("Z") }

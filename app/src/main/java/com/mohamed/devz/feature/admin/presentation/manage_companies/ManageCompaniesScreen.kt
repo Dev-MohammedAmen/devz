@@ -17,7 +17,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Business
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -50,8 +49,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import coil3.compose.AsyncImage
 import com.mohamed.devz.R
 import com.mohamed.devz.feature.core.presentation.util.UiText
+import com.mohamed.devz.ui.components.DevzSearchField
 import com.mohamed.devz.ui.components.DevzSurfaceCard
-import com.mohamed.devz.ui.components.DevzTextField
 import com.mohamed.devz.ui.components.DevzTopBar
 import com.mohamed.devz.ui.components.EmptyState
 import com.mohamed.devz.ui.components.ListSkeleton
@@ -130,13 +129,11 @@ fun ManageCompaniesContent(
                         .padding(innerPadding)
                         .padding(horizontal = 16.dp),
                 ) {
-                    DevzTextField(
+                    DevzSearchField(
                         value = state.searchQuery,
                         onValueChange = onSearchQueryChanged,
                         modifier = Modifier.fillMaxWidth(),
                         placeholder = stringResource(R.string.admin_search_companies),
-                        leadingIcon = Icons.Filled.Search,
-                        singleLine = true,
                     )
 
                     Spacer(modifier = Modifier.height(12.dp))

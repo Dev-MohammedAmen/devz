@@ -46,6 +46,7 @@ import coil3.compose.AsyncImage
 import com.mohamed.devz.R
 import com.mohamed.devz.feature.core.presentation.util.formatTimestamp
 import com.mohamed.devz.feature.job.presentation.job_detail.components.ApplySheet
+import com.mohamed.devz.feature.job.presentation.util.jobTypeLabel
 import com.mohamed.devz.feature.report.presentation.ReportMenu
 import com.mohamed.devz.feature.report.presentation.ReportSheet
 import com.mohamed.devz.feature.report.presentation.ReportTarget
@@ -339,17 +340,6 @@ private fun JobHeader(
         }
     }
 }
-
-@Composable
-private fun jobTypeLabel(type: String): String = stringResource(
-    when (type) {
-        "full-time" -> R.string.jobtype_full_time
-        "part-time" -> R.string.jobtype_part_time
-        "remote" -> R.string.jobtype_remote
-        "contract" -> R.string.jobtype_contract
-        else -> R.string.jobtype_full_time
-    }
-)
 
 @Preview
 @Composable

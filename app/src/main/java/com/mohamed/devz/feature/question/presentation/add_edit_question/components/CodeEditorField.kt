@@ -24,11 +24,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mohamed.devz.R
+import com.mohamed.devz.ui.theme.DevzMono
 import com.mohamed.devz.ui.theme.extendedColors
 
 @Composable
@@ -49,31 +50,31 @@ fun CodeEditorField(
             .fillMaxWidth()
             .border(1.dp, extended.codeBorder, RoundedCornerShape(16.dp))
     ) {
-        Column {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .fillMaxHeight()
-                    .defaultMinSize(minHeight = (minLines * 20).dp)
-            ) {
-                val lineCount = code.lines().size.coerceAtLeast(minLines)
-                Column(
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            Column {
+                Row(
                     modifier = Modifier
-                        .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-                        .padding(horizontal = 10.dp, vertical = 16.dp),
-                    horizontalAlignment = Alignment.End
+                        .fillMaxWidth()
+                        .fillMaxHeight()
+                        .defaultMinSize(minHeight = (minLines * 20).dp)
                 ) {
-                    repeat(lineCount) { index ->
-                        Text(
-                            text = (index + 1).toString(),
-                            color = MaterialTheme.colorScheme.outline,
-                            fontSize = 11.sp,
-                            fontFamily = FontFamily.Monospace,
-                            lineHeight = 20.sp
-                        )
+                    val lineCount = code.lines().size.coerceAtLeast(minLines)
+                    Column(
+                        modifier = Modifier
+                            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+                            .padding(horizontal = 10.dp, vertical = 16.dp),
+                        horizontalAlignment = Alignment.End
+                    ) {
+                        repeat(lineCount) { index ->
+                            Text(
+                                text = (index + 1).toString(),
+                                color = MaterialTheme.colorScheme.outline,
+                                fontSize = 11.sp,
+                                fontFamily = DevzMono,
+                                lineHeight = 20.sp
+                            )
+                        }
                     }
-                }
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     TextField(
                         value = code,
                         onValueChange = onCodeChange,
@@ -85,7 +86,7 @@ fun CodeEditorField(
                         textStyle = TextStyle(
                             color = extended.codeText,
                             fontSize = 12.sp,
-                            fontFamily = FontFamily.Monospace,
+                            fontFamily = DevzMono,
                             lineHeight = 20.sp
                         ),
                         colors = TextFieldDefaults.colors(
@@ -98,9 +99,10 @@ fun CodeEditorField(
                         placeholder = {
                             Text(
                                 text = resolvedPlaceholder,
+                                    textAlign = TextAlign.Left,
                                 color = MaterialTheme.colorScheme.outline,
                                 fontSize = 12.sp,
-                                fontFamily = FontFamily.Monospace,
+                                fontFamily = DevzMono,
                                 lineHeight = 20.sp
                             )
                         }

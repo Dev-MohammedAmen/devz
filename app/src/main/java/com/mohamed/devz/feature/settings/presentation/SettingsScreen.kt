@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.mohamed.devz.R
+import com.mohamed.devz.feature.settings.presentation.components.ThemePicker
 import com.mohamed.devz.ui.components.DevzSurfaceCard
 import com.mohamed.devz.ui.components.DevzTopBar
 import com.mohamed.devz.ui.components.IconTile
@@ -115,27 +116,7 @@ fun SettingsContent(
                 title = stringResource(R.string.settings_theme),
                 icon = Icons.Outlined.Palette,
             ) {
-                SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                    val modes = listOf(ThemeMode.SYSTEM, ThemeMode.LIGHT, ThemeMode.DARK)
-                    modes.forEachIndexed { index, mode ->
-                        SegmentedButton(
-                            selected = themeMode == mode,
-                            onClick = { onSelectThemeMode(mode) },
-                            shape = SegmentedButtonDefaults.itemShape(index, modes.size),
-                        ) {
-                            Text(
-                                when (mode) {
-                                    ThemeMode.SYSTEM -> stringResource(R.string.theme_system)
-                                    ThemeMode.LIGHT -> stringResource(R.string.theme_light)
-                                    ThemeMode.DARK -> stringResource(R.string.theme_dark)
-                                },
-                                fontSize = 13.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    }
-                }
+                ThemePicker(selected = themeMode, onSelect = onSelectThemeMode)
             }
 
             SettingGroup(
@@ -149,6 +130,7 @@ fun SettingsContent(
                             selected = language == item,
                             onClick = { onSelectLanguage(item) },
                             shape = SegmentedButtonDefaults.itemShape(index, languages.size),
+                            border = SegmentedButtonDefaults.borderStroke(MaterialTheme.colorScheme.outlineVariant),
                         ) {
                             Text(
                                 when (item) {

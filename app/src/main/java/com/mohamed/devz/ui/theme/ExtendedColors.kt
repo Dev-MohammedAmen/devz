@@ -22,28 +22,28 @@ data class SyntaxPalette(
     val plain: Color,
 )
 
-/** Dark code palette — the original devZ syntax colours. */
+/** Dark code palette: warm keywords, cool calls, nothing saturated. */
 internal val DarkSyntaxPalette = SyntaxPalette(
-    keyword = Color(0xFFFFB87B),
-    string = Color(0xFFA1EFFF),
-    comment = Color(0xFF869396),
-    function = Color(0xFF44D8F1),
-    number = Color(0xFFF19640),
-    annotation = Color(0xFFFFD700),
-    type = Color(0xFF82AAFF),
-    plain = Color(0xFFE5E2E1),
+    keyword = Color(0xFFDDB384),
+    string = Color(0xFF9CC9A4),
+    comment = Color(0xFF7F8B95),
+    function = Color(0xFF7FC6D6),
+    number = Color(0xFFE2C08F),
+    annotation = Color(0xFFC5B5E3),
+    type = Color(0xFFA9BCE8),
+    plain = Color(0xFFDDE3E8),
 )
 
-/** Light code palette — darker tokens that keep AA contrast on a near-white surface. */
+/** Light code palette — the same roles, dark enough for AA on a near-white surface. */
 internal val LightSyntaxPalette = SyntaxPalette(
-    keyword = Color(0xFF9A4E00),
-    string = Color(0xFF0F7B6C),
-    comment = Color(0xFF6E7781),
-    function = Color(0xFF0A6E8A),
-    number = Color(0xFF9A5B00),
-    annotation = Color(0xFF8A6D00),
-    type = Color(0xFF0550AE),
-    plain = Color(0xFF1F2328),
+    keyword = Color(0xFF8A5C24),
+    string = Color(0xFF2C7A50),
+    comment = Color(0xFF5F6B75),
+    function = Color(0xFF17677D),
+    number = Color(0xFF8A5C24),
+    annotation = Color(0xFF6B4FA0),
+    type = Color(0xFF3D55A8),
+    plain = Color(0xFF1B2227),
 )
 
 /**
@@ -69,57 +69,53 @@ data class ExtendedColors(
     val pro: Color,
     val proContainer: Color,
     val codeSyntax: SyntaxPalette,
-    /** Stops of the signature gradient; [onBrand] keeps AA contrast on all of them. */
+    /** Barely-there gradient of primary actions; [onBrand] keeps AA contrast on every stop. */
     val brandGradient: List<Color>,
     val onBrand: Color,
-    /** Second hue of ambient glows, paired with the primary colour. */
-    val glow: Color,
 ) {
-    val brandBrush: Brush get() = Brush.linearGradient(brandGradient)
+    val brandBrush: Brush get() = Brush.verticalGradient(brandGradient)
 }
 
 internal val DarkExtendedColors = ExtendedColors(
-    success = Color(0xFF6BD98A),
-    onSuccess = Color(0xFF00391A),
-    successContainer = Color(0xFF00522A),
-    onSuccessContainer = Color(0xFFB7F5C4),
-    warning = Color(0xFFFFC107),
-    onWarning = Color(0xFF3E2E00),
-    warningContainer = Color(0xFF5C4500),
-    onWarningContainer = Color(0xFFFFDF9E),
-    info = Color(0xFF44D8F1),
-    onInfo = Color(0xFF00363E),
-    codeBackground = Color(0xFF060A0E),
-    codeBorder = Color(0xFF22313D),
-    codeText = Color(0xFFE6EDF3),
-    pro = Color(0xFFFFD700),
-    proContainer = Color(0xFF3D3200),
+    success = Color(0xFF86C5A0),
+    onSuccess = Color(0xFF0C2F1C),
+    successContainer = Color(0xFF1F4531),
+    onSuccessContainer = Color(0xFFCDEBD8),
+    warning = Color(0xFFDDB384),
+    onWarning = Color(0xFF3A2609),
+    warningContainer = Color(0xFF4A3518),
+    onWarningContainer = Color(0xFFF6DFC3),
+    info = Color(0xFF7FC6D6),
+    onInfo = Color(0xFF06212A),
+    codeBackground = Color(0xFF0A0E12),
+    codeBorder = Color(0xFF252D35),
+    codeText = Color(0xFFDDE3E8),
+    pro = Color(0xFFDDB384),
+    proContainer = Color(0xFF3B2C17),
     codeSyntax = DarkSyntaxPalette,
-    brandGradient = listOf(Color(0xFF7EEBFA), Color(0xFF38D3F2), Color(0xFF3D9BFA)),
-    onBrand = Color(0xFF00212B),
-    glow = Color(0xFF2E7CF6),
+    brandGradient = listOf(Color(0xFF8ACDDC), Color(0xFF7FC6D6), Color(0xFF74BDCE)),
+    onBrand = Color(0xFF06212A),
 )
 
 internal val LightExtendedColors = ExtendedColors(
-    success = Color(0xFF1E7A3C),
+    success = Color(0xFF2C7A50),
     onSuccess = Color(0xFFFFFFFF),
-    successContainer = Color(0xFFB7F5C4),
-    onSuccessContainer = Color(0xFF00210E),
-    warning = Color(0xFF8A6100),
+    successContainer = Color(0xFFD3EBDD),
+    onSuccessContainer = Color(0xFF0B2A19),
+    warning = Color(0xFF8A5C24),
     onWarning = Color(0xFFFFFFFF),
-    warningContainer = Color(0xFFFFDF9E),
-    onWarningContainer = Color(0xFF2A1F00),
-    info = Color(0xFF00687A),
+    warningContainer = Color(0xFFF6E3CC),
+    onWarningContainer = Color(0xFF2E1B04),
+    info = Color(0xFF17677D),
     onInfo = Color(0xFFFFFFFF),
-    codeBackground = Color(0xFFF6F8FA),
-    codeBorder = Color(0xFFD0D7DE),
-    codeText = Color(0xFF1F2328),
-    pro = Color(0xFF9A7B00),
-    proContainer = Color(0xFFFFF3C4),
+    codeBackground = Color(0xFFF7F9FA),
+    codeBorder = Color(0xFFE0E5E9),
+    codeText = Color(0xFF1B2227),
+    pro = Color(0xFF8A5C24),
+    proContainer = Color(0xFFF6E3CC),
     codeSyntax = LightSyntaxPalette,
-    brandGradient = listOf(Color(0xFF007C91), Color(0xFF00687A), Color(0xFF0B5CAD)),
+    brandGradient = listOf(Color(0xFF1B6F86), Color(0xFF17677D), Color(0xFF145E72)),
     onBrand = Color(0xFFFFFFFF),
-    glow = Color(0xFF4C9BFF),
 )
 
 val LocalExtendedColors = staticCompositionLocalOf { DarkExtendedColors }

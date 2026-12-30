@@ -29,11 +29,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.mohamed.devz.ui.motion.halo
-import com.mohamed.devz.ui.motion.sheen
 import com.mohamed.devz.ui.theme.DevzMotion
 import com.mohamed.devz.ui.theme.extendedColors
 import com.mohamed.devz.ui.theme.spacing
@@ -41,7 +41,7 @@ import com.mohamed.devz.ui.theme.spacing
 private val DevzButtonShape: Shape = RoundedCornerShape(16.dp)
 
 /**
- * Primary CTA filled with the signature gradient. Full width by default; pass
+ * Primary CTA, the only filled button on a screen. Full width by default; pass
  * [fillWidth] = false for compact actions such as a toolbar button.
  */
 @Composable
@@ -68,9 +68,7 @@ fun DevzButton(
             .then(
                 if (isFilled) {
                     Modifier
-                        .halo(color = extended.glow, cornerRadius = 16.dp, spread = 10.dp)
                         .clip(DevzButtonShape)
-                        .sheen()
                         .background(extended.brandBrush)
                 } else {
                     Modifier
@@ -106,9 +104,11 @@ fun DevzButton(
                     leadingIcon?.invoke()
                     Text(
                         text = label,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         fontWeight = FontWeight.Bold,
                         fontSize = if (height < 48.dp) 14.sp else 16.sp,
-                        maxLines = 1,
                         style = MaterialTheme.typography.bodyLarge,
                     )
                 }

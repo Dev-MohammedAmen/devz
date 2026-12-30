@@ -59,6 +59,9 @@ data class LogoPose(
     companion object {
         val Rest = LogoPose()
 
+        /** The terminal prompt `>_`, as shown by the system while the app starts. */
+        val Prompt = LogoPose(morph = 0f)
+
         /** The full story over [progress] 0..1: draw the prompt, blink, become a Z. */
         fun intro(progress: Float): LogoPose = LogoPose(
             trimEnd = progress.phase(0f, 0.34f, DevzMotion.Standard),
@@ -77,6 +80,9 @@ data class LogoPose(
             morph = progress.phase(0.22f, 0.58f, DevzMotion.Standard),
             cursor = if (progress in 0.30f..0.52f || progress in 0.62f..0.84f) 1f else 0.15f,
         )
+
+        /** [loading], shifted to start on the complete letter: picks up where [intro] ends. */
+        fun loadingAfterIntro(progress: Float): LogoPose = loading((progress + LETTER_COMPLETE) % 1f)
     }
 }
 
@@ -84,12 +90,15 @@ data class LogoPose(
 private const val PROMPT_READY = 0.56f
 private const val INTRO_MILLIS = 1_250
 
+/** Point of [LogoPose.loading] at which the whole letter is on screen. */
+private const val LETTER_COMPLETE = 0.60f
+
 /** Maps the [start]..[end] slice of a 0..1 progress onto its own eased 0..1 range. */
 internal fun Float.phase(start: Float, end: Float, easing: Easing = LinearEasing): Float =
     easing.transform(((this - start) / (end - start)).coerceIn(0f, 1f))
 
 /**
- * The devZ app mark: gradient glyph on an ink tile. Drawn as vectors, so it stays
+ * The devZ app mark: glacier glyph and amber cursor on an ink tile. Drawn as vectors, so it stays
  * sharp at any size. The tile is dark in both themes, like the launcher icon.
  *
  * [pose] is read while drawing, so animating it never recomposes.
@@ -163,34 +172,20 @@ private val LetterPoints = listOf(Offset(29f, 31f), Offset(69f, 31f), Offset(31f
 private const val CURSOR_Y = 69f
 private const val STROKE = 12f
 
-/**
- * Stroke widths, relative to the glyph, that stack up under it: a glow without a blur
- * pass. Many faint layers keep the falloff smooth at splash size.
- */
-private val GlowWidths = List(10) { 1.15f + 0.19f * it }
-private const val GLOW_ALPHA = 0.032f
 
 private fun DrawScope.drawTile() {
     val side = size.minDimension
     val radius = CornerRadius(side * 0.27f)
     drawRoundRect(
-        brush = Brush.radialGradient(
-            colors = listOf(DevzBrand.TileLight, DevzBrand.TileDark),
-            center = Offset(side * 0.28f, side * 0.15f),
-            radius = side * 0.97f,
-        ),
+        brush = Brush.verticalGradient(listOf(DevzBrand.TileLight, DevzBrand.TileDark)),
         cornerRadius = radius,
     )
     val hairline = (side * 0.014f).coerceAtLeast(1f)
     drawRoundRect(
-        brush = Brush.linearGradient(
-            colors = DevzBrand.Gradient,
-            end = Offset(side, side),
-        ),
+        color = DevzBrand.TileEdge,
         topLeft = Offset(hairline / 2, hairline / 2),
         size = Size(side - hairline, side - hairline),
         cornerRadius = radius,
-        alpha = 0.5f,
         style = Stroke(hairline),
     )
 }
@@ -212,18 +207,12 @@ private fun DrawScope.drawMark(pose: LogoPose) {
 
     if (pose.trimEnd > pose.trimStart) {
         val path = trimmedPath(a, b, c, pose.trimStart, pose.trimEnd)
-        GlowWidths.forEach { width ->
-            drawPath(path, brush, GLOW_ALPHA, Stroke(stroke * width, cap = StrokeCap.Round, join = StrokeJoin.Round))
-        }
         drawPath(path, brush, style = Stroke(stroke, cap = StrokeCap.Round, join = StrokeJoin.Round))
     }
 
     if (pose.cursor > 0f) {
         val start = Offset(lerp(58f, 53f, pose.morph), CURSOR_Y) * unit
         val end = Offset(lerp(73f, 71f, pose.morph), CURSOR_Y) * unit
-        GlowWidths.take(6).forEach { width ->
-            drawLine(DevzBrand.Cyan, start, end, stroke * width, StrokeCap.Round, alpha = GLOW_ALPHA * pose.cursor)
-        }
         drawLine(DevzBrand.Cursor, start, end, stroke, StrokeCap.Round, alpha = pose.cursor)
     }
 }

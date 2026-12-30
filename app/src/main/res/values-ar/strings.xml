@@ -21,14 +21,14 @@
     <string name="nav_add">إضافة</string>
     <string name="nav_notifications">الإشعارات</string>
     <string name="nav_jobs">الوظائف</string>
-    <string name="nav_profile">الملف الشخصي</string>
+    <string name="nav_profile">حسابي</string>
 
     <!-- Components -->
     <string name="pro_badge">برو</string>
 
     <!-- Splash -->
     <string name="splash_logo_desc">شعار DevZ</string>
-    <string name="splash_tagline">نبني الحلول</string>
+    <string name="splash_tagline">اسأل. أجب. تطوّر.</string>
     <string name="splash_version">v1.0.0</string>
 
     <!-- Onboarding -->
@@ -47,7 +47,7 @@
 
     <!-- Login -->
     <string name="login_title">مرحباً بعودتك</string>
-    <string name="login_subtitle">ادخل إلى قاعدة معرفتك التقنية\nوانضم إلى مجتمع المطوّرين.</string>
+    <string name="login_subtitle">سجّل الدخول لتسأل وتجيب وتتطوّر.</string>
     <string name="login_username_label">اسم المستخدم</string>
     <string name="login_username_hint">architect_dev</string>
     <string name="login_password_label">كلمة المرور</string>
@@ -58,7 +58,7 @@
 
     <!-- Sign up -->
     <string name="signup_title">انضم إلى المجتمع</string>
-    <string name="signup_subtitle">أنشئ حسابك لتبدأ\nببناء الحلول.</string>
+    <string name="signup_subtitle">أنشئ حسابك وابدأ بالسؤال.</string>
     <string name="signup_mode_company">التسجيل كشركة</string>
     <string name="signup_mode_developer">التسجيل كمطوّر</string>
     <string name="signup_label_company_name">اسم الشركة</string>
@@ -97,7 +97,7 @@
     <!-- Feed -->
     <string name="feed_tab_for_you">لك</string>
     <string name="feed_tab_following">المتابعة</string>
-    <string name="feed_search_hint">ابحث في الذكاء الجماعي...</string>
+    <string name="feed_search_hint">ابحث في الأسئلة والكود والوسوم</string>
     <string name="feed_empty_tech_title">لا توجد أسئلة مطابقة</string>
     <string name="feed_empty_tech_subtitle">أضف تقنيات إلى ملفك الشخصي لنعرض\nلك أسئلة ذات صلة.</string>
     <string name="feed_empty_following_title">صفحتك فارغة</string>
@@ -105,7 +105,6 @@
     <string name="feed_empty_no_questions_title">لا توجد أسئلة بعد</string>
     <string name="feed_empty_no_questions_subtitle">ستظهر هنا أسئلة المطوّرين\nالذين تتابعهم.</string>
     <string name="feed_ad_space">مساحة إعلانية</string>
-    <string name="feed_view_discussion">عرض النقاش ←</string>
     <string name="feed_pinned">مثبّت</string>
     <string name="feed_edited">تم التعديل</string>
     <string name="feed_edited_with_time">تم التعديل · %s</string>
@@ -113,7 +112,6 @@
     <!-- Question details -->
     <string name="details_breadcrumb_questions">الأسئلة</string>
     <string name="details_asked">سُئل %s</string>
-    <string name="details_answers_count">%1$d إجابات</string>
     <string name="details_pin">تثبيت</string>
     <string name="details_pinned">مثبّت</string>
     <string name="details_edit">تعديل</string>
@@ -141,14 +139,14 @@
     <string name="addedit_title_ask">اطرح سؤالاً</string>
     <string name="addedit_title_edit">تعديل السؤال</string>
     <string name="addedit_publish">نشر</string>
-    <string name="addedit_hero_line1">صمّم</string>
-    <string name="addedit_hero_line2">استفسارك</string>
-    <string name="addedit_subtitle">قدّم أكبر قدر من السياق. الأسئلة التقنية\nعالية الجودة تجذب حلولاً معمارية عالية الجودة.</string>
-    <string name="addedit_label_language">اختر اللغة</string>
-    <string name="addedit_label_title">نص المشكلة</string>
-    <string name="addedit_label_body">السياق التقني</string>
-    <string name="addedit_label_code">تنفيذ الكود</string>
-    <string name="addedit_label_tags">وسوم التصنيف</string>
+    <string name="addedit_hero_line1">اكتب سؤالًا</string>
+    <string name="addedit_hero_line2">واضحًا</string>
+    <string name="addedit_subtitle">اذكر ما جرّبته وما الذي حدث.\nالسؤال الواضح يجلب إجابات أفضل.</string>
+    <string name="addedit_label_language">اللغة</string>
+    <string name="addedit_label_title">العنوان</string>
+    <string name="addedit_label_body">التفاصيل</string>
+    <string name="addedit_label_code">الكود</string>
+    <string name="addedit_label_tags">الوسوم</string>
     <string name="addedit_format_code">تنسيق الكود</string>
     <string name="addedit_add_tag">إضافة وسم</string>
     <string name="addedit_title_placeholder">مثال: كيف أنفّذ ترقيم الصفحات في Firestore...</string>
@@ -206,7 +204,6 @@
     <string name="profile_avatar_desc">صورة الملف الشخصي</string>
     <string name="profile_asked">سُئل %s</string>
     <string name="profile_answered">أُجيب %s</string>
-    <string name="profile_likes_label">إعجابات</string>
     <string name="profile_empty_questions_title">لا توجد أسئلة بعد</string>
     <string name="profile_empty_questions_subtitle">ستظهر أسئلتك هنا</string>
     <string name="profile_empty_answers_title">لا توجد إجابات بعد</string>
@@ -220,10 +217,8 @@
     <string name="something_went_wrong">حدث خطأ ما</string>
 
     <!-- Gamification (Phase 3) -->
-    <string name="gamif_achievement">الإنجاز</string>
-    <string name="gamif_level">المستوى %1$d</string>
-    <string name="gamif_points">%1$d نقطة</string>
-    <string name="gamif_next_level">%1$d نقطة للمستوى التالي</string>
+    <string name="gamif_level">المستوى %1$s</string>
+    <string name="gamif_points">%1$s نقطة</string>
     <string name="gamif_max_level">وصلت إلى أعلى مستوى</string>
     <string name="gamif_progress_desc">تقدم المستوى</string>
     <string name="gamif_tier_newcomer">مبتدئ</string>
@@ -280,7 +275,7 @@
     <string name="jobdetail_back">رجوع</string>
     <string name="jobdetail_description">الوصف</string>
     <string name="jobdetail_posted">نُشر %1$s</string>
-    <string name="jobdetail_applicants_count">%1$d متقدم</string>
+    <string name="jobdetail_applicants_count">%1$s متقدم</string>
     <string name="jobdetail_status_reserved">محجوز</string>
     <string name="jobdetail_status_offered">معروض</string>
     <string name="jobdetail_apply">تقديم</string>
@@ -306,8 +301,8 @@
     <string name="company_status_active">نشط</string>
     <string name="company_status_pending">بانتظار الموافقة</string>
     <string name="company_status_expired">منتهي</string>
-    <string name="company_tab_offered">معروض (%1$d)</string>
-    <string name="company_tab_reserved">محجوز (%1$d)</string>
+    <string name="company_tab_offered">معروض (%1$s)</string>
+    <string name="company_tab_reserved">محجوز (%1$s)</string>
     <string name="company_empty_offered">لا توجد وظائف معروضة</string>
     <string name="company_empty_reserved">لا توجد وظائف محجوزة</string>
     <string name="company_profile_back">رجوع</string>
@@ -317,17 +312,17 @@
     <string name="company_profile_stat_jobs">وظائف</string>
     <string name="company_profile_stat_applicants">المتقدمون</string>
     <string name="company_profile_stat_filled">مكتملة</string>
-    <string name="company_profile_tab_posted">منشورة (%1$d)</string>
-    <string name="company_profile_tab_filled">مكتملة (%1$d)</string>
+    <string name="company_profile_tab_posted">منشورة (%1$s)</string>
+    <string name="company_profile_tab_filled">مكتملة (%1$s)</string>
     <string name="company_profile_empty_posted">لا توجد وظائف مفتوحة</string>
     <string name="company_profile_empty_filled">لا توجد وظائف مكتملة بعد</string>
     <string name="company_profile_post_job">نشر وظيفة</string>
     <string name="company_profile_open">مفتوحة</string>
     <string name="company_profile_filled">مكتملة</string>
     <string name="company_job_detail_title">تفاصيل الوظيفة</string>
-    <string name="company_job_detail_applicants">المتقدمون (%1$d)</string>
+    <string name="company_job_detail_applicants">المتقدمون (%1$s)</string>
     <string name="company_job_detail_empty">لا توجد طلبات بعد</string>
-    <string name="company_job_detail_pts">%1$d نقطة</string>
+    <string name="company_job_detail_pts">%1$s نقطة</string>
     <string name="company_job_detail_applied">تقدّم %1$s</string>
     <string name="company_job_detail_email">البريد</string>
     <string name="company_job_detail_whatsapp">واتساب</string>
@@ -414,7 +409,7 @@
     <string name="admin_badge_pro">برو</string>
     <string name="admin_badge_admin">مشرف</string>
     <string name="admin_badge_banned">محظور</string>
-    <string name="admin_points">%1$d نقطة</string>
+    <string name="admin_points">%1$s نقطة</string>
 
     <!-- Manage questions -->
     <string name="admin_questions_title">إدارة الأسئلة</string>
@@ -425,8 +420,8 @@
     <string name="admin_badge_hidden">مخفي</string>
     <string name="admin_unknown">غير معروف</string>
     <string name="admin_by_author">بواسطة %1$s</string>
-    <string name="admin_answers_count">%1$d إجابة</string>
-    <string name="admin_likes_count">%1$d إعجاب</string>
+    <string name="admin_answers_count">%1$s إجابة</string>
+    <string name="admin_likes_count">%1$s إعجاب</string>
 
     <!-- Manage answers -->
     <string name="admin_answers_title">إدارة الإجابات</string>
@@ -485,7 +480,24 @@
 
     <!-- Follow list sheet -->
     <string name="profile_follow_list_search">ابحث عن أشخاص…</string>
-    <string name="profile_followers_count">%1$d من المتابِعين</string>
-    <string name="profile_following_count">%1$d يتابعهم</string>
+    <string name="profile_followers_count">%1$s من المتابِعين</string>
+    <string name="profile_following_count">%1$s يتابعهم</string>
     <string name="profile_follow_no_results">لا يوجد أشخاص مطابقون</string>
+    <string name="search_clear">مسح البحث</string>
+    <string name="notif_section_new">جديدة</string>
+    <string name="notif_section_earlier">سابقة</string>
+    <string name="gamif_next_tier">%1$s نقطة للوصول إلى %2$s</string>
+    <plurals name="feed_answers">
+        <item quantity="zero">لا إجابات</item>
+        <item quantity="one">إجابة واحدة</item>
+        <item quantity="two">إجابتان</item>
+        <item quantity="few">%1$s إجابات</item>
+        <item quantity="many">%1$s إجابة</item>
+        <item quantity="other">%1$s إجابة</item>
+    </plurals>
+    <string name="onboarding_scene_question">لماذا تقفز القائمة إلى الأعلى؟</string>
+    <string name="onboarding_scene_answer">أعطِ كل عنصر مفتاحًا ثابتًا وسيبقى في مكانه.</string>
+    <string name="onboarding_scene_review">ممتاز، المفتاح الثابت صحيح. الخطوة التالية: انقل البطاقة إلى ملف مستقل.</string>
+    <string name="onboarding_scene_accepted">تم قبول إجابتك</string>
+    <string name="onboarding_scene_upvote">أعجبت إجابتك أحدهم</string>
 </resources>

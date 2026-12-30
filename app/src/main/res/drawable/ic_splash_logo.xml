@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LogoPose.Prompt of DevzLogo.kt on the 288dp canvas of the system launch screen. The
+     opening scene in SplashScreen.kt continues from exactly this picture. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <path android:pathData="M114.56,80h58.88a34.56,34.56 0 0 1 34.56,34.56v58.88a34.56,34.56 0 0 1 -34.56,34.56h-58.88a34.56,34.56 0 0 1 -34.56,-34.56v-58.88a34.56,34.56 0 0 1 34.56,-34.56z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="144"
+                android:startY="80"
+                android:endX="144"
+                android:endY="208"
+                android:startColor="#FF1E2830"
+                android:endColor="#FF10161B" />
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M114.56,80.9h58.88a33.66,33.66 0 0 1 33.66,33.66v58.88a33.66,33.66 0 0 1 -33.66,33.66h-58.88a33.66,33.66 0 0 1 -33.66,-33.66v-58.88a33.66,33.66 0 0 1 33.66,-33.66z"
+        android:strokeWidth="1.8"
+        android:strokeColor="#FF33404A" />
+    <path
+        android:pathData="M118.4,119.68 L150.4,144 L118.4,168.32"
+        android:strokeWidth="15.36"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="113.3"
+                android:startY="113.3"
+                android:endX="172.2"
+                android:endY="174.7">
+                <item android:offset="0" android:color="#FFC9ECF2" />
+                <item android:offset="0.5" android:color="#FF7FC6D6" />
+                <item android:offset="1" android:color="#FF4F93A8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:name="cursor"
+        android:pathData="M154.24,168.32 L173.44,168.32"
+        android:strokeWidth="15.36"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFE3B989" />
+</vector>

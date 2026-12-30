@@ -28,11 +28,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mohamed.devz.R
+import com.mohamed.devz.ui.theme.DevzMono
 import com.mohamed.devz.ui.theme.DevzMotion
 
 @Composable
@@ -67,7 +67,7 @@ fun AnswerInputBar(
                         color = MaterialTheme.colorScheme.primary,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
-                        fontFamily = FontFamily.Monospace,
+                        fontFamily = DevzMono,
                     )
                     Text(
                         text = stringResource(R.string.details_code_attached),
@@ -94,7 +94,7 @@ fun AnswerInputBar(
                     },
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
-                    fontFamily = FontFamily.Monospace,
+                    fontFamily = DevzMono,
                 )
             }
 

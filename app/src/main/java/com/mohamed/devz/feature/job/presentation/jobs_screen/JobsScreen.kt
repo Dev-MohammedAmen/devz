@@ -92,6 +92,7 @@ fun JobsScreen(
                     icon = Icons.Filled.WorkOff,
                     title = stringResource(R.string.jobs_empty_title),
                     message = stringResource(R.string.jobs_empty_message),
+                    command = "devz jobs --open",
                 )
             }
 

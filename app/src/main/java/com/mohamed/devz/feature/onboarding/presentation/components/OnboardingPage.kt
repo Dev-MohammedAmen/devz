@@ -1,7 +1,6 @@
 package com.mohamed.devz.feature.onboarding.presentation.components
 
-import androidx.annotation.DrawableRes
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -14,8 +13,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -23,7 +20,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.mohamed.devz.ui.motion.floating
 
 /**
  * Shared onboarding page: illustration + two-tone title (neutral intro +
@@ -31,29 +27,25 @@ import com.mohamed.devz.ui.motion.floating
  */
 @Composable
 fun OnboardingPage(
-    @DrawableRes imageRes: Int,
     titleIntro: String,
     titleAccent: String,
     body: String,
     modifier: Modifier = Modifier,
+    scene: @Composable () -> Unit,
 ) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 32.dp),
+            .padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Spacer(modifier = Modifier.fillMaxHeight(0.06f))
-
-        Image(
-            painter = painterResource(id = imageRes),
-            contentDescription = null,
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .fillMaxHeight(0.5f)
-                .floating(),
-            contentScale = ContentScale.Fit,
-        )
+                .fillMaxHeight(0.56f)
+                .padding(top = 56.dp),
+            contentAlignment = Alignment.Center,
+        ) { scene() }
 
         Spacer(modifier = Modifier.height(40.dp))
 

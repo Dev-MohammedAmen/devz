@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.mohamed.devz.R
+import com.mohamed.devz.feature.job.presentation.util.jobTypeLabel
 import com.mohamed.devz.feature.job.presentation.util.onLostFocus
 import com.mohamed.devz.ui.components.DevzButton
 import com.mohamed.devz.ui.components.DevzTextField
@@ -198,17 +199,6 @@ fun PostJobContent(
         }
     }
 }
-
-@Composable
-private fun jobTypeLabel(type: String): String = stringResource(
-    when (type) {
-        "full-time" -> R.string.jobtype_full_time
-        "part-time" -> R.string.jobtype_part_time
-        "remote" -> R.string.jobtype_remote
-        "contract" -> R.string.jobtype_contract
-        else -> R.string.jobtype_full_time
-    }
-)
 
 @Composable
 private fun dropdownColors() = OutlinedTextFieldDefaults.colors(

@@ -18,9 +18,9 @@
                 android:startY="36.7"
                 android:endX="69.8"
                 android:endY="71.3">
-                <item android:offset="0" android:color="#FF8EF3FF" />
-                <item android:offset="0.5" android:color="#FF2FD0F0" />
-                <item android:offset="1" android:color="#FF2E7CF6" />
+                <item android:offset="0" android:color="#FFC9ECF2" />
+                <item android:offset="0.5" android:color="#FF7FC6D6" />
+                <item android:offset="1" android:color="#FF4F93A8" />
             </gradient>
         </aapt:attr>
     </path>
@@ -28,5 +28,5 @@
         android:pathData="M56.2,67.7 L69.1,67.7"
         android:strokeWidth="8.6"
         android:strokeLineCap="round"
-        android:strokeColor="#FFF0FDFF" />
+        android:strokeColor="#FFE3B989" />
 </vector>

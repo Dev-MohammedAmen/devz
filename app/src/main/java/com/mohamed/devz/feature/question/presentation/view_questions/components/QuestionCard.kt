@@ -3,6 +3,7 @@ package com.mohamed.devz.feature.question.presentation.view_questions.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -10,46 +11,50 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
-import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.ThumbUp
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.PushPin
-import androidx.compose.material3.Icon
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mohamed.devz.R
 import com.mohamed.devz.feature.core.presentation.components.ProBadge
+import com.mohamed.devz.feature.question.presentation.components.CodeLines
+import com.mohamed.devz.feature.question.presentation.components.LanguageLabel
 import com.mohamed.devz.feature.question.presentation.question_details.components.TagChip
+import com.mohamed.devz.feature.question.presentation.util.syntaxLanguageOf
 import com.mohamed.devz.feature.question.presentation.view_questions.util.QuestionFeedUiModel
 import com.mohamed.devz.feature.report.presentation.ReportMenu
 import com.mohamed.devz.ui.components.DevzAvatar
 import com.mohamed.devz.ui.components.DevzSurfaceCard
+import com.mohamed.devz.ui.components.IconLabel
 import com.mohamed.devz.ui.theme.DevzTheme
 import com.mohamed.devz.ui.theme.ThemeMode
 import com.mohamed.devz.ui.theme.extendedColors
 import com.mohamed.devz.ui.theme.spacing
 
+/**
+ * A question in the feed. Reads top to bottom like an issue: what language, the
+ * question, the code, then who asked and whether anyone has answered.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun QuestionCard(
@@ -61,28 +66,17 @@ fun QuestionCard(
     DevzSurfaceCard(
         modifier = Modifier.fillMaxWidth(),
         onClick = onClick,
-        accentBorder = question.isPinned,
     ) {
         Column(modifier = Modifier.padding(MaterialTheme.spacing.lg)) {
-            if (question.isPinned) {
-                CardMeta(
-                    icon = Icons.Rounded.PushPin,
-                    text = stringResource(R.string.feed_pinned),
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-            }
+            MetaRow(question = question, onReport = onReport)
 
-            AuthorRow(question = question, onAuthorClick = onAuthorClick, onReport = onReport)
-
-            Spacer(modifier = Modifier.height(MaterialTheme.spacing.md))
+            Spacer(modifier = Modifier.height(10.dp))
 
             Text(
                 text = question.title,
                 color = MaterialTheme.colorScheme.onSurface,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
-                lineHeight = 25.sp,
+                fontSize = 17.sp,
+                lineHeight = 24.sp,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.titleLarge
@@ -94,7 +88,7 @@ fun QuestionCard(
                     text = question.preview,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     lineHeight = 21.sp,
-                    maxLines = 3,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.bodyMedium
                 )
@@ -108,16 +102,12 @@ fun QuestionCard(
                     border = BorderStroke(1.dp, MaterialTheme.extendedColors.codeBorder),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text(
-                        text = question.codeSnippet,
-                        color = MaterialTheme.extendedColors.codeText,
-                        fontSize = 12.sp,
-                        lineHeight = 18.sp,
-                        fontFamily = FontFamily.Monospace,
-                        textAlign = TextAlign.Start,
-                        style = TextStyle(textDirection = TextDirection.Ltr),
-                        modifier = Modifier.padding(MaterialTheme.spacing.md),
-                        maxLines = 3
+                    CodeLines(
+                        code = question.codeSnippet,
+                        language = remember(question.category) { syntaxLanguageOf(question.category) },
+                        maxLines = 4,
+                        scrollable = false,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
                     )
                 }
             }
@@ -125,124 +115,109 @@ fun QuestionCard(
             if (question.tags.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(MaterialTheme.spacing.md))
                 FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    question.tags.forEach { tag -> TagChip(text = tag) }
+                    question.tags.forEach { tag -> TagChip(text = tag.trim()) }
                 }
             }
 
             Spacer(Modifier.height(14.dp))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Spacer(Modifier.height(MaterialTheme.spacing.md))
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.lg),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                CardMeta(icon = Icons.Outlined.ThumbUp, text = question.likes.toString())
-                CardMeta(icon = Icons.Outlined.ChatBubbleOutline, text = question.answers.toString())
-                if (question.isEdited) {
-                    CardMeta(
-                        icon = Icons.Outlined.Edit,
-                        text = question.editedTimeAgo?.let {
-                            stringResource(R.string.feed_edited_with_time, it)
-                        } ?: stringResource(R.string.feed_edited),
-                    )
-                }
-                Spacer(modifier = Modifier.weight(1f))
-                Text(
-                    text = stringResource(R.string.feed_view_discussion),
-                    color = MaterialTheme.colorScheme.primary,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    style = MaterialTheme.typography.labelMedium
-                )
+            AuthorRow(question = question, onAuthorClick = onAuthorClick)
+        }
+    }
+}
+
+@Composable
+private fun MetaRow(question: QuestionFeedUiModel, onReport: (() -> Unit)?) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 24.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (question.isPinned) {
+            IconLabel(
+                icon = Icons.Rounded.PushPin,
+                text = stringResource(R.string.feed_pinned),
+                color = MaterialTheme.colorScheme.tertiary,
+            )
+        }
+        LanguageLabel(name = question.category)
+        Text(
+            text = "·",
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.bodySmall,
+        )
+        Box(modifier = Modifier.weight(1f)) {
+            Text(
+                text = if (question.isEdited) {
+                    question.editedTimeAgo?.let { stringResource(R.string.feed_edited_with_time, it) }
+                        ?: stringResource(R.string.feed_edited)
+                } else {
+                    question.timeAgo
+                },
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+        if (onReport != null) {
+            // The button keeps its 48dp touch area without stretching the row.
+            Box(modifier = Modifier.size(24.dp), contentAlignment = Alignment.Center) {
+                ReportMenu(onReport = onReport)
             }
         }
     }
 }
 
 @Composable
-private fun AuthorRow(
-    question: QuestionFeedUiModel,
-    onAuthorClick: () -> Unit,
-    onReport: (() -> Unit)?,
-) {
+private fun AuthorRow(question: QuestionFeedUiModel, onAuthorClick: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Row(
             modifier = Modifier
                 .weight(1f)
                 .clip(MaterialTheme.shapes.small)
                 .clickable(onClick = onAuthorClick),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             DevzAvatar(
                 imageUrl = question.authorAvatarUrl,
                 name = question.authorName,
-                size = 38.dp,
+                size = 28.dp,
             )
-            Spacer(modifier = Modifier.width(10.dp))
-            Column {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = question.authorName,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.weight(1f, fill = false),
-                    )
-                    if (question.isAuthorPro) {
-                        Spacer(modifier = Modifier.width(6.dp))
-                        ProBadge()
-                    }
-                }
-                Row {
-                    Text(
-                        text = "${question.timeAgo} · ",
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                    Text(
-                        text = question.category,
-                        color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.Medium,
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                }
-            }
+            Text(
+                text = question.authorName,
+                color = MaterialTheme.colorScheme.onSurface,
+                fontWeight = FontWeight.Medium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+            if (question.isAuthorPro) ProBadge()
         }
 
-        if (onReport != null) {
-            ReportMenu(onReport = onReport)
-        }
-    }
-}
-
-/** Small icon + text pair used for counters and state labels on the card. */
-@Composable
-private fun CardMeta(
-    icon: ImageVector,
-    text: String,
-    color: Color = MaterialTheme.colorScheme.onSurfaceVariant,
-) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = color,
-            modifier = Modifier.size(16.dp)
-        )
-        Spacer(modifier = Modifier.width(6.dp))
-        Text(
-            text = text,
-            color = color,
-            fontWeight = FontWeight.Medium,
-            style = MaterialTheme.typography.bodySmall
+        IconLabel(icon = Icons.Outlined.ThumbUp, text = question.likes.toString())
+        val isAnswered = question.answers > 0
+        IconLabel(
+            icon = if (isAnswered) Icons.Rounded.Check else Icons.Outlined.ChatBubbleOutline,
+            text = pluralStringResource(R.plurals.feed_answers, question.answers, question.answers),
+            color = if (isAnswered) {
+                MaterialTheme.extendedColors.success
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
         )
     }
 }
