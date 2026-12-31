@@ -43,7 +43,6 @@ private val FILTER_OPTIONS = listOf(
     "remote" to R.string.jobtype_remote,
 )
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun JobsScreen(
     onJobClick: (Int) -> Unit,
@@ -53,6 +52,26 @@ fun JobsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
+    JobsContent(
+        state = uiState,
+        onJobClick = onJobClick,
+        onCompanyClick = onCompanyClick,
+        onFilterSelected = { viewModel.onAction(JobsAction.FilterByType(it)) },
+        onRefresh = { viewModel.onAction(JobsAction.Refresh) },
+        modifier = modifier,
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun JobsContent(
+    state: JobsState,
+    onJobClick: (Int) -> Unit,
+    onCompanyClick: (Int) -> Unit,
+    onFilterSelected: (String?) -> Unit,
+    onRefresh: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -68,8 +87,8 @@ fun JobsScreen(
             items(FILTER_OPTIONS) { (type, labelRes) ->
                 DevzChip(
                     label = stringResource(labelRes),
-                    selected = uiState.selectedFilter == type,
-                    onClick = { viewModel.onAction(JobsAction.FilterByType(type)) },
+                    selected = state.selectedFilter == type,
+                    onClick = { onFilterSelected(type) },
                 )
             }
         }
@@ -77,17 +96,17 @@ fun JobsScreen(
         Spacer(modifier = Modifier.height(12.dp))
 
         when {
-            uiState.isLoading -> ListSkeleton()
+            state.isLoading -> ListSkeleton()
 
-            uiState.error != null -> {
+            state.error != null -> {
                 ErrorState(
-                    message = uiState.error?.asString() ?: stringResource(R.string.something_went_wrong),
-                    onRetry = { viewModel.onAction(JobsAction.Refresh) },
+                    message = state.error?.asString() ?: stringResource(R.string.something_went_wrong),
+                    onRetry = onRefresh,
                     retryLabel = stringResource(R.string.action_retry),
                 )
             }
 
-            uiState.filteredJobs.isEmpty() -> {
+            state.filteredJobs.isEmpty() -> {
                 EmptyState(
                     icon = Icons.Filled.WorkOff,
                     title = stringResource(R.string.jobs_empty_title),
@@ -99,14 +118,14 @@ fun JobsScreen(
             else -> {
                 val pullRefreshState = rememberPullToRefreshState()
                 PullToRefreshBox(
-                    isRefreshing = uiState.isRefreshing,
-                    onRefresh = { viewModel.onAction(JobsAction.Refresh) },
+                    isRefreshing = state.isRefreshing,
+                    onRefresh = onRefresh,
                     state = pullRefreshState,
                     modifier = Modifier.fillMaxSize(),
                     indicator = {
                         PullToRefreshDefaults.Indicator(
                             modifier = Modifier.align(Alignment.TopCenter),
-                            isRefreshing = uiState.isRefreshing,
+                            isRefreshing = state.isRefreshing,
                             state = pullRefreshState,
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -116,7 +135,7 @@ fun JobsScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         contentPadding = PaddingValues(bottom = MaterialTheme.spacing.bottomBar),
                     ) {
-                        itemsIndexed(uiState.filteredJobs, key = { _, job -> job.id }) { index, job ->
+                        itemsIndexed(state.filteredJobs, key = { _, job -> job.id }) { index, job ->
                             JobCard(
                                 job = job,
                                 onClick = { onJobClick(job.id) },
