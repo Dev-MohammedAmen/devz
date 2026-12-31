@@ -21,12 +21,12 @@ devZ app, captured straight from the real Compose UI in both **dark** and
 
 Each screen is rendered in a *fresh composition per theme* (one test per
 screen per theme), which guarantees the light frame is genuinely recomposed.
-All screens use the same fixtures as the `@Preview` functions in the screen
-source files.
+Lists use invented demo data (names, companies and roles are not real), so every
+picture shows a screen in use.
 
 ### The bottom navigation bar
 
-The tab screens (Feed, View profile, Notifications and the admin profile) are drawn the
+The tab screens (Feed, Jobs, View profile, Notifications and the admin profile) are drawn the
 way `HomeContent` layers them: the brand backdrop, the tab, and the production
 `HomeBottomBar` floating on top with its gradient **Add** button. `HomeContent` itself
 is bound to Hilt, so the test assembles these three parts instead of calling it.
@@ -46,8 +46,6 @@ It was captured from the same UI but is **not** refreshed by this test.
   (`ViewQuestionsScreen`, `NotificationsScreen`, `JobsScreen`,
   `ProfileScreen`) and cannot be rendered in a plain Robolectric test. Its
   constituent screens are captured individually instead (with the bar).
-- **Jobs list** — `JobsScreen` has no stateless content split, so the jobs
-  browse tab itself is not captured; only Job detail and Post job are.
 
 ## Regenerating
 
@@ -60,7 +58,7 @@ folder as `<screen>-content-{dark,light}.png`. On the first run Robolectric
 downloads the Android 14 (`android-all-instrumented`) runtime jar into
 `~/.m2/repository`, which can take several minutes.
 
-## Screens (28 × 2 = 56 images)
+## Screens (32 × 2 = 64 images)
 
 | Screen | State | Dark | Light |
 |--------|-------|------|-------|
@@ -69,14 +67,18 @@ downloads the Android 14 (`android-all-instrumented`) runtime jar into
 | Banned | suspended account | [dark](banned-content-dark.png) | [light](banned-content-light.png) |
 | Splash | last frame of the animated logo | [dark](splash-content-dark.png) | [light](splash-content-light.png) |
 | Onboarding | pager, page 1 | [dark](onboarding-content-dark.png) | [light](onboarding-content-light.png) |
+| Onboarding | pager, page 2 | [dark](onboarding-review-content-dark.png) | [light](onboarding-review-content-light.png) |
+| Onboarding | pager, page 3 | [dark](onboarding-reputation-content-dark.png) | [light](onboarding-reputation-content-light.png) |
 | Feed | For You + pinned, with bottom nav | [dark](feed-content-dark.png) | [light](feed-content-light.png) |
 | Question details | Q + accepted answer | [dark](question-details-content-dark.png) | [light](question-details-content-light.png) |
 | Add / edit question | create | [dark](add-edit-question-content-dark.png) | [light](add-edit-question-content-light.png) |
 | View profile | own profile, with bottom nav | [dark](profile-content-dark.png) | [light](profile-content-light.png) |
+| Developer profile | another developer, not followed | [dark](developer-profile-content-dark.png) | [light](developer-profile-content-light.png) |
 | Admin profile | own profile + Admin Panel entry | [dark](admin-profile-content-dark.png) | [light](admin-profile-content-light.png) |
 | Edit profile | filled | [dark](edit-profile-content-dark.png) | [light](edit-profile-content-light.png) |
 | Settings | theme + language | [dark](settings-content-dark.png) | [light](settings-content-light.png) |
 | Notifications | mixed read/unread, with bottom nav | [dark](notifications-content-dark.png) | [light](notifications-content-light.png) |
+| Jobs | open roles, with bottom nav | [dark](jobs-content-dark.png) | [light](jobs-content-light.png) |
 | Job detail | approved job | [dark](job-detail-content-dark.png) | [light](job-detail-content-light.png) |
 | Post job | filled form | [dark](post-job-content-dark.png) | [light](post-job-content-light.png) |
 | Pending approval | company interstitial | [dark](pending-approval-content-dark.png) | [light](pending-approval-content-light.png) |
