@@ -30,7 +30,7 @@ questions, earn reputation, follow great developers, hire and get hired.
 
 <br/><br/>
 
-<img src="docs/showcase/hero.webp" width="100%" alt="devZ in dark theme: notifications, question details, feed, profile and company dashboard"/>
+<img src="docs/showcase/tour.webp" width="100%" alt="Five devZ screens switching between the dark and light themes: notifications, question, feed, profile and jobs"/>
 
 </div>
 
@@ -40,10 +40,10 @@ questions, earn reputation, follow great developers, hire and get hired.
 
 | 🖼️ Screens | 🧩 Kotlin files | 🗄️ Tables | 🧭 Routes | 🛠️ Migrations | 🧪 Test suites |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **28** | **264** | **10** | **22** | **5** | **29** |
+| **32** | **264** | **10** | **22** | **5** | **29** |
 
 > Every screenshot in this README is rendered straight from the real Compose UI by an
-> automated **Robolectric + Roborazzi** test — **28 screens × dark & light = 56 images**,
+> automated **Robolectric + Roborazzi** test — **32 screens × dark & light = 64 images**,
 > all shown in [Screenshots](#-screenshots). See [`docs/screenshots/`](docs/screenshots/README.md).
 
 ---
@@ -145,116 +145,129 @@ notification icon.
 
 <div align="center">
 
-**Light theme** — warm paper, the same hierarchy
-
-<img src="docs/showcase/light.webp" width="100%" alt="devZ in light theme: settings, question details, feed, profile and job details"/>
-
-**العربية** — mirrored layout, code stays left-to-right
-
-<img src="docs/showcase/arabic.webp" width="100%" alt="devZ in Arabic: notifications, question details, feed, profile and settings"/>
+**32 screens, every one drawn by the real app.** The boards follow your GitHub theme: switch it to see the other one.
 
 </div>
 
-### All 28 screens, dark and light
+### 🚀 First launch
 
-Open a group; click any image to see it full-size.
+The logo types itself, then three short scenes drawn from the real interface.
 
-<details>
-<summary><b>🚀 Splash & Onboarding</b> · 2 screens</summary>
-<br/>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/showcase/01-first-launch-light.webp"/>
+  <img src="docs/showcase/01-first-launch-dark.webp" width="100%" alt="First launch: splash, ask freely, learn from answers, earn reputation"/>
+</picture>
 
-| Screen | 🌙 Dark | ☀️ Light |
-|:---|:---:|:---:|
-| **Splash**<br/><sub>last frame of the animated logo</sub> | [<img src="docs/screenshots/splash-content-dark.png" width="200" alt="Splash dark"/>](docs/screenshots/splash-content-dark.png) | [<img src="docs/screenshots/splash-content-light.png" width="200" alt="Splash light"/>](docs/screenshots/splash-content-light.png) |
-| **Onboarding**<br/><sub>pager, page 1</sub> | [<img src="docs/screenshots/onboarding-content-dark.png" width="200" alt="Onboarding dark"/>](docs/screenshots/onboarding-content-dark.png) | [<img src="docs/screenshots/onboarding-content-light.png" width="200" alt="Onboarding light"/>](docs/screenshots/onboarding-content-light.png) |
+### 🔐 Account
 
-</details>
+One form for developers and companies, a theme picker with live previews, and a clear page when access is lost.
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/showcase/02-account-light.webp"/>
+  <img src="docs/showcase/02-account-dark.webp" width="100%" alt="Account: login, sign up, settings, suspended"/>
+</picture>
 
-<details>
-<summary><b>🔐 Authentication</b> · 3 screens</summary>
-<br/>
+### 💬 Questions & answers
 
-| Screen | 🌙 Dark | ☀️ Light |
-|:---|:---:|:---:|
-| **Login**<br/><sub>empty form</sub> | [<img src="docs/screenshots/login-content-dark.png" width="200" alt="Login dark"/>](docs/screenshots/login-content-dark.png) | [<img src="docs/screenshots/login-content-light.png" width="200" alt="Login light"/>](docs/screenshots/login-content-light.png) |
-| **Sign up**<br/><sub>empty form</sub> | [<img src="docs/screenshots/signup-content-dark.png" width="200" alt="Sign up dark"/>](docs/screenshots/signup-content-dark.png) | [<img src="docs/screenshots/signup-content-light.png" width="200" alt="Sign up light"/>](docs/screenshots/signup-content-light.png) |
-| **Banned**<br/><sub>suspended account</sub> | [<img src="docs/screenshots/banned-content-dark.png" width="200" alt="Banned dark"/>](docs/screenshots/banned-content-dark.png) | [<img src="docs/screenshots/banned-content-light.png" width="200" alt="Banned light"/>](docs/screenshots/banned-content-light.png) |
+Search is a prompt, code is highlighted before you open the question, and the accepted answer leads.
 
-</details>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/showcase/03-community-light.webp"/>
+  <img src="docs/showcase/03-community-dark.webp" width="100%" alt="Questions & answers: feed, question, ask, notifications"/>
+</picture>
 
+### 👤 Profile & reputation
 
-<details>
-<summary><b>💬 Feed & Questions</b> · 3 screens</summary>
-<br/>
+Reputation is a ring around the avatar. The same screen adapts to your profile, someone else's, or an admin's.
 
-| Screen | 🌙 Dark | ☀️ Light |
-|:---|:---:|:---:|
-| **Feed**<br/><sub>For You + pinned, floating nav</sub> | [<img src="docs/screenshots/feed-content-dark.png" width="200" alt="Feed dark"/>](docs/screenshots/feed-content-dark.png) | [<img src="docs/screenshots/feed-content-light.png" width="200" alt="Feed light"/>](docs/screenshots/feed-content-light.png) |
-| **Question details**<br/><sub>Q + accepted answer</sub> | [<img src="docs/screenshots/question-details-content-dark.png" width="200" alt="Question details dark"/>](docs/screenshots/question-details-content-dark.png) | [<img src="docs/screenshots/question-details-content-light.png" width="200" alt="Question details light"/>](docs/screenshots/question-details-content-light.png) |
-| **Add / Edit Question**<br/><sub>create</sub> | [<img src="docs/screenshots/add-edit-question-content-dark.png" width="200" alt="Add / edit question dark"/>](docs/screenshots/add-edit-question-content-dark.png) | [<img src="docs/screenshots/add-edit-question-content-light.png" width="200" alt="Add / edit question light"/>](docs/screenshots/add-edit-question-content-light.png) |
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/showcase/04-profile-light.webp"/>
+  <img src="docs/showcase/04-profile-dark.webp" width="100%" alt="Profile & reputation: your profile, another developer, edit profile, admin profile"/>
+</picture>
 
-</details>
+### 💼 Jobs
 
+From browsing a role to approving an applicant, on both sides of the job board.
 
-<details>
-<summary><b>👤 Profile & Settings</b> · 4 screens</summary>
-<br/>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/showcase/05-jobs-light.webp"/>
+  <img src="docs/showcase/05-jobs-dark.webp" width="100%" alt="Jobs: job board, job details, post a job, applicants"/>
+</picture>
 
-| Screen | 🌙 Dark | ☀️ Light |
-|:---|:---:|:---:|
-| **View profile**<br/><sub>own profile, floating nav</sub> | [<img src="docs/screenshots/profile-content-dark.png" width="200" alt="Profile dark"/>](docs/screenshots/profile-content-dark.png) | [<img src="docs/screenshots/profile-content-light.png" width="200" alt="Profile light"/>](docs/screenshots/profile-content-light.png) |
-| **Admin profile**<br/><sub>+ Admin Panel entry</sub> | [<img src="docs/screenshots/admin-profile-content-dark.png" width="200" alt="Admin profile dark"/>](docs/screenshots/admin-profile-content-dark.png) | [<img src="docs/screenshots/admin-profile-content-light.png" width="200" alt="Admin profile light"/>](docs/screenshots/admin-profile-content-light.png) |
-| **Edit profile**<br/><sub>filled</sub> | [<img src="docs/screenshots/edit-profile-content-dark.png" width="200" alt="Edit profile dark"/>](docs/screenshots/edit-profile-content-dark.png) | [<img src="docs/screenshots/edit-profile-content-light.png" width="200" alt="Edit profile light"/>](docs/screenshots/edit-profile-content-light.png) |
-| **Settings**<br/><sub>theme + language</sub> | [<img src="docs/screenshots/settings-content-dark.png" width="200" alt="Settings dark"/>](docs/screenshots/settings-content-dark.png) | [<img src="docs/screenshots/settings-content-light.png" width="200" alt="Settings light"/>](docs/screenshots/settings-content-light.png) |
+### 🏢 Company
 
-> 🛠️ Admins get an extra **Admin Panel** entry on their profile → Admin Dashboard.
+Companies get a dashboard instead of the tabbed home, once an admin approves them.
 
-</details>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/showcase/06-company-light.webp"/>
+  <img src="docs/showcase/06-company-dark.webp" width="100%" alt="Company: dashboard, company profile, edit company, pending approval"/>
+</picture>
 
+### 🛠️ Admin
 
-<details>
-<summary><b>🔔 Notifications & Jobs</b> · 3 screens</summary>
-<br/>
+Numbers first, then every user, question and answer within reach.
 
-| Screen | 🌙 Dark | ☀️ Light |
-|:---|:---:|:---:|
-| **Notifications**<br/><sub>mixed read/unread, floating nav</sub> | [<img src="docs/screenshots/notifications-content-dark.png" width="200" alt="Notifications dark"/>](docs/screenshots/notifications-content-dark.png) | [<img src="docs/screenshots/notifications-content-light.png" width="200" alt="Notifications light"/>](docs/screenshots/notifications-content-light.png) |
-| **Job detail**<br/><sub>approved job</sub> | [<img src="docs/screenshots/job-detail-content-dark.png" width="200" alt="Job detail dark"/>](docs/screenshots/job-detail-content-dark.png) | [<img src="docs/screenshots/job-detail-content-light.png" width="200" alt="Job detail light"/>](docs/screenshots/job-detail-content-light.png) |
-| **Post job**<br/><sub>filled form</sub> | [<img src="docs/screenshots/post-job-content-dark.png" width="200" alt="Post job dark"/>](docs/screenshots/post-job-content-dark.png) | [<img src="docs/screenshots/post-job-content-light.png" width="200" alt="Post job light"/>](docs/screenshots/post-job-content-light.png) |
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/showcase/07-admin-light.webp"/>
+  <img src="docs/showcase/07-admin-dark.webp" width="100%" alt="Admin: dashboard, users, questions, answers"/>
+</picture>
 
-</details>
+### 🛡️ Moderation
 
+Reports, job posts, company accounts and announcements, each with its own queue.
 
-<details>
-<summary><b>🏢 Company</b> · 5 screens</summary>
-<br/>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/showcase/08-moderation-light.webp"/>
+  <img src="docs/showcase/08-moderation-dark.webp" width="100%" alt="Moderation: reports, job approvals, companies, announcements"/>
+</picture>
 
-| Screen | 🌙 Dark | ☀️ Light |
-|:---|:---:|:---:|
-| **Company dashboard**<br/><sub>jobs + applications</sub> | [<img src="docs/screenshots/company-dashboard-content-dark.png" width="200" alt="Company dashboard dark"/>](docs/screenshots/company-dashboard-content-dark.png) | [<img src="docs/screenshots/company-dashboard-content-light.png" width="200" alt="Company dashboard light"/>](docs/screenshots/company-dashboard-content-light.png) |
-| **Company profile**<br/><sub>verified, own</sub> | [<img src="docs/screenshots/company-profile-content-dark.png" width="200" alt="Company profile dark"/>](docs/screenshots/company-profile-content-dark.png) | [<img src="docs/screenshots/company-profile-content-light.png" width="200" alt="Company profile light"/>](docs/screenshots/company-profile-content-light.png) |
-| **Company job detail**<br/><sub>applicants</sub> | [<img src="docs/screenshots/company-job-detail-content-dark.png" width="200" alt="Company job detail dark"/>](docs/screenshots/company-job-detail-content-dark.png) | [<img src="docs/screenshots/company-job-detail-content-light.png" width="200" alt="Company job detail light"/>](docs/screenshots/company-job-detail-content-light.png) |
-| **Edit company profile**<br/><sub>filled</sub> | [<img src="docs/screenshots/edit-company-profile-content-dark.png" width="200" alt="Edit company profile dark"/>](docs/screenshots/edit-company-profile-content-dark.png) | [<img src="docs/screenshots/edit-company-profile-content-light.png" width="200" alt="Edit company profile light"/>](docs/screenshots/edit-company-profile-content-light.png) |
-| **Pending approval**<br/><sub>company interstitial</sub> | [<img src="docs/screenshots/pending-approval-content-dark.png" width="200" alt="Pending approval dark"/>](docs/screenshots/pending-approval-content-dark.png) | [<img src="docs/screenshots/pending-approval-content-light.png" width="200" alt="Pending approval light"/>](docs/screenshots/pending-approval-content-light.png) |
+### 🌐 العربية
 
-</details>
+The whole layout mirrors for Arabic, while code, tags and handles keep reading left to right.
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/showcase/09-arabic-light.webp"/>
+  <img src="docs/showcase/09-arabic-dark.webp" width="100%" alt="devZ in Arabic: feed, question, profile and jobs"/>
+</picture>
 
 <details>
-<summary><b>🛡️ Admin</b> · 8 screens</summary>
+<summary><b>Full-size images</b> · 32 screens × dark and light</summary>
 <br/>
 
-| Screen | 🌙 Dark | ☀️ Light |
+| Screen | Dark | Light |
 |:---|:---:|:---:|
-| **Admin dashboard**<br/><sub>stat cards</sub> | [<img src="docs/screenshots/admin-dashboard-content-dark.png" width="200" alt="Admin dashboard dark"/>](docs/screenshots/admin-dashboard-content-dark.png) | [<img src="docs/screenshots/admin-dashboard-content-light.png" width="200" alt="Admin dashboard light"/>](docs/screenshots/admin-dashboard-content-light.png) |
-| **Manage users**<br/><sub>list</sub> | [<img src="docs/screenshots/manage-users-content-dark.png" width="200" alt="Manage users dark"/>](docs/screenshots/manage-users-content-dark.png) | [<img src="docs/screenshots/manage-users-content-light.png" width="200" alt="Manage users light"/>](docs/screenshots/manage-users-content-light.png) |
-| **Manage questions**<br/><sub>list</sub> | [<img src="docs/screenshots/manage-questions-content-dark.png" width="200" alt="Manage questions dark"/>](docs/screenshots/manage-questions-content-dark.png) | [<img src="docs/screenshots/manage-questions-content-light.png" width="200" alt="Manage questions light"/>](docs/screenshots/manage-questions-content-light.png) |
-| **Manage answers**<br/><sub>list</sub> | [<img src="docs/screenshots/manage-answers-content-dark.png" width="200" alt="Manage answers dark"/>](docs/screenshots/manage-answers-content-dark.png) | [<img src="docs/screenshots/manage-answers-content-light.png" width="200" alt="Manage answers light"/>](docs/screenshots/manage-answers-content-light.png) |
-| **Manage announcements**<br/><sub>list</sub> | [<img src="docs/screenshots/manage-announcements-content-dark.png" width="200" alt="Manage announcements dark"/>](docs/screenshots/manage-announcements-content-dark.png) | [<img src="docs/screenshots/manage-announcements-content-light.png" width="200" alt="Manage announcements light"/>](docs/screenshots/manage-announcements-content-light.png) |
-| **Manage jobs**<br/><sub>pending approval</sub> | [<img src="docs/screenshots/manage-jobs-content-dark.png" width="200" alt="Manage jobs dark"/>](docs/screenshots/manage-jobs-content-dark.png) | [<img src="docs/screenshots/manage-jobs-content-light.png" width="200" alt="Manage jobs light"/>](docs/screenshots/manage-jobs-content-light.png) |
-| **Manage companies**<br/><sub>approval list</sub> | [<img src="docs/screenshots/manage-companies-content-dark.png" width="200" alt="Manage companies dark"/>](docs/screenshots/manage-companies-content-dark.png) | [<img src="docs/screenshots/manage-companies-content-light.png" width="200" alt="Manage companies light"/>](docs/screenshots/manage-companies-content-light.png) |
-| **Manage reports**<br/><sub>report list</sub> | [<img src="docs/screenshots/manage-reports-content-dark.png" width="200" alt="Manage reports dark"/>](docs/screenshots/manage-reports-content-dark.png) | [<img src="docs/screenshots/manage-reports-content-light.png" width="200" alt="Manage reports light"/>](docs/screenshots/manage-reports-content-light.png) |
+| **Splash**<br/><sub>First launch</sub> | <a href="docs/screenshots/splash-content-dark.png"><img src="docs/screenshots/splash-content-dark.png" width="150" alt="Splash, dark"/></a> | <a href="docs/screenshots/splash-content-light.png"><img src="docs/screenshots/splash-content-light.png" width="150" alt="Splash, light"/></a> |
+| **Ask freely**<br/><sub>First launch</sub> | <a href="docs/screenshots/onboarding-content-dark.png"><img src="docs/screenshots/onboarding-content-dark.png" width="150" alt="Ask freely, dark"/></a> | <a href="docs/screenshots/onboarding-content-light.png"><img src="docs/screenshots/onboarding-content-light.png" width="150" alt="Ask freely, light"/></a> |
+| **Learn from answers**<br/><sub>First launch</sub> | <a href="docs/screenshots/onboarding-review-content-dark.png"><img src="docs/screenshots/onboarding-review-content-dark.png" width="150" alt="Learn from answers, dark"/></a> | <a href="docs/screenshots/onboarding-review-content-light.png"><img src="docs/screenshots/onboarding-review-content-light.png" width="150" alt="Learn from answers, light"/></a> |
+| **Earn reputation**<br/><sub>First launch</sub> | <a href="docs/screenshots/onboarding-reputation-content-dark.png"><img src="docs/screenshots/onboarding-reputation-content-dark.png" width="150" alt="Earn reputation, dark"/></a> | <a href="docs/screenshots/onboarding-reputation-content-light.png"><img src="docs/screenshots/onboarding-reputation-content-light.png" width="150" alt="Earn reputation, light"/></a> |
+| **Login**<br/><sub>Account</sub> | <a href="docs/screenshots/login-content-dark.png"><img src="docs/screenshots/login-content-dark.png" width="150" alt="Login, dark"/></a> | <a href="docs/screenshots/login-content-light.png"><img src="docs/screenshots/login-content-light.png" width="150" alt="Login, light"/></a> |
+| **Sign up**<br/><sub>Account</sub> | <a href="docs/screenshots/signup-content-dark.png"><img src="docs/screenshots/signup-content-dark.png" width="150" alt="Sign up, dark"/></a> | <a href="docs/screenshots/signup-content-light.png"><img src="docs/screenshots/signup-content-light.png" width="150" alt="Sign up, light"/></a> |
+| **Settings**<br/><sub>Account</sub> | <a href="docs/screenshots/settings-content-dark.png"><img src="docs/screenshots/settings-content-dark.png" width="150" alt="Settings, dark"/></a> | <a href="docs/screenshots/settings-content-light.png"><img src="docs/screenshots/settings-content-light.png" width="150" alt="Settings, light"/></a> |
+| **Suspended**<br/><sub>Account</sub> | <a href="docs/screenshots/banned-content-dark.png"><img src="docs/screenshots/banned-content-dark.png" width="150" alt="Suspended, dark"/></a> | <a href="docs/screenshots/banned-content-light.png"><img src="docs/screenshots/banned-content-light.png" width="150" alt="Suspended, light"/></a> |
+| **Feed**<br/><sub>Questions & answers</sub> | <a href="docs/screenshots/feed-content-dark.png"><img src="docs/screenshots/feed-content-dark.png" width="150" alt="Feed, dark"/></a> | <a href="docs/screenshots/feed-content-light.png"><img src="docs/screenshots/feed-content-light.png" width="150" alt="Feed, light"/></a> |
+| **Question**<br/><sub>Questions & answers</sub> | <a href="docs/screenshots/question-details-content-dark.png"><img src="docs/screenshots/question-details-content-dark.png" width="150" alt="Question, dark"/></a> | <a href="docs/screenshots/question-details-content-light.png"><img src="docs/screenshots/question-details-content-light.png" width="150" alt="Question, light"/></a> |
+| **Ask**<br/><sub>Questions & answers</sub> | <a href="docs/screenshots/add-edit-question-content-dark.png"><img src="docs/screenshots/add-edit-question-content-dark.png" width="150" alt="Ask, dark"/></a> | <a href="docs/screenshots/add-edit-question-content-light.png"><img src="docs/screenshots/add-edit-question-content-light.png" width="150" alt="Ask, light"/></a> |
+| **Notifications**<br/><sub>Questions & answers</sub> | <a href="docs/screenshots/notifications-content-dark.png"><img src="docs/screenshots/notifications-content-dark.png" width="150" alt="Notifications, dark"/></a> | <a href="docs/screenshots/notifications-content-light.png"><img src="docs/screenshots/notifications-content-light.png" width="150" alt="Notifications, light"/></a> |
+| **Your profile**<br/><sub>Profile & reputation</sub> | <a href="docs/screenshots/profile-content-dark.png"><img src="docs/screenshots/profile-content-dark.png" width="150" alt="Your profile, dark"/></a> | <a href="docs/screenshots/profile-content-light.png"><img src="docs/screenshots/profile-content-light.png" width="150" alt="Your profile, light"/></a> |
+| **Another developer**<br/><sub>Profile & reputation</sub> | <a href="docs/screenshots/developer-profile-content-dark.png"><img src="docs/screenshots/developer-profile-content-dark.png" width="150" alt="Another developer, dark"/></a> | <a href="docs/screenshots/developer-profile-content-light.png"><img src="docs/screenshots/developer-profile-content-light.png" width="150" alt="Another developer, light"/></a> |
+| **Edit profile**<br/><sub>Profile & reputation</sub> | <a href="docs/screenshots/edit-profile-content-dark.png"><img src="docs/screenshots/edit-profile-content-dark.png" width="150" alt="Edit profile, dark"/></a> | <a href="docs/screenshots/edit-profile-content-light.png"><img src="docs/screenshots/edit-profile-content-light.png" width="150" alt="Edit profile, light"/></a> |
+| **Admin profile**<br/><sub>Profile & reputation</sub> | <a href="docs/screenshots/admin-profile-content-dark.png"><img src="docs/screenshots/admin-profile-content-dark.png" width="150" alt="Admin profile, dark"/></a> | <a href="docs/screenshots/admin-profile-content-light.png"><img src="docs/screenshots/admin-profile-content-light.png" width="150" alt="Admin profile, light"/></a> |
+| **Job board**<br/><sub>Jobs</sub> | <a href="docs/screenshots/jobs-content-dark.png"><img src="docs/screenshots/jobs-content-dark.png" width="150" alt="Job board, dark"/></a> | <a href="docs/screenshots/jobs-content-light.png"><img src="docs/screenshots/jobs-content-light.png" width="150" alt="Job board, light"/></a> |
+| **Job details**<br/><sub>Jobs</sub> | <a href="docs/screenshots/job-detail-content-dark.png"><img src="docs/screenshots/job-detail-content-dark.png" width="150" alt="Job details, dark"/></a> | <a href="docs/screenshots/job-detail-content-light.png"><img src="docs/screenshots/job-detail-content-light.png" width="150" alt="Job details, light"/></a> |
+| **Post a job**<br/><sub>Jobs</sub> | <a href="docs/screenshots/post-job-content-dark.png"><img src="docs/screenshots/post-job-content-dark.png" width="150" alt="Post a job, dark"/></a> | <a href="docs/screenshots/post-job-content-light.png"><img src="docs/screenshots/post-job-content-light.png" width="150" alt="Post a job, light"/></a> |
+| **Applicants**<br/><sub>Jobs</sub> | <a href="docs/screenshots/company-job-detail-content-dark.png"><img src="docs/screenshots/company-job-detail-content-dark.png" width="150" alt="Applicants, dark"/></a> | <a href="docs/screenshots/company-job-detail-content-light.png"><img src="docs/screenshots/company-job-detail-content-light.png" width="150" alt="Applicants, light"/></a> |
+| **Dashboard**<br/><sub>Company</sub> | <a href="docs/screenshots/company-dashboard-content-dark.png"><img src="docs/screenshots/company-dashboard-content-dark.png" width="150" alt="Dashboard, dark"/></a> | <a href="docs/screenshots/company-dashboard-content-light.png"><img src="docs/screenshots/company-dashboard-content-light.png" width="150" alt="Dashboard, light"/></a> |
+| **Company profile**<br/><sub>Company</sub> | <a href="docs/screenshots/company-profile-content-dark.png"><img src="docs/screenshots/company-profile-content-dark.png" width="150" alt="Company profile, dark"/></a> | <a href="docs/screenshots/company-profile-content-light.png"><img src="docs/screenshots/company-profile-content-light.png" width="150" alt="Company profile, light"/></a> |
+| **Edit company**<br/><sub>Company</sub> | <a href="docs/screenshots/edit-company-profile-content-dark.png"><img src="docs/screenshots/edit-company-profile-content-dark.png" width="150" alt="Edit company, dark"/></a> | <a href="docs/screenshots/edit-company-profile-content-light.png"><img src="docs/screenshots/edit-company-profile-content-light.png" width="150" alt="Edit company, light"/></a> |
+| **Pending approval**<br/><sub>Company</sub> | <a href="docs/screenshots/pending-approval-content-dark.png"><img src="docs/screenshots/pending-approval-content-dark.png" width="150" alt="Pending approval, dark"/></a> | <a href="docs/screenshots/pending-approval-content-light.png"><img src="docs/screenshots/pending-approval-content-light.png" width="150" alt="Pending approval, light"/></a> |
+| **Dashboard**<br/><sub>Admin</sub> | <a href="docs/screenshots/admin-dashboard-content-dark.png"><img src="docs/screenshots/admin-dashboard-content-dark.png" width="150" alt="Dashboard, dark"/></a> | <a href="docs/screenshots/admin-dashboard-content-light.png"><img src="docs/screenshots/admin-dashboard-content-light.png" width="150" alt="Dashboard, light"/></a> |
+| **Users**<br/><sub>Admin</sub> | <a href="docs/screenshots/manage-users-content-dark.png"><img src="docs/screenshots/manage-users-content-dark.png" width="150" alt="Users, dark"/></a> | <a href="docs/screenshots/manage-users-content-light.png"><img src="docs/screenshots/manage-users-content-light.png" width="150" alt="Users, light"/></a> |
+| **Questions**<br/><sub>Admin</sub> | <a href="docs/screenshots/manage-questions-content-dark.png"><img src="docs/screenshots/manage-questions-content-dark.png" width="150" alt="Questions, dark"/></a> | <a href="docs/screenshots/manage-questions-content-light.png"><img src="docs/screenshots/manage-questions-content-light.png" width="150" alt="Questions, light"/></a> |
+| **Answers**<br/><sub>Admin</sub> | <a href="docs/screenshots/manage-answers-content-dark.png"><img src="docs/screenshots/manage-answers-content-dark.png" width="150" alt="Answers, dark"/></a> | <a href="docs/screenshots/manage-answers-content-light.png"><img src="docs/screenshots/manage-answers-content-light.png" width="150" alt="Answers, light"/></a> |
+| **Reports**<br/><sub>Moderation</sub> | <a href="docs/screenshots/manage-reports-content-dark.png"><img src="docs/screenshots/manage-reports-content-dark.png" width="150" alt="Reports, dark"/></a> | <a href="docs/screenshots/manage-reports-content-light.png"><img src="docs/screenshots/manage-reports-content-light.png" width="150" alt="Reports, light"/></a> |
+| **Job approvals**<br/><sub>Moderation</sub> | <a href="docs/screenshots/manage-jobs-content-dark.png"><img src="docs/screenshots/manage-jobs-content-dark.png" width="150" alt="Job approvals, dark"/></a> | <a href="docs/screenshots/manage-jobs-content-light.png"><img src="docs/screenshots/manage-jobs-content-light.png" width="150" alt="Job approvals, light"/></a> |
+| **Companies**<br/><sub>Moderation</sub> | <a href="docs/screenshots/manage-companies-content-dark.png"><img src="docs/screenshots/manage-companies-content-dark.png" width="150" alt="Companies, dark"/></a> | <a href="docs/screenshots/manage-companies-content-light.png"><img src="docs/screenshots/manage-companies-content-light.png" width="150" alt="Companies, light"/></a> |
+| **Announcements**<br/><sub>Moderation</sub> | <a href="docs/screenshots/manage-announcements-content-dark.png"><img src="docs/screenshots/manage-announcements-content-dark.png" width="150" alt="Announcements, dark"/></a> | <a href="docs/screenshots/manage-announcements-content-light.png"><img src="docs/screenshots/manage-announcements-content-light.png" width="150" alt="Announcements, light"/></a> |
 
 </details>
 
@@ -537,7 +550,7 @@ animation and colour contrast.
 ./gradlew :app:testDebugUnitTest --tests "*ScreenshotGalleryTest*"
 ```
 
-Renders all **28 screens in dark & light** straight from the real Compose UI via
+Renders all **32 screens in dark & light** straight from the real Compose UI via
 **Robolectric + Roborazzi** and writes them to [`docs/screenshots/`](docs/screenshots/README.md).
 On first run Robolectric downloads its Android runtime jar (a few minutes). Details and the
 full table live in [`docs/screenshots/README.md`](docs/screenshots/README.md).
